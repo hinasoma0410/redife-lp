@@ -61,8 +61,8 @@
   const compose = () => {
     const values = new FormData(form);
     const value = (key) => String(values.get(key) || '').trim();
-    const subject = '【リダイフ無料診断】' + (value('company') || value('name')) + 'さま';
-    const body = ['リダイフ 無料診断のお申し込み', '', 'お名前：' + value('name'), '店名・会社名：' + (value('company') || '未入力'), 'メールアドレス：' + value('email'), '相談したいこと：' + value('category'), 'ホームページ・GoogleマップのURL：' + (value('url') || '未入力'), '', '困っていること・相談内容：', value('message')].join('\n');
+    const subject = '【リダイフ相談】' + (value('company') || value('name')) + 'さま';
+    const body = ['リダイフへのご相談', '', 'お名前：' + value('name'), '店名・会社名：' + (value('company') || '未入力'), 'メールアドレス：' + value('email'), '相談したいこと：' + value('category'), 'ホームページ・GoogleマップのURL：' + (value('url') || '未入力'), '', '困っていること・相談内容：', value('message')].join('\n');
     return { subject, body };
   };
   form.addEventListener('submit', async (event) => {
@@ -75,7 +75,7 @@
     // This public form ID is an email alias, not an account credential.
     const payload = {
       access_key: value('access_key'),
-      subject: '【リダイフ】無料診断・お問い合わせ',
+      subject: '【リダイフ】相談・お問い合わせ',
       from_name: 'リダイフ公式サイト',
       name: value('name'), email: value('email'), company: value('company'),
       category: value('category'), url: value('url'), message: value('message'),
