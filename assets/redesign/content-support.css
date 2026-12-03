@@ -21,3 +21,15 @@
 .content-service-terms .btn{white-space:normal;text-align:center;line-height:1.7;font-size:15px}
 @media(max-width:850px){.content-service-grid,.content-service-terms{grid-template-columns:1fr}.content-service-process ol{grid-template-columns:repeat(2,minmax(0,1fr))}.content-support-detail{padding:24px}.content-service-terms .btn{justify-self:start}}
 @media(max-width:480px){.content-support-detail{padding:18px}.content-service-card{padding:18px}.content-support-detail h4{font-size:18px}.content-service-process ol{grid-template-columns:1fr;gap:18px}.content-service-terms .btn{width:100%;padding:14px 12px}.content-service-grid{gap:18px}}
+
+.content-support-home-rate{margin:16px 0 0}
+.content-support-home-rate strong{display:block;color:var(--green)}
+.content-support-home-rate span{display:inline-block;margin-right:1em}
+.content-support-home-rate small{display:block;font-size:13px;color:var(--muted)}
+.content-service-member-prices{margin-top:24px;padding:20px 24px;background:#fff;border-left:3px solid var(--green);scroll-margin-top:110px}
+.content-service-member-prices dl{display:flex;flex-wrap:wrap;gap:12px 48px;margin:0 0 12px}
+.content-service-member-prices dt{font-weight:700}
+.content-service-member-prices dd{margin:0}
+.content-service-member-prices dd strong{color:var(--green);font-size:clamp(22px,3vw,28px)}
+.content-service-member-prices p+p{margin-top:8px}
+@media(max-width:480px){.content-service-member-prices{padding:16px;scroll-margin-top:82px}}
