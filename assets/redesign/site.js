@@ -30,6 +30,7 @@
   const showStatus = (message, state = '') => { status.textContent = message; status.dataset.state = state; };
   const submitButton = form.querySelector('[type="submit"]');
   const submitLabel = submitButton.querySelector('[data-submit-label]');
+  const initialSubmitLabel = submitLabel.textContent;
   let sending = false;
   let sent = false;
   const messages = { name: 'お名前を入力してください。', email: 'メールアドレスの形式をご確認ください。', category: '相談したいことを選んでください。', message: '相談内容を入力してください。', privacy: '送信への同意を確認してください。', url: 'URLはhttps://またはhttp://から入力してください。' };
@@ -119,7 +120,7 @@
       controls.forEach(input => { input.disabled = false; });
       if (!sent) {
         submitButton.disabled = false;
-        submitLabel.textContent = '相談内容を送信する';
+        submitLabel.textContent = initialSubmitLabel;
       }
     }
   });
