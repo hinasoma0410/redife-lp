@@ -7,6 +7,8 @@
   const banner = document.querySelector('[data-analytics-banner]');
   const settings = document.querySelector('[data-analytics-settings]');
   if (!banner || !settings) return;
+  const entry = document.querySelector('.home-hero, .split-hero, .legal-hero') ?? document.querySelector('.site-header');
+  entry?.after(banner);
   let consent = null;
   let started = false;
   let returnFocus = null;
@@ -81,6 +83,7 @@
   settings.hidden = false;
   settings.addEventListener('click', () => {
     returnFocus = settings;
+    settings.closest('footer')?.after(banner);
     banner.hidden = false;
     settings.setAttribute('aria-expanded', 'true');
     banner.querySelector('[data-analytics-allow]').focus();
