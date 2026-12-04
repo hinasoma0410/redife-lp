@@ -24,7 +24,7 @@
   const summary = document.querySelector('[data-error-summary]');
   const errorList = summary.querySelector('ul');
   const fallbackText = document.querySelector('[data-fallback-text]');
-  const categories = { map: 'Googleマップの整備', lp: 'LP・ホームページ制作', advisor: 'デジタル顧問・セットの相談', app: '業務改善ツール制作', follow: '追客整備', content: '記事制作・Instagram運用', undecided: 'まだ決まっていない' };
+  const categories = { map: 'Googleマップ整備', lp: 'ホームページ・LP制作', web: 'ホームページ・LP制作', seo: '今のサイトのSEO・AIO・LLMO対策', advisor: 'デジタル顧問', app: '業務改善ツール制作', follow: 'まだ決まっていない', content: 'まだ決まっていない', undecided: 'まだ決まっていない' };
   const chosen = categories[new URLSearchParams(window.location.search).get('service')];
   if (chosen && !form.elements.category.value) form.elements.category.value = chosen;
   const showStatus = (message, state = '') => { status.textContent = message; status.dataset.state = state; };
