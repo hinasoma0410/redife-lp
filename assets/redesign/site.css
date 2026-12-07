@@ -98,3 +98,22 @@
 @media(max-width:600px){.article-decision{padding:20px 16px}.article-decision figcaption{font-size:20px}.seo-article .article-decision-path{grid-template-columns:minmax(0,1fr);gap:6px}.article-decision-case{font-size:18px}.article-decision-arrow{justify-self:start;line-height:1;transform:rotate(90deg);margin:2px 12px}.article-decision-result{padding:12px 16px}}
 
 @media(max-width:600px){.article-decision figcaption .phrase{display:block}}
+
+@media (max-width: 820px) {
+  .site-footer .brand small {
+    display: block;
+  }
+}
+
+@media (max-width: 700px) {
+  .site-footer .brand {
+    display: inline-grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 2px 12px;
+    max-width: 100%;
+    text-align: left;
+  }
+  .site-footer .brand img {
+    grid-row: span 2;
+  }
+}
