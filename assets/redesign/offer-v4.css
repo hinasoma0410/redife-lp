@@ -32,7 +32,7 @@
   object-fit: cover;
 }
 .home-needs-v4 .need-card-case > img {
-  object-position: center 8%;
+  object-position: center 42%;
 }
 .home-needs-v4 .need-card-report {
   display: grid;
@@ -70,8 +70,8 @@
 }
 .home-needs-v4 .need-card .need-card-caption {
   position: absolute;
-  top: 14px;
-  left: 12px;
+  right: 12px;
+  bottom: 10px;
   padding: 3px 8px;
   color: var(--green);
   background: var(--white);
@@ -177,7 +177,7 @@
   padding: 0;
   margin: 24px 0;
 }
-.v4-service-flow > li, .v4-additional-services > div {
+.v4-service-flow > li {
   background: var(--paper);
   border-top: 2px solid var(--green);
   padding: 22px;
@@ -187,19 +187,11 @@
   color: var(--green);
   font-weight: 700;
 }
-.v4-service-flow h3, .v4-additional-services h3 {
+.v4-service-flow h3 {
   margin: 0 0 12px;
 }
 .v4-service-flow .link-arrow {
   margin-top: 10px;
-}
-.v4-additional-services {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-}
-.v4-additional-services p {
-  margin-bottom: 0;
 }
 .v4-glossary-help {
   margin-top: 24px;
@@ -207,6 +199,70 @@
 .v4-glossary-help summary {
   color: var(--green);
   cursor: pointer;
+}
+#works .work-card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 8px;
+}
+#works .work-card .note strong {
+  color: var(--green);
+}
+#diagnosis .diagnosis-inner {
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1fr);
+  grid-template-areas: "sample description";
+}
+.diagnosis-description {
+  grid-area: description;
+}
+.diagnosis-report {
+  grid-area: sample;
+  min-width: 0;
+  margin: 0;
+  padding: clamp(16px, 2.4vw, 28px);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--green);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.diagnosis-report figcaption {
+  display: grid;
+  gap: 3px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.diagnosis-report figcaption strong {
+  color: var(--green);
+  font: 700 clamp(18px, 2.1vw, 24px)/1.45 var(--serif);
+}
+.diagnosis-report-label, .diagnosis-report dt {
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 700;
+}
+.diagnosis-report dl {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 0;
+}
+.diagnosis-report dl > div {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.diagnosis-report dd {
+  margin: 2px 0 0;
+}
+.diagnosis-report dd strong {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 16px;
+}
+#profile .profile-grid {
+  align-items: start;
 }
 .search-glossary, .operator-credentials, .v4-details {
   margin: 18px 0;
@@ -326,11 +382,18 @@
   }
 }
 @media (max-width: 700px) {
-  .v4-service-flow, .v4-additional-services {
+  .v4-service-flow {
     grid-template-columns: 1fr;
   }
-  .v4-service-flow > li, .v4-additional-services > div {
+  .v4-service-flow > li {
     padding: 16px;
+  }
+  #diagnosis .diagnosis-inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "description" "sample";
+  }
+  #profile .profile-eyebrow {
+    text-align: center;
   }
   .v4-operator {
     grid-template-columns: 1fr;
