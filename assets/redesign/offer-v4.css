@@ -11,6 +11,7 @@
   min-height: 0;
 }
 .home-needs-v4 .need-card-featured {
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto 1fr;
   align-items: stretch;
   gap: 0;
