@@ -7,7 +7,9 @@
   const banner = document.querySelector('[data-analytics-banner]');
   const settings = document.querySelector('[data-analytics-settings]');
   if (!banner || !settings) return;
-  const entry = document.querySelector('.home-hero, .split-hero, .legal-hero') ?? document.querySelector('.site-header');
+  const entry = document.querySelector('.home-needs-v4')
+    ?? document.querySelector('.home-hero, .split-hero, .legal-hero')
+    ?? document.querySelector('.site-header');
   entry?.after(banner);
   let consent = null;
   let started = false;
