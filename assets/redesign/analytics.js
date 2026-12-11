@@ -42,12 +42,18 @@
     window.gtag('consent', 'default', denied);
     window.gtag('consent', 'update', { ...denied, analytics_storage: 'granted' });
     window.gtag('js', new Date());
-    // Only canonical page URLs and referrer origins: no query strings, fragments or form values.
+    // Keep only the campaign parameters on the canonical page URL.
     const canonical = document.querySelector('link[rel="canonical"]')?.href;
-    const pageUrl = canonical && canonical.startsWith('https://redaifu.com/') ? canonical : 'https://redaifu.com/';
+    const pageUrl = new URL(canonical && canonical.startsWith('https://redaifu.com/') ? canonical : 'https://redaifu.com/');
+    pageUrl.search = '';
+    pageUrl.hash = '';
+    const campaignParameters = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
+    for (const [name, value] of new URLSearchParams(location.search)) {
+      if (campaignParameters.includes(name)) pageUrl.searchParams.append(name, value);
+    }
     window.gtag('config', measurementId, {
       send_page_view: false,
-      page_location: pageUrl,
+      page_location: pageUrl.href,
       page_referrer: cleanReferrer(),
       page_title: document.title,
       allow_google_signals: false,
