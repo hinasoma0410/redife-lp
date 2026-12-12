@@ -1,6 +1,100 @@
-/* LP service page only: pricing and scope clarification. */
-.lp-hero-summary{border-left:3px solid #194c3d;padding:12px 18px;margin:22px 0;background:#fff}
-.lp-hero-summary p{margin:0 0 8px}.lp-hero-price strong{display:block;font-size:clamp(26px,3vw,36px);color:#194c3d}.lp-hero-price small{font-size:14px;font-weight:400}
-.lp-plan-table{margin:28px 0}.lp-plan-table table{width:100%;border-collapse:collapse;table-layout:fixed;background:#fff}.lp-plan-table caption{text-align:left;margin-bottom:12px;font-weight:700}.lp-plan-table th,.lp-plan-table td{padding:20px;border:1px solid #d9dfd8;text-align:left;vertical-align:top;overflow-wrap:anywhere}.lp-plan-table thead th{background:#194c3d;color:#fff}.lp-plan-table th:first-child{width:25%}.lp-plan-table small{display:block;margin-top:8px;font-size:13px}.lp-total-row{background:#eef2e9}.lp-total-row strong{font-size:24px;color:#194c3d}.lp-amount{white-space:nowrap}
-.lp-maintenance-details{margin-top:28px;border-top:1px solid #cbd6cd;border-bottom:1px solid #cbd6cd}.lp-maintenance-details summary{padding:22px 4px;cursor:pointer;font-weight:700}.lp-maintenance-details .lp-maintenance{margin-top:0}.lp-maintenance-details summary:focus-visible{outline:2px solid #194c3d;outline-offset:3px}
-@media(max-width:600px){.lp-plan-table th,.lp-plan-table td{padding:12px 8px;font-size:14px}.lp-plan-table th:first-child{width:22%}.lp-total-row strong{font-size:18px;white-space:nowrap}.lp-minimum{display:block;font-size:13px}.lp-plan-table th{font-size:12px}.lp-plan-table small{font-size:12px}.lp-hero-summary{padding:12px}.lp-maintenance-details summary{font-size:15px}}
+/* Styles scoped to /services/lp/. */
+.eyebrow {display:flex; align-items:center; gap:12px; letter-spacing:.14em}
+.eyebrow::before {content:""; width:32px; height:1px; background:currentColor}
+.split-hero h1 {font-size:clamp(31px,3.65vw,52px); margin-bottom:6px; color:var(--green)}
+.lp-promise {font:600 clamp(18px,1.75vw,25px)/1.6 var(--serif); margin-bottom:18px}
+.split-hero .hero-lead {font-size:16px; text-wrap:balance}
+.lp-summary {display:grid; grid-template-columns:1fr 1.12fr; margin:24px 0 12px; padding:17px 0;
+  border-block:1px solid var(--line); max-width:520px}
+.lp-summary p {margin:0; line-height:1.4}
+.lp-summary p+p {padding-left:clamp(16px,2.5vw,40px); border-left:1px solid var(--line)}
+.lp-summary span {display:block; color:var(--muted); font-size:14px}
+.lp-summary strong,.lp-amount strong {font:600 clamp(34px,3.4vw,48px)/1.28 var(--serif); color:var(--green)}
+.lp-summary small,.lp-amount small {font-size:.54em; margin-inline:3px}
+.lp-includes {font-weight:600; font-size:15px; margin-bottom:5px; color:var(--green)}
+.split-hero .actions {flex-direction:row; align-items:center; gap:10px 22px}
+.split-hero .link-arrow {font-size:14px}
+.subnav a {padding-inline:clamp(12px,2vw,30px)}
+.work-grid {margin-top:30px}
+.work-card {display:flex; flex-direction:column}
+.work-card h3 {font-family:var(--serif); margin:4px 0 12px; font-size:clamp(20px,1.9vw,26px)}
+.work-card .lp-location {margin-top:18px; font-weight:700; color:var(--green)}
+.work-card .lp-case {font-size:15px; color:var(--ink); margin-bottom:12px}
+#works .work-card-links {margin-top:auto; gap:0 22px; border-top:1px solid var(--line); padding-top:6px}
+.lp-benefits {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(24px,3.2vw,50px); margin-top:34px}
+.lp-benefits h3 {font:700 clamp(17px,1.5vw,21px)/1.6 var(--sans); margin-top:16px}
+.lp-benefits p {margin-bottom:0; color:var(--muted)}
+.lp-price-layout {display:grid; grid-template-columns:1fr 2fr; align-items:start; gap:clamp(24px,4vw,60px); margin:30px 0}
+.lp-amount {background:var(--soft); padding:clamp(20px,2.4vw,36px); border-top:3px solid var(--green); color:var(--green)}
+.lp-amount p:first-child {margin:0 0 8px; font-weight:bold}
+.lp-amount p:last-child {font-size:15px; color:var(--ink); margin:16px 0 0}
+.lp-amount strong {font-size:clamp(40px,4.1vw,58px)}
+.lp-amount span {font-size:14px}
+.lp-costs {margin:0; border-top:1px solid var(--line)}
+.lp-costs div {display:grid; grid-template-columns:8em 1fr; padding:17px 0; gap:18px; border-bottom:1px solid var(--line)}
+.lp-costs dt {font-weight:bold; color:var(--green)}
+.lp-costs dd {margin:0}
+#price .actions {gap:8px 26px}
+.flow h3 {font-size:clamp(16px,1.5vw,20px)}
+.lp-profile {display:grid; grid-template-columns:1fr minmax(220px,30%); gap:5%; align-items:start}
+.lp-profile .portrait {width:min(100%,280px); margin-top:42px}
+.lp-aftercare {border-block:1px solid var(--line)}
+.lp-aftercare summary {padding:22px 0; font-weight:700; color:var(--green); cursor:pointer}
+.lp-aftercare details[open] {padding-bottom:24px}
+#guides {padding-top:0}
+#guides h3 {text-wrap:balance}
+@media(min-width:1040px) {
+  #guides .seo-link-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:821px) and (max-width:980px) {
+  .site-header .brand small {display:none}
+}
+.cta-small .actions {flex-direction:column; gap:6px; align-items:center}
+.cta-small .btn {white-space:nowrap}
+@media(max-width:1030px) {
+  .lp-costs div {grid-template-columns:1fr; gap:4px; padding-block:14px}
+  .lp-price-layout {grid-template-columns:1fr 1.5fr}
+  .lp-benefits h3 {font-size:17px; text-wrap:balance}
+  .lp-summary span {font-size:13px}
+  .lp-includes {font-size:14px}
+  #works .work-card-links {flex-direction:column; align-items:start}
+  .split-hero .actions {gap:6px 18px}
+  .lp-profile .operator-credentials>div {grid-template-columns:1fr; gap:3px}
+}
+@media(max-width:820px) {
+  .lp-benefits, .flow {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lp-benefits>div:last-child {grid-column:1/-1}
+  .split-hero .hero-lead {font-size:15px}
+  .split-hero h1 {font-size:30px}
+  .work-card .lp-location {font-size:12px}
+  .lp-amount {padding:18px}
+  .cta-small .btn {font-size:15px}
+}
+@media(max-width:700px) {
+  .split-hero h1 {font-size:clamp(28px,8.2vw,36px)}
+  .split-hero-copy {padding-bottom:14px}
+  .split-hero-copy .note {margin-bottom:16px; font-size:13px}
+  .split-hero-copy .lp-promise {font-size:clamp(17px,5vw,21px); margin-bottom:12px}
+  .lp-summary {margin-top:16px; padding:14px 0; max-width:none}
+  .lp-summary strong {font-size:34px}
+  .lp-summary p+p {padding-left:16px}
+  .lp-includes {font-size:clamp(12.5px,3.7vw,15px)}
+  .split-hero .actions, #price .actions, .cta-small .actions {display:flex; flex-direction:column; align-items:center; gap:4px}
+  .split-hero-visual {min-height:0; aspect-ratio:1.85}
+  .subnav .container {grid-template-columns:repeat(3,1fr); gap:6px}
+  .subnav a {padding:9px 2px}
+  .section h2 {font-size:clamp(23px,6.7vw,29px)}
+  .work-card h3 {font-size:23px}
+  .work-card .lp-location {font-size:13px}
+  #works .work-card-links {flex-direction:row; gap:0 16px}
+  .work-card .link-arrow {font-size:13px; gap:6px}
+  .lp-benefits, .lp-price-layout, .flow {grid-template-columns:1fr; gap:24px}
+  .lp-benefits>div {display:grid; grid-template-columns:34px 1fr; align-items:center; gap:8px 14px}
+  .lp-benefits h3 {margin:0; font-size:16px}
+  .lp-benefits p {grid-column:1/-1; font-size:15px}
+  .lp-profile {display:flex; flex-direction:column; gap:12px; align-items:start}
+  .lp-profile .portrait {width:124px; order:-1; margin:0}
+  .lp-profile h2 {margin-bottom:12px}
+  .flow h3 {font-size:18px}
+  #price .btn,.cta-small .btn {width:100%; padding-inline:10px; font-size:15px}
+}
