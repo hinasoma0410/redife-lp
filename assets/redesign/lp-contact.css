@@ -1,0 +1,24 @@
+/* The two LP inquiry routes share the existing contact form. */
+.lp-contact-grid .lp-form-heading {
+  color: var(--green);
+  font-size: clamp(23px, 3vw, 32px);
+  margin-bottom: 16px;
+}
+.lp-contact-grid .contact-left { padding-top: 16px; }
+.lp-contact-grid .contact-left h2 { font-size: 26px; }
+.lp-contact-grid .contact-left h3 { font-size: 22px; }
+.lp-contact-grid .contact-left section { border-top: 1px solid var(--line); padding-top: 24px; }
+@media (max-width: 700px) {
+  .lp-contact-grid .form-panel { grid-row: 1; scroll-margin-top: 8px; }
+  .lp-contact-grid .contact-left { padding: 0; }
+}
+@media (min-width: 821px) and (max-width: 980px) {
+  body:has(.lp-contact-grid) .site-header .brand small { display: none; }
+}
+.lp-contact-grid .fallback h3 { text-wrap: balance; }
+.lp-contact-grid .fallback .email-address { font-size: 16px; letter-spacing: 0; }
+@media (max-width: 430px) {
+  .lp-contact-grid .fallback { padding-inline: 12px; }
+  .lp-contact-grid .fallback h3 { font-size: 15px; }
+  .lp-contact-grid .fallback .email-address { font-size: 14px; }
+}
