@@ -1,0 +1,66 @@
+/* LPの発注者向け記事の図表 */
+.seo-article.lp-read {max-width:810px}
+.lp-read p,.lp-read dd {line-height:1.95}
+.lp-read .article-title .phrase {max-width:none}
+.lp-read h2,.lp-read h3 {text-wrap:balance;line-break:strict}
+.lp-read h2 {letter-spacing:.015em}
+.lp-read h3 {font-size:clamp(20px,2.4vw,24px)}
+.lp-read a:not(.btn) {text-underline-offset:.22em}
+.lp-read .source-note {color:#435e54;font-size:14px}
+.lp-read figcaption,.lp-read .calc-head {font-family:var(--serif);font-size:clamp(20px,2.2vw,24px);font-weight:600;color:var(--green);line-height:1.5}
+.lp-read figcaption span {display:block;font:400 14px/1.7 var(--sans, sans-serif);color:#496458;margin-top:7px}
+.price-sheet,.sum-fig,.route-fig,.calc {margin:26px 0;background:#f4f6f1;border-top:3px solid var(--green);padding:clamp(16px,3vw,30px)}
+.price-sheet dl,.lp-read .ask-list {margin:14px 0 0}
+.price-sheet dl>div,.ask-list>div,.route-fig>div {border-top:1px solid #c7d4ca;padding:18px 0}
+.price-sheet dl>div:last-child,.route-fig>div:last-child {padding-bottom:0}
+.price-sheet dt {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;color:var(--green);font-weight:600}
+.price-sheet dt b {font:600 24px/1.6 var(--serif);white-space:nowrap}
+.price-sheet dd,.ask-list dd {margin:6px 0 0}
+.ask-list dt {font-size:18px;color:var(--green);font-weight:700;line-height:1.7}
+.sum-row {margin-top:20px}
+.sum-row span {display:flex;margin-top:6px;align-items:center;background:#e4ece2;position:relative;font-size:16px}
+.sum-row b {background:var(--green);color:#fff;width:86.95652%;padding:10px 12px;line-height:1.5}
+.sum-row i {flex:1;white-space:nowrap;font-size:14px;background:#d8e6cb;color:#214c38;position:absolute;top:0;bottom:0;right:0;width:13.04348%;display:grid;place-items:center;font-style:normal;font-weight:700}
+.sum-fig p {margin-top:18px}
+.route-fig>div {margin-top:20px}
+.route-fig ol {padding:0;margin:14px 0;list-style:none;display:flex;gap:28px}
+.route-fig li {display:grid;place-items:center;flex:1;position:relative;color:var(--green);background:white;border:1px solid #b8ccbf;padding:12px 8px;text-align:center;font-weight:600;margin:0!important}
+.route-fig li:last-child {background:var(--green);color:white;border-color:var(--green)}
+.route-fig li+li:before {content:"→";position:absolute;left:-29px;width:28px;top:calc(50% - .9em);color:var(--green)}
+.examples>section {border-left:3px solid #a1bda5;padding-left:22px;margin:28px 0}
+.calc-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.calc fieldset {margin:0;border:1px solid #b3c9bb;background:white;min-width:0;padding:18px}
+.calc legend {background:var(--green);font-weight:700;color:white;padding:3px 15px}
+.calc label {display:block;margin-bottom:12px;color:#324b3f;font-size:15px}
+.calc input {display:block;background:#fff;width:100%;box-sizing:border-box;margin-top:4px;border:1px solid #829e90;min-width:0;min-height:44px;padding:8px 10px;line-height:1.35;text-align:right;font-size:17px;border-radius:3px;color:#143b2e}
+.calc input[aria-invalid="true"] {border:2px solid #943d24;background:#fff8f4}
+.calc output {display:block;color:var(--green);font-weight:700;font-size:18px;line-height:1.5;overflow-wrap:anywhere}
+.calc [data-result] {color:var(--green);font-weight:700;margin:20px 0 4px}
+.calc button {border:0;background:transparent;text-decoration:underline;text-underline-offset:.3em;padding:10px 0;font-size:15px;min-height:44px}
+.calc label,.calc .source-note {line-height:1.7}
+@media(max-width:780px){
+  .sum-row b {width:70%}
+  .sum-row i {width:30%}
+  .sum-row span {background:transparent}
+  .sum-row b,.sum-row i {background:transparent;color:#194c3d;position:static;text-align:left;display:block;font-size:16px;padding:6px 0 0}
+  .sum-row span::before {content:"";position:absolute;bottom:100%;width:100%;height:9px;background:linear-gradient(to right,var(--green) 86.95652%,var(--end,#e4ece2) 86.95652%)}
+  .sum-row:last-of-type span {--end:#a1bc79}
+  .sum-row span {margin-top:16px}
+  .sum-row i {width:auto}
+  .sum-row b {width:auto}
+}
+@media(max-width:620px){
+  .calc-grid,.route-fig ol {display:grid;grid-template-columns:minmax(0,1fr)}
+  .route-fig li+li:before {content:"↓";left:calc(50% - 14px);top:-31px}
+  .lp-read .article-title .phrase {font-size:clamp(22px,6.65vw,29px)}
+  .lp-read h2 {font-size:clamp(22px,5.5vw,26px)}
+  .lp-read .seo-toc {gap:5px;padding:14px 0}
+  .lp-read .seo-toc a {line-height:1.6;padding:8px 0}
+  .lp-read .seo-article-cta {padding:22px 16px}
+  .lp-read .actions .btn {padding-inline:8px}
+  .examples>section {padding-left:14px}
+}
+.lp-read .bound {display:inline-block;max-width:100%;vertical-align:baseline}
+.lp-read h2,.lp-read h3 {word-break:normal}
+#no-copy,#compare,.lp-read section[id] {scroll-margin-top:108px}
+@media(max-width:360px){.lp-read h2{font-size:21px}}
