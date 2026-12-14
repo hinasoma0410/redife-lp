@@ -24,7 +24,7 @@
   const summary = document.querySelector('[data-error-summary]');
   const errorList = summary.querySelector('ul');
   const fallbackText = document.querySelector('[data-fallback-text]');
-  const categories = { map: 'Googleマップ整備', lp: 'ホームページ・LP制作', web: 'ホームページ・LP制作', seo: '今のサイトのSEO・AIO・LLMO対策', advisor: 'デジタル顧問', app: '業務改善ツール制作', follow: 'まだ決まっていない', content: 'まだ決まっていない', undecided: 'まだ決まっていない' };
+  const categories = { map: 'Googleマップ整備', lp: 'ホームページ・LP制作', web: 'ホームページ・LP制作', seo: '今のサイトのSEO・AIO・LLMO対策', advisor: 'デジタル顧問', app: '業務改善ツール制作', follow: '見積もり後の追客管理', content: 'まだ決まっていない', undecided: 'まだ決まっていない' };
   const chosen = categories[new URLSearchParams(window.location.search).get('service')];
   if (chosen && !form.elements.category.value) form.elements.category.value = chosen;
   const showStatus = (message, state = '') => { status.textContent = message; status.dataset.state = state; };
@@ -33,13 +33,18 @@
   let sending = false;
   let sent = false;
   const messages = { name: 'お名前を入力してください。', email: 'メールアドレスの形式をご確認ください。', category: '相談したいことを選んでください。', message: '相談内容を入力してください。', privacy: '送信への同意を確認してください。', url: 'URLはhttps://またはhttp://から入力してください。' };
-  const validate = () => {
+  const requireIdentity = form.querySelector('[data-require-identity]') !== null;
+  messages.company = '店名・会社名かURLが必要です。';
+  const validate = (moveFocus = true) => {
     errorList.replaceChildren();
     let firstInvalid = null;
-    for (const name of ['name', 'email', 'category', 'url', 'message', 'privacy']) {
+    const missingIdentity = requireIdentity && !form.elements.company.value.trim() && !form.elements.url.value.trim();
+    for (const name of ['name', 'email', 'category', 'company', 'url', 'message', 'privacy']) {
       const input = form.elements[name];
       const error = document.getElementById(input.id + '-error');
       let valid = input.checkValidity();
+      // Report the pair once, at its first field. URL format is still checked independently.
+      if (name === 'company' && missingIdentity) valid = false;
       if (input.required && input.type !== 'checkbox' && !input.value.trim()) valid = false;
       if (name === 'url' && input.value.trim() && !/^https?:\/\//i.test(input.value.trim())) valid = false;
       error.textContent = valid ? '' : messages[name];
@@ -54,10 +59,15 @@
         item.append(link); errorList.append(item);
       }
     }
+    if (missingIdentity) form.elements.url.setAttribute('aria-invalid', 'true');
     summary.hidden = !firstInvalid;
-    if (firstInvalid) firstInvalid.focus();
+    if (moveFocus && firstInvalid) firstInvalid.focus();
     return !firstInvalid;
   };
+  form.addEventListener('input', (event) => {
+    if (summary.hidden || !['company', 'url'].includes(event.target.name)) return;
+    if (validate(false)) showStatus('');
+  });
   const compose = () => {
     const values = new FormData(form);
     const value = (key) => String(values.get(key) || '').trim();
