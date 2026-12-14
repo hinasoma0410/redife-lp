@@ -11,7 +11,7 @@
   const isEstimate = intent === 'estimate';
   // Existing links with only service=lp still lead to the free diagnosis.
   document.querySelector('.split-hero').remove();
-  for (const link of document.querySelectorAll('.site-nav a[href="/contact/#email-form"], .menu-dialog a[href="/contact/#email-form"]')) {
+  for (const link of document.querySelectorAll('.site-nav a[href="#email-form"], .menu-dialog a[href="#email-form"]')) {
     link.href = '/services/lp/';
     link.firstChild.textContent = 'LP制作に戻る';
   }
@@ -21,7 +21,14 @@
   document.querySelector('.breadcrumb [aria-current]').textContent = 'LP制作のご相談・お見積もり';
   document.title = 'LP制作のご相談・お見積もり｜リダイフ';
   form.querySelector('label[for="url"]').firstChild.textContent = '現在のサイトURL';
-  document.getElementById('url-note').textContent = 'ホームページがない方は空欄で構いません。';
+  // LP requests can be made before a company name or website is available.
+  const identity = document.getElementById('contact-identity');
+  identity.removeAttribute('data-require-identity');
+  identity.querySelector('legend').firstChild.textContent = 'お店・会社の情報';
+  const badge = identity.querySelector('.badge');
+  badge.textContent = '任意';
+  badge.classList.add('badge-optional');
+  document.getElementById('url-note').textContent = '店名・会社名やサイトURLは、未定の場合は空欄で構いません。';
   document.getElementById('form-instructions').textContent = '紹介したい商品やサービスを、分かる範囲でお書きください。ご入力のメールアドレスへ3営業日以内に返信します。';
   category.replaceChildren(new Option('LP制作の相談'), new Option('LP制作の見積もり'));
   category.selectedIndex = isEstimate ? 1 : 0;
