@@ -1,0 +1,128 @@
+
+/* Example of the copy and structure reviewed at step 03. */
+.lp-draft-link {
+  display:inline-flex; align-items:center; gap:9px; min-height:44px;
+  margin-top:5px; font-size:15px; font-weight:600;
+}
+.lp-draft-link::after {
+  content:""; width:7px; height:7px; border:solid currentColor; border-width:0 1.5px 1.5px 0;
+  transform:translateY(-2px) rotate(45deg)
+}
+.lp-draft-link:hover { text-decoration-thickness:2px }
+.lp-draft {
+  margin-top:44px; border-top:1px solid var(--line); padding-top:36px;
+  --draft-pad:clamp(28px,3.35vw,52px)
+}
+.lp-draft-heading { display:flex; gap:20px; align-items:center; margin-bottom:24px; flex-wrap:wrap }
+.lp-draft-heading h3 {
+  font:600 clamp(27px,2.4vw,34px)/1.45 var(--serif); margin:0; color:var(--green)
+}
+.lp-draft-heading p {
+  color:var(--muted); font-size:15px; line-height:1.3; border-left:1px solid #acbdb2;
+  padding-left:20px; margin:0
+}
+.lp-draft-sheet {
+  display:grid; grid-template-columns:38% 62%; background:white;
+  border-radius:10px; border:1px solid #cbd6cb;
+  box-shadow:0 5px 18px rgba(29,68,49,.035)
+}
+.lp-draft h4 {
+  display:flex; align-items:center; gap:11px; letter-spacing:.045em; color:var(--green);
+  margin:0; font:700 18px/1.6 var(--sans)
+}
+.lp-draft-hearing, .lp-draft-copy {
+  min-width:0; position:relative; padding:clamp(26px,2.55vw,38px) var(--draft-pad);
+}
+.lp-draft-hearing {
+  border-radius:9px 0 0 9px; background:#eaf0e7;
+  border-right:1px solid #d5dfd3;
+}
+.lp-draft-notes {
+  font-size:clamp(15px,1.2vw,17px); line-height:2.05; margin-top:24px;
+  background:repeating-linear-gradient(to bottom,transparent 0 calc(2.05em - 1px),#cfdccc calc(2.05em - 1px) 2.05em);
+  color:#31443a; line-break:strict;
+}
+.lp-draft-notes p { margin:0; text-wrap:balance }
+.lp-draft-notes p+p { margin-top:2.05em }
+.lp-draft-notes mark {
+  white-space:nowrap;
+  color:var(--green); font-weight:600;
+  background:linear-gradient(transparent 67%,#f6e4a5 67% 96%,transparent 96%)
+}
+.lp-draft-direction {
+  position:absolute; z-index:1; top:48%; right:0; transform:translateX(50%); color:var(--green)
+}
+.lp-draft-notes span,.lp-draft-body span,.lp-draft-reserve span { display:inline-block; max-width:100% }
+.lp-draft-review p { text-wrap:balance }
+.lp-draft-copy { padding-left:calc(var(--draft-pad) + 9px) }
+.lp-draft-copy dl { margin:22px 0 0 }
+.lp-draft-copy dt { font-size:13px; font-weight:700; color:#446958; letter-spacing:.06em }
+.lp-draft-copy dd { margin:3px 0 0; line-height:1.82; line-break:strict }
+.lp-draft-title dd {
+  color:var(--green); font:600 clamp(23px,2.18vw,32px)/1.46 var(--serif); letter-spacing:.035em
+}
+.lp-draft-title dd span { display:block }
+.lp-draft-skate {
+  position:absolute; width:31%; right:5%; top:6%; pointer-events:none
+}
+.lp-draft-body { margin-top:20px }
+.lp-draft-reserve {
+  margin-top:19px; border-top:1px solid #dbe3da; padding-top:17px
+}
+.lp-draft-label { display:flex; gap:4px 18px; align-items:center; flex-wrap:wrap; margin-top:14px }
+.lp-draft-label dd { color:var(--green); font-weight:bold; margin:0 }
+.lp-draft-review {
+  display:grid; grid-template-columns:24px auto 1fr; align-items:baseline;
+  column-gap:10px; margin-top:24px; font-size:15px; color:var(--muted)
+}
+.lp-draft-review img { align-self:start; margin-top:1px; filter:brightness(0) saturate(100%) invert(26%) sepia(10%) saturate(1930%) hue-rotate(108deg) }
+.lp-draft-review h4 { font-size:16px; margin-right:14px }
+.lp-draft-review p { margin:0; line-break:strict }
+@media (min-width:701px) and (max-width:1000px) {
+  .lp-draft { --draft-pad:25px }
+  .lp-draft-sheet { grid-template-columns:39% 61% }
+  .lp-draft-direction { width:36px }
+  .lp-draft-skate { width:26%; right:4%; top:9% }
+  .lp-draft-title dd { font-size:clamp(20px,2.6vw,24px) }
+  .lp-draft-review p span { display:block }
+  .lp-draft-notes p+p { margin-top:1.025em }
+  .lp-draft-notes { background:none }
+}
+@media (max-width:700px) {
+  .lp-benefits .lp-draft-link { grid-column:1/-1; margin-top:0 }
+  .lp-draft { --draft-pad:clamp(18px,5vw,28px); padding-top:25px; margin-top:30px }
+  .lp-draft-heading { gap:6px 12px; margin-bottom:18px }
+  .lp-draft-heading h3 { font-size:clamp(22px,6.3vw,27px) }
+  .lp-draft-heading p { font-size:13px; padding-left:12px }
+  .lp-draft-sheet { grid-template-columns:100% }
+  .lp-draft-hearing { border-radius:9px 9px 0 0; padding-block:20px 29px; border-right:0; border-bottom:1px solid var(--line) }
+  .lp-draft h4 { font-size:16px; gap:8px }
+  .lp-draft-notes { margin-top:12px; line-height:1.9; background:none }
+  .lp-draft-notes p+p { margin-top:.7em }
+  .lp-draft-direction { top:auto; right:50%; bottom:0; width:42px; transform:translate(50%,50%) rotate(90deg) }
+  .lp-draft-copy { padding:30px var(--draft-pad) 22px }
+  .lp-draft-copy dl { margin-top:18px }
+  .lp-draft-title dd { font-size:clamp(19px,5.15vw,28px); line-height:1.5; letter-spacing:.01em }
+  .lp-draft-skate { width:clamp(86px,26vw,146px); top:30px; right:4% }
+  .lp-draft-body { margin-top:16px }
+  .lp-draft-body dd, .lp-draft-reserve dd { font-size:15px }
+  .lp-draft-reserve { margin-top:15px; padding-top:13px }
+  .lp-draft-label { display:block; margin-top:12px }
+  .lp-draft-label dd { margin-top:3px; font-size:15px }
+  .lp-draft-review { margin-top:20px; grid-template-columns:22px 1fr; gap:6px 8px }
+  .lp-draft-review img { width:22px }
+  .lp-draft-review h4 { margin:0 }
+  .lp-draft-review p { grid-column:1/-1; align-self:start; text-wrap:wrap }
+  .lp-draft-review p span { display:block }
+}
+@media (max-width:370px) {
+  .lp-draft-body dd { letter-spacing:0 }
+  .lp-draft-skate { width:75px; top:26px; right:3% }
+  .lp-draft-heading { column-gap:9px }
+  .lp-draft-heading p { padding-left:9px; font-size:12px }
+}
+@media (max-width:315px) {
+  .lp-draft-notes mark { white-space:normal }
+  .lp-draft-skate { display:none }
+  .lp-draft-heading p { border:none; padding:0 }
+}
