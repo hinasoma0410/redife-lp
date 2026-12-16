@@ -31,42 +31,13 @@
   height: 100%;
   object-fit: cover;
 }
-.home-needs-v4 .need-card-case > img {
-  object-position: center 42%;
+.home-needs-v4 .need-card-stay > img {
+  /* Show the dining area inside the margins of the published screen. */
+  object-position: center 35%;
+  transform: scale(1.16);
 }
-.home-needs-v4 .need-card-report {
-  display: grid;
-  align-content: center;
-  width: 100%;
-  min-height: 148px;
-  gap: clamp(6px, 1vw, 12px);
-  padding: clamp(14px, 2vw, 26px);
-  border-top: 3px solid var(--green);
-  background: var(--paper);
-  color: var(--ink);
-}
-.home-needs-v4 .need-card-report-title {
-  margin: 0;
-  color: var(--green);
-  font: 700 clamp(18px, 1.8vw, 24px)/1.4 var(--serif);
-}
-.home-needs-v4 .need-card-report-findings {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  gap: 4px 10px;
-  margin: 0;
-  padding-top: 6px;
-  border-top: 1px solid var(--line);
-  font: 400 clamp(14px, 1.35vw, 17px)/1.45 var(--sans);
-}
-.home-needs-v4 .need-card-report-findings dt {
-  color: var(--green);
-  font-weight: 700;
-}
-.home-needs-v4 .need-card-report-findings dd {
-  margin: 0;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
+.home-needs-v4 .need-card-sauna > img {
+  object-position: center 35%;
 }
 .home-needs-v4 .need-card .need-card-caption {
   position: absolute;
@@ -93,6 +64,7 @@
   font: 700 clamp(18px, 1.8vw, 23px)/1.55 var(--sans);
   line-break: strict;
   word-break: keep-all;
+  text-wrap: balance;
   overflow-wrap: anywhere;
 }
 .home-needs-v4 .need-card-description {
@@ -103,6 +75,7 @@
   line-height: 1.6;
   word-break: keep-all;
   overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 .home-needs-v4 .need-card-footer {
   display: flex;
@@ -119,11 +92,14 @@
   font-weight: 700;
   line-height: 1.45;
 }
+.home-needs-v4 .need-card-featured .need-card-price {
+  font-size: clamp(18px, 1.55vw, 21px);
+}
 .home-needs-v4 .need-card-price-stages {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 4px 10px;
+  gap: 4px 8px;
 }
 .home-needs-v4 .need-card-price-stages > span {
   flex: none;
@@ -142,7 +118,7 @@
   padding: 16px clamp(14px, 2vw, 24px);
 }
 .home-needs-v4 .need-card-compact .need-card-title {
-  font-size: 18px;
+  font-size: clamp(16px, 1.7vw, 18px);
 }
 .home-needs-v4 .need-card-compact .need-card-price {
   margin-top: 4px;
@@ -357,15 +333,27 @@
 .v4-scope li + li {
   margin-top: 8px;
 }
+@media (min-width: 641px) and (max-width: 860px) {
+  /* Keep the two service headings on matching lines in narrow columns. */
+  .home-needs-v4 .need-card-featured .need-card-title { max-inline-size: 16em; }
+}
 @media (max-width: 640px) {
   .home-needs-v4 .needs-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .home-needs-v4 .need-card-report {
-    aspect-ratio: auto;
-  }
 }
 @media (max-width: 740px) {
+  .home-needs-v4 .need-card-compact {
+    grid-template-columns: 48px minmax(0, 1fr) 20px;
+    padding: 14px 12px;
+  }
+  .home-needs-v4 .need-card-thumb { aspect-ratio: 1; }
+  .home-needs-v4 .need-card .need-card-caption {
+    bottom: 6px;
+    right: 7px;
+    padding: 2px 6px;
+    font-size: 11px;
+  }
   .home-pricing-v4 .v4-support-prices {
     grid-template-columns: 1fr;
   }
