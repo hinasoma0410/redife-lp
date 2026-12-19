@@ -98,3 +98,88 @@
   .flow h3 {font-size:18px}
   #price .btn,.cta-small .btn {width:100%; padding-inline:10px; font-size:15px}
 }
+
+/* Okayama: on-site meetings and optional photography. */
+#scope {padding-bottom:0}
+.lp-local {padding-block:clamp(42px,4.2vw,64px) clamp(44px,5vw,72px)}
+.lp-local-layout {
+  display:grid; grid-template-columns:1fr 1fr; align-content:center;
+  gap:22px clamp(40px,5.3vw,84px); padding-top:clamp(40px,4vw,60px);
+  border-top:1px solid var(--line)
+}
+.lp-local-intro {align-self:end}
+.lp-local h2 {font-size:clamp(28px,2.75vw,40px); margin-bottom:18px}
+.lp-local-intro>p:last-child,.lp-local-photo p {margin-bottom:0; line-height:1.95; text-wrap:pretty}
+.lp-local .link-arrow {font-size:15px; gap:8px; line-height:1.5; margin-top:6px}
+.lp-local .link-arrow:hover {text-decoration-thickness:2px}
+.lp-local-photo {align-self:start; border-top:1px solid var(--line); padding-top:20px}
+.lp-local-photo h3 {
+  display:flex; gap:10px; align-items:center; margin:0 0 8px;
+  font:700 clamp(17px,1.4vw,20px)/1.55 var(--sans); color:var(--green)
+}
+.lp-local-photo strong {color:var(--green)}
+.lp-local-case {
+  grid-column:2; grid-row:1/3; align-self:center; background:var(--soft);
+  padding:clamp(20px,2.3vw,36px) clamp(22px,2.5vw,40px) 16px;
+  color:var(--green); line-break:strict
+}
+.lp-local-case figcaption {font:600 clamp(20px,1.7vw,25px)/1.5 var(--serif)}
+.lp-local-case figcaption .lp-local-client {
+  display:block; font:600 14px/1.6 var(--sans); margin-bottom:2px; letter-spacing:.04em
+}
+.lp-local-example {display:grid; grid-template-columns:1.15fr 1fr; align-items:center; gap:30px; margin:18px 0 6px}
+.lp-local-screen {width:100%; border:1px solid var(--line)}
+.lp-local-example dl {margin:0; font-size:15px}
+.lp-local-example dl>div {position:relative}
+.lp-local-example dl>div+div {margin-top:20px}
+.lp-local-example dl>div::before {
+  content:""; position:absolute; width:24px; height:1px; background:#658979; left:-34px; top:.82em
+}
+.lp-local-example dl>div::after {
+  content:""; position:absolute; width:7px; height:7px; border-radius:50%;
+  background:var(--green); left:-37px; top:calc(.82em - 3px)
+}
+.lp-local-example dt {font-weight:700; line-height:1.65}
+.lp-local-example dd {margin:4px 0 0; line-height:1.7; color:var(--ink); text-wrap:pretty}
+@media(min-width:901px) and (max-width:1100px) {
+  .lp-local-layout {grid-template-columns:1fr 1.1fr; column-gap:32px}
+  .lp-local h2 {font-size:clamp(26px,2.8vw,31px)}
+  .lp-local-example {grid-template-columns:1fr 1fr; gap:25px}
+  .lp-local-example dl>div::before {width:20px;left:-29px}
+  .lp-local-example dl>div::after {left:-32px}
+}
+@media(max-width:900px) {
+  .lp-local-layout {grid-template-columns:1fr; max-width:640px; gap:22px}
+  .lp-local-case {grid-column:auto;grid-row:auto;padding:24px 28px 12px}
+  .lp-local h2 {margin-bottom:14px}
+  .lp-local-photo {padding:0; border:0}
+  .lp-local {padding-block:36px 40px}
+  .lp-local-layout {padding-top:34px}
+}
+@media(max-width:550px) {
+  .lp-local h2 {font-size:clamp(24px,6.7vw,29px)}
+  .lp-local h2 .phrase {display:block}
+  .lp-local-case {padding:18px 18px 10px}
+  .lp-local-case figcaption .lp-local-client {margin-bottom:4px;font-size:13px}
+  .lp-local-example {display:block;margin:12px 0 0}
+  .lp-local-screen {max-width:245px; margin-inline:auto}
+  .lp-local-example dl {margin-top:18px}
+  .lp-local-example dl>div {display:grid;grid-template-columns:6.7em 1fr;column-gap:8px}
+  .lp-local-example dl>div+div {margin-top:10px}
+  .lp-local-example dl>div::before,.lp-local-example dl>div::after {display:none}
+  .lp-local-example dd {margin:0}
+  .lp-local .link-arrow {font-size:14px}
+}
+@media(max-width:360px) {
+  .lp-local-example dl {font-size:14px}
+  .lp-local-case {padding-inline:14px}
+  .lp-local-photo h3 {gap:7px; font-size:16px}
+}
+/* Without scripting the expanded mobile navigation obscures deep links. */
+@media (scripting:none) {
+  .lp-local-case > a {display:none}
+  .lp-local-case noscript {display:block}
+}
+@media (max-width:700px) {
+  html:not(.has-js) .site-header {position:static}
+}
