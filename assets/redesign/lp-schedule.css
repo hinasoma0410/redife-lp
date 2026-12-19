@@ -1,0 +1,79 @@
+/* LP制作ページの工程と、発注者が確認するタイミング */
+.lp-schedule {
+  --rail: 38px;
+  --gutter: clamp(16px,2.1vw,32px);
+  line-break: strict;
+}
+.lp-when {margin: 0 0 28px; line-height: 1.9; text-wrap: pretty}
+.lp-when strong {color: var(--green)}
+.lp-steps {
+  width: 100%; table-layout: fixed; text-align: left; border-spacing: 0;
+  line-height: 1.8; background: var(--white); border-block: 1px solid var(--line)
+}
+.lp-steps th, .lp-steps td {padding: 22px var(--gutter); vertical-align: middle}
+.lp-steps thead th {font-size: 15px; color: var(--green); padding-block: 14px; background: var(--soft)}
+.lp-steps thead th:first-child {width: 28%}
+.lp-steps thead th:last-child {width: 37%; background: var(--green); color: white}
+.lp-steps tbody tr+tr > * {border-top: 1px solid var(--line)}
+.lp-steps tbody th {
+  position: relative; font-size: clamp(16px,1.4vw,19px); color: var(--green);
+  padding-left: calc(var(--gutter) + var(--rail) + 14px); padding-right: 0
+}
+.lp-steps th span {
+  position: absolute; top: 50%; left: var(--gutter); transform: translateY(-50%);
+  width: var(--rail); height: var(--rail); border-radius: 50%; background: var(--green); color: white;
+  display: grid; place-items: center; font: 600 16px/1 var(--sans); letter-spacing: .04em;
+  z-index: 1; box-shadow: 0 0 0 5px white
+}
+.lp-steps tbody th::before {
+  position: absolute; content: ""; left: calc(var(--gutter) + var(--rail)/2 - 1px); top: -1px;
+  width: 2px; bottom: -1px; background: #92ab9b
+}
+.lp-steps tbody tr:first-child th::before {top: 50%}
+.lp-steps tbody tr:last-child th::before {bottom: 50%}
+.lp-steps td, .lp-when {word-break: keep-all; overflow-wrap: anywhere; text-wrap: pretty}
+.lp-steps td strong {color: var(--green); background: linear-gradient(transparent 66%,#dfeedd 66%)}
+.lp-steps td:last-child {background: #eff4ef}
+.lp-steps td b {display: none}
+.lp-timing-note {margin: 24px 0 0; display: flex; gap: 12px; align-items: flex-start}
+.lp-timing-note .icon {flex: none; margin-top: 1px}
+.lp-timing-note h3 {font: 600 18px/1.6 var(--sans); color: var(--green); margin: 0 0 5px}
+.lp-timing-note p {font-size: 15px; text-wrap: pretty; max-width: 57em}
+@media (min-width: 931px) and (max-width: 1130px) {
+  .lp-schedule {--gutter: 16px; --rail: 34px}
+  .lp-steps td {font-size: 15px}
+  .lp-steps thead th:first-child {width: 30%}
+  .lp-steps thead th:last-child {width: 36%}
+}
+@media (max-width: 930px) {
+  .lp-schedule {--rail: 34px; --gutter: 0px}
+  .lp-when {margin-bottom: 22px}
+  .lp-when strong {display: block; text-wrap: balance; margin-bottom: 4px}
+  .lp-steps,.lp-steps tbody,.lp-steps tr,.lp-steps th,.lp-steps td {display: block}
+  .lp-steps {background: transparent}
+  .lp-steps thead {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)}
+  .lp-steps tbody tr {position: relative; padding: 21px 0 22px calc(var(--rail) + 14px)}
+  .lp-steps tbody th {position: static; padding: 0; font-size: 19px; line-height: var(--rail)}
+  .lp-steps tbody th, .lp-steps tbody td, .lp-steps tbody tr+tr > * {border: 0}
+  .lp-steps tbody th {background: transparent}
+  .lp-steps th span {top: 21px; transform: none; font-size: 14px; box-shadow: 0 0 0 5px var(--paper)}
+  .lp-steps tbody tr:is(:first-child,:last-child) th::before {top: 21px}
+  .lp-steps tbody tr:last-child th::before {top: 0; bottom: auto; height: 21px}
+  .lp-steps td {padding: 0; margin-top: 8px; line-height: 1.75}
+  .lp-steps td:last-child {margin-top: 12px; padding: 12px 15px; background: #e8eee6}
+  .lp-steps td b {display: block; font-size: 14px; margin-bottom: 3px; color: var(--green)}
+  .lp-timing-note {margin-top: 22px}
+}
+@media (max-width: 480px) {
+  .lp-schedule {--rail: 30px}
+  .lp-steps tbody tr {padding-left: 41px; padding-block: 16px}
+  .lp-steps tbody th {font-size: 17px}
+  .lp-steps td {font-size: 15px; letter-spacing: 0}
+  .lp-steps td:last-child {padding: 10px 12px}
+  .lp-steps th span {top: 16px}
+  .lp-steps tbody tr:first-child th::before {top: 16px}
+  .lp-steps tbody tr:last-child th::before {height: 16px}
+  .lp-timing-note {gap: 9px}
+  .lp-timing-note h3 {font-size: 17px}
+  .lp-timing-note .icon {width: 23px}
+}
