@@ -1,0 +1,48 @@
+/* 制作費と継続費を同じ目盛りで比較 */
+.term-chart{margin:26px 0;padding:clamp(16px,3vw,30px);background:#fff;border:1px solid var(--line);border-top:3px solid var(--green)}
+.term-chart figcaption{line-break:strict}
+.term-chart .term-key{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:20px;color:#345244;font-size:14px}
+.term-key span::before{content:"";display:inline-block;width:13px;height:13px;background:var(--green);margin-right:7px;vertical-align:-1px}
+.term-key span+span::before{background:#91b8a1}
+.term-line{display:flex;align-items:baseline;justify-content:space-between;color:var(--green);margin:20px 0 8px}
+.term-line b{font:600 clamp(19px,2.4vw,26px)/1.5 var(--serif)}
+.term-bar{display:flex;width:100%;background:#edf1ed;border-radius:3px;overflow:hidden;height:21px}
+.term-bar::before,.term-bar::after{content:"";background:var(--green);width:29.411765%}
+.term-bar::after{background:#91b8a1;width:70.588235%}
+.term-bar.year-one::after{width:23.529412%}
+.lp-read .term-chart p{font-size:14px;color:#42564a;margin:6px 0 0;font-variant-numeric:tabular-nums;line-height:1.6}
+.term-check{padding-left:1.25em}
+.term-check li::marker{color:var(--green)}
+#monthly h3{margin-top:30px}
+.calc-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.calc-toolbar .calc-head{margin:0}
+.calc-toolbar [data-example]{text-decoration:none;border:1px solid var(--green);color:var(--green);background:#fff;padding:8px 16px;border-radius:30px;cursor:pointer;font-weight:600}
+.calc-toolbar [data-example]:hover:not(:disabled){background:var(--green);color:white}
+.calc-toolbar [data-example]:disabled{display:none}
+.calc [data-example-note]{border-left:3px solid #8d6635;background:#fff9ea;color:#5f4425;padding:10px 14px;font-size:14px}
+.calc .field-hint{display:block;color:var(--error);font-size:14px;margin:-8px 0 8px}
+.calc [data-state]{font-size:14px;color:#425a50;margin:0}
+.calc .subtotal{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 8px;margin-top:6px;font-size:14px}
+.calc .subtotal output{font-variant-numeric:tabular-nums;max-width:100%;font-size:16px}
+.calc [data-result]{scroll-margin-top:115px;text-wrap:pretty;white-space:pre-line}
+.calc .term-totals{padding-top:8px}
+.term-totals table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums;line-height:1.6;background:white}
+.term-totals caption{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.term-totals td,.term-totals th{text-align:right;overflow-wrap:anywhere;padding:11px 10px;border-bottom:1px solid var(--line)}
+.term-totals th:first-child{width:21%;text-align:left}
+.term-totals thead th{background:var(--green);color:#fff}
+.calc [data-clear]{margin:8px 0;cursor:pointer;color:var(--green)}
+.calc .source-note{margin:0}
+.calc-notes{margin:18px 0 22px;border-bottom:1px solid var(--line)}
+.calc-notes summary{cursor:pointer;line-height:1.65;color:var(--green);padding:10px 0 16px;font-weight:600}
+.calc-notes p{font-size:15px}
+.calc button:focus-visible,.calc input:focus-visible{outline:3px solid #266348;outline-offset:3px}
+.calc input{scroll-margin-top:108px}
+@media(max-width:520px){
+ .calc .term-totals table{font-size:14px;letter-spacing:0}
+ .term-totals td,.term-totals th{padding:10px 4px}
+ .term-totals th:first-child{width:20%}
+ .term-chart .term-line{margin-top:18px}
+ .lp-read .term-chart p{letter-spacing:0;font-size:13px}
+ .calc-toolbar{gap:10px}
+}
