@@ -1,0 +1,39 @@
+.lp-ad-example { margin-top:44px; border-top:1px solid var(--line); padding-top:36px }
+.lp-ad-layout { display:grid; grid-template-columns:minmax(0, 0.92fr) minmax(0,1fr); align-items:center; gap:clamp(32px,5vw,88px) }
+.lp-ad-poster { display:block; width:100%; max-width:540px; justify-self:center; text-decoration:none; color:#163c57; background:white; border:1px solid #c6d3d6; border-radius:10px; overflow:hidden; box-shadow:0 5px 18px #1e49330a }
+.lp-ad-poster:focus-visible { outline:3px solid var(--green); outline-offset:5px }
+.lp-ad-brand, .lp-ad-action { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:10px clamp(17px,2vw,26px); font-size:14px; font-weight:700; line-height:1.5 }
+.lp-ad-brand span:last-child { color:#465e6c; font-size:12px; font-weight:500; letter-spacing:.06em }
+.lp-ad-poster img { width:100%; height:auto; aspect-ratio:1.67; object-fit:cover; object-position:50% 57% }
+.lp-ad-message { display:block; padding:18px clamp(17px,2vw,26px); font-size:15px; line-height:1.6 }
+.lp-ad-message strong { display:block; font:700 clamp(21px,1.95vw,28px)/1.45 var(--serif); margin-bottom:5px }
+.lp-ad-action { padding-block:14px; background:#163e5a; font-size:16px; color:white }
+.lp-ad-action span { font-weight:500; font-size:23px; line-height:1 }
+.lp-ad-poster:is(:hover,:focus-visible) .lp-ad-action { background:#0c2d45; text-decoration:underline; text-underline-offset:.24em }
+.lp-ad-story { min-width:0; max-width:36em }
+.lp-ad-story ol { padding:0; list-style:none; counter-reset:stage; margin:20px 0 }
+.lp-ad-story li { counter-increment:stage; position:relative; padding:0 0 18px 40px }
+.lp-ad-story li:last-child { padding-bottom:0 }
+.lp-ad-story li::before { content:counter(stage,decimal-leading-zero); position:absolute; top:0; left:0; display:grid; place-items:center; width:28px; height:28px; background:#deece1; color:var(--green); font-size:13px; font-weight:700; border-radius:50% }
+.lp-ad-story li:not(:last-child)::after { content:""; position:absolute; top:31px; bottom:3px; left:14px; background:#bed0c3; width:1px }
+.lp-ad-story h4 { font-size:18px; line-height:1.6; margin:0 0 4px; color:var(--green); text-wrap:balance }
+.lp-ad-story li p { font-size:15px; line-height:1.75 }
+.lp-ad-try { padding-top:15px; border-top:1px solid var(--line); font-size:14px; color:var(--muted) }
+@media(max-width:920px) {
+  .lp-ad-layout { grid-template-columns:1fr; gap:24px }
+  .lp-ad-story { max-width:540px; justify-self:center }
+  .lp-ad-example .lp-draft-heading { max-width:540px; margin-inline:auto }
+  .lp-ad-story h4 { font-size:17px }
+}
+@media(max-width:520px) {
+  .lp-ad-example .lp-draft-heading { display:block }
+  .lp-ad-example .lp-draft-heading p { padding:0; border:0; margin-top:8px }
+  .lp-ad-action,.lp-ad-message { font-size:14px }
+  .lp-ad-poster img { aspect-ratio:1.48 }
+  .lp-ad-story li { padding-left:36px }
+}
+@media(max-width:360px) {
+  .lp-ad-brand,.lp-ad-action,.lp-ad-message { padding-inline:12px }
+  .lp-ad-brand { font-size:13px }
+  .lp-ad-message strong { font-size:19px }
+}
