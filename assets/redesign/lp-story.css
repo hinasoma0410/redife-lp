@@ -1,0 +1,83 @@
+/* LP制作の冒頭。文言は本ページの初稿と同じ。 */
+.lp-story {
+  color:var(--green); min-width:0; display:grid; align-items:center;
+  background-color:#edf2ec;
+  background-image:radial-gradient(#204e3814 .85px,transparent 1px);
+  background-size:15px 15px;
+  padding:clamp(22px,3.1vw,56px); container-type:inline-size;
+}
+.lp-story-inner {max-width:630px; width:100%; justify-self:center; min-width:0}
+.lp-story-intro,.lp-story-intro>span,.lp-story-direction,.lp-story-link {
+  display:flex; align-items:center; gap:8px; line-height:1.6; font-size:15px; font-weight:600;
+}
+.lp-story-intro {justify-content:space-between; flex-wrap:wrap; gap:6px}
+.lp-story-intro>span+span {color:#4d6257; font-size:13px; font-weight:400}
+.lp-story-quote {
+  padding:16px 18px; background:#fff; color:var(--ink); margin:12px 0 0;
+  font-size:clamp(16px,3.56cqi,22px); line-height:1.65; font-weight:600; border-radius:3px;
+  box-shadow:0 1px 1px #24463019;
+}
+.lp-story-copy strong span {display:inline-block}
+.lp-story-direction {margin:4px 0 10px 3%}
+.lp-story-page {
+  display:grid; grid-template-columns:minmax(0, 1.52fr) minmax(0,1fr); align-items:center;
+  color:#153d51; background:#fffdf5; min-height:clamp(160px,40cqi,252px);
+  border:5px solid white; border-radius:4px; box-shadow:0 12px 26px -8px #1535262e,0 1px 2px #1535261a;
+}
+.lp-story-copy {padding-left:4.3cqi; padding-block:3.2cqi; z-index:1}
+.lp-story-copy strong {
+  display:block; font:600 clamp(16px,4.98cqi,32px)/1.55 var(--serif); letter-spacing:.01em;
+}
+.lp-story-copy strong span:last-child {background:linear-gradient(transparent 73%,#f7dd89 73% 92%,transparent 92%)}
+.lp-story-sub {display:block; font-size:clamp(12px,2.55cqi,15px); margin-top:1em; letter-spacing:0}
+.lp-story-page img {
+  display:block; width:100%; height:100%; min-height:0; object-fit:cover;
+  clip-path:ellipse(101% 110% at 101% 52%);
+}
+.lp-story-link {width:fit-content; min-height:44px; margin:16px auto 0; text-decoration:none}
+.lp-story-link:hover,.lp-story-link:focus-visible {text-decoration:underline}
+.lp-story-link:focus-visible {outline:2px solid;outline-offset:3px}
+@container (max-width:475px) {
+  .lp-story-intro>span,.lp-story-direction,.lp-story-link {font-size:14px}
+  .lp-story-intro>span+span {font-size:12px}
+  .lp-story-quote {padding:12px 10px;font-size:clamp(14px,5cqi,17px);letter-spacing:0}
+  .lp-story-page {min-height:35cqi; border-width:4px}
+  .lp-story-copy {padding-left:3cqi}
+  .lp-story-copy strong {font-size:5.17cqi}
+  .lp-story-sub {display:none}
+  .lp-story-direction svg {width:34px;height:34px}
+  .lp-story-link {margin-top:8px}
+}
+@container (max-width:329px) {
+  .lp-story-intro {gap:3px}
+  .lp-story-intro>span {font-size:13px;gap:4px}
+  .lp-story-intro>span+span {font-size:12px}
+  .lp-story-quote {padding-inline:6px}
+  .lp-story-page {grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)}
+  .lp-story-copy strong {font-size:5.5cqi}
+}
+@media(max-width:700px) {
+  .lp-story {padding:22px clamp(16px,5vw,32px) 12px}
+}
+/* 説明、見本、料金の順で、狭い画面でも見本を先に読めるようにする。 */
+.split-hero .lp-hero-intro {align-self:end;padding-bottom:0}
+.split-hero .lp-hero-details {align-self:start;padding-top:0}
+@media(min-width:701px) {
+  .lp-story {grid-column:2;grid-row:1 / span 2}
+}
+@media(max-width:700px) {
+  main>.breadcrumb.container {padding-block:12px}
+  .split-hero .lp-hero-intro {padding-top:12px;padding-bottom:14px}
+  .split-hero .lp-hero-intro .eyebrow {display:none}
+  .split-hero .lp-hero-intro h1 {margin-top:0;margin-bottom:2px}
+  .split-hero .lp-hero-intro .lp-promise {margin-bottom:8px}
+  .split-hero .hero-lead {line-height:1.65}
+  .lp-story {padding-block:14px 5px}
+  .lp-story-quote {margin-top:7px;padding-block:8px}
+  .lp-story-direction {margin-block:0 4px}
+  .lp-story-link {margin-top:1px}
+  .lp-hero-details .lp-summary {margin:0 0 8px;border-top:0;padding:12px 0}
+  .lp-hero-details .lp-includes {margin-bottom:2px}
+  .split-hero .lp-hero-details .note {margin-bottom:10px}
+  .lp-hero-details .actions {margin-top:0}
+}

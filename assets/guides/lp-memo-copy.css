@@ -1,0 +1,36 @@
+/* 依頼文・相談メモ。JSが使えない場合も本文は選択できる。 */
+[data-copy-note]:not([hidden]) {
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin:-8px 0 26px;
+}
+[data-copy-note] button {
+  display:inline-flex; align-items:center; justify-content:center; gap:.75em;
+  background:white; color:var(--green); font-size:15px; font-weight:600;
+  border:1px solid var(--green); border-radius:24px; min-height:46px; padding:8px 18px;
+}
+[data-copy-note] button:hover {background:var(--soft)}
+[data-copy-note] button::before {
+  content:""; display:inline-block; width:10px; height:13px; border:1.5px solid;
+  margin:0 3px 3px 0; box-shadow:3px 3px white,4px 4px currentColor;
+}
+[data-copy-note] [role=status] {font-size:14px; color:var(--green)}
+[data-copy-note] textarea {
+  flex-basis:100%; width:100%; min-width:0; padding:14px; line-height:1.7; font-size:16px;
+  color:var(--ink); border:1px solid var(--green); border-radius:4px; background:white;
+}
+[data-copy-note] :focus-visible {outline:3px solid #266348; outline-offset:4px}
+@media print { [data-copy-note]:not([hidden]) {display:none} }
+
+/* 相談メモと貼り付け先を同じセクションで示す。 */
+#memo .memo-handoff {border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 24px;background:white}
+#memo .article-memo {margin-bottom:0}
+#memo [data-copy-note]:not([hidden]) {margin:0 0 14px}
+#memo .memo-handoff p {margin:0 0 16px;font-size:15px;color:var(--muted)}
+#memo .memo-handoff .actions {margin:0;gap:8px 24px;align-items:center}
+#memo .memo-handoff .actions .btn {color:white;text-decoration:none;font-size:16px}
+#memo .memo-handoff .actions a:not(.btn) {font-size:14px;display:inline-flex;align-items:center;min-height:44px}
+@media (max-width:600px) {
+  #memo .memo-handoff {padding:16px}
+  #memo [data-copy-note]:not([hidden]) {justify-content:center}
+  #memo .memo-handoff .actions {flex-direction:column;gap:3px}
+  #memo .memo-handoff .actions .btn {font-size:clamp(14px,4vw,16px);width:100%;padding:12px 6px;gap:8px}
+}
