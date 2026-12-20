@@ -47,6 +47,147 @@
  .calc-toolbar{gap:10px}
 }
 
+/* 条件は必要なときだけ記入する。 */
+.calc .quote-options {margin-top:22px; line-break:strict}
+.calc .quote-terms {background:var(--white); border:1px solid #b3c9bb; padding:0 clamp(12px,2vw,22px)}
+.calc .quote-terms summary {
+  display:flex; align-items:center; gap:9px; min-height:62px;
+  padding:14px 0; line-height:1.6; color:var(--green); font-size:16px;
+  font-weight:700; list-style:none; cursor:pointer;
+}
+.calc .quote-terms summary::-webkit-details-marker {display:none}
+.calc .quote-terms summary::after {
+  content:""; width:10px; height:10px; border:solid currentColor; border-width:0 2px 2px 0;
+  transform:rotate(45deg); margin:0 4px 5px auto; flex:none;
+}
+.calc .quote-terms[open] summary::after {transform:rotate(225deg); margin-block:5px 0}
+.quote-terms summary small {
+  color:var(--muted); padding:1px 6px; font:500 13px/1.65 var(--sans);
+  border:1px solid var(--line); border-radius:3px; flex:none;
+}
+.calc .quote-options p {font-size:15px; line-height:1.8; margin:0 0 14px}
+.calc .quote-fields>div {display:grid; grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr)); gap:12px; padding:12px 0; border-top:1px solid var(--line); align-items:center}
+.calc .quote-fields strong {font-size:15px; line-height:1.6; font-weight:600}
+.calc .quote-fields label {display:flex; align-items:center; gap:6px; margin:0; min-width:0; font-size:14px; color:var(--green); font-weight:600; white-space:nowrap}
+.calc .quote-fields select {
+  flex:1; min-width:0; width:100%; font:400 16px/1.35 var(--sans); padding:6px;
+  border:1px solid #829e90; border-radius:3px; background-color:white; color:var(--ink); min-height:44px;
+}
+.calc .quote-fields select:focus-visible,.calc summary:focus-visible {outline:3px solid #266348; outline-offset:3px}
+.calc .quote-options .quote-next {padding:13px 15px; background:var(--soft); color:var(--green); margin-top:4px}
+.calc .quote-options .quote-print-info {margin:18px 0 10px}
+.calc .quote-actions {display:flex; flex-wrap:wrap; align-items:center; gap:4px 24px; margin-bottom:12px}
+.calc [data-print] {
+  background:var(--green); color:#fff; font-weight:700; line-height:1.6; padding:12px 24px;
+  text-decoration:none; border-radius:28px; max-width:100%;
+}
+.calc [data-print]:hover {background:#103b2e}
+.calc .quote-actions [data-clear] {margin:0}
+.calc .quote-options .source-note,.calc .quote-options .quote-alert {font-size:14px; margin:0}
+.calc .quote-options .quote-alert {color:var(--error)}
+.calc .quote-options .quote-alert:not(:empty) {margin:8px 0}
+@media(max-width:760px){
+ .calc .quote-fields>div {grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 12px}
+ .calc .quote-fields strong {grid-column:1/-1}
+ .calc .quote-fields label {display:grid; gap:3px; grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:500px){
+ .calc .quote-terms summary {font-size:15px; gap:6px}
+ .calc .quote-actions {justify-content:center}
+ .calc [data-print] {width:100%; padding-inline:6px}
+ .calc .quote-fields select {padding:4px}
+}
+@media(max-width:360px){
+ .calc .quote-fields>div {grid-template-columns:1fr; gap:8px}
+ .calc .quote-fields label {grid-template-columns:2.4em minmax(0,1fr)}
+ .calc .quote-terms summary small {display:none}
+}
+
+/* スマホでも両社の同じ費目を横に並べる。 */
+.calc .calc-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.calc .calc-grid fieldset {padding:12px 15px}
+.calc .calc-grid [data-state]:empty {display:none}
+.calc .calc-grid .subtotal {display:none}
+.calc .calc-grid.show-single .subtotal {display:flex}
+.calc .calc-grid label {font-weight:500; line-height:1.5; margin:0 0 10px}
+.calc .calc-grid label:last-of-type {margin-bottom:0}
+.calc .calc-grid [data-state]:not(:empty) {margin-top:10px}
+.calc .calc-grid input {font-variant-numeric:tabular-nums; letter-spacing:0}
+.calc .calc-grid .field-hint {margin:4px 0 12px; line-height:1.55}
+.calc .calc-grid .fee-short {display:none}
+.calc .calc-grid .fee-hint {font-size:14px; color:#526158}
+.calc .calc-grid #fee-a0,.calc .calc-grid #fee-b0 {scroll-margin-top:142px}
+.calc .quote-answer [data-result] {font-size:16px; line-height:1.85; margin:16px 0 4px}
+.calc .quote-answer .term-totals thead th {background:#194c3d;color:white}
+.calc .quote-fields select {max-width:100%}
+@media(max-width:660px){
+  .calc .calc-grid {gap:9px}
+  .calc .calc-grid fieldset {padding:8px 10px 12px}
+  .calc .calc-grid legend {padding:2px 11px}
+  .calc .calc-grid label {font-size:14px}
+  .calc .calc-grid .fee-short {display:inline}
+  .calc .calc-grid .fee-long {display:none}
+  .calc .calc-grid .fee-hint {display:block; font-size:13px}
+  .calc .calc-grid input {padding-inline:4px; font-size:16px}
+  .calc .quote-answer [data-result] {font-size:15px; letter-spacing:0}
+  .calc .quote-options p {font-size:14px}
+  .calc .calc-grid output {font-size:14px}
+}
+@media(max-width:385px){
+  .lp-read .calc {margin-inline:-8px; padding-inline:12px}
+  .calc .calc-grid fieldset {padding-inline:6px}
+  .calc .quote-answer [data-result] {font-size:14px}
+}
+.calc [data-caution]:not([hidden]) {border-left:3px solid #865b24; font-size:15px; padding:8px 12px; color:#604118; background:#fff8eb; margin:12px 0}
+
+.calc .field-hint.reserve-space {visibility:hidden}
+.calc .calc-grid input[aria-invalid=true] {border-color:var(--error)}
+
+/* 桁の多い総額だけ、狭い画面では会社名と金額を1行ずつ並べる。 */
+@media(max-width:480px) {
+  .calc .wide-amounts thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .calc .wide-amounts tr {display:block}
+  .calc .wide-amounts tbody th {display:block;width:100%;background:var(--green);color:#fff;padding:7px 12px}
+  .calc .wide-amounts td {display:flex;justify-content:space-between;gap:8px;padding:8px 12px}
+  .calc .wide-amounts td[data-total^="a"]::before {content:"A社";font-weight:600}
+  .calc .wide-amounts td[data-total^="b"]::before {content:"B社";font-weight:600}
+}
+
+/* 比較表のボタンで印刷したときだけ、記事の代わりにA4の用紙を出す。 */
+@page quotePage {size:A4 portrait; margin:14mm 15mm}
+@media print {
+ body.printing-quote {background:#fff; margin:0; padding:0; color:#192720; font:10pt/1.45 var(--sans); letter-spacing:0}
+ body.printing-quote > :not(#quote-paper) {display:none!important}
+ body.printing-quote > #quote-paper {display:block!important; page:quotePage; width:100%; padding:0; margin:0}
+ #quote-paper .sheet-head,#quote-paper .sheet-title,#quote-paper .sheet-brand,#quote-paper .sheet-foot {
+   display:flex; justify-content:space-between; align-items:center; gap:2mm;
+ }
+ #quote-paper .sheet-head {border-top:1.2mm solid var(--green); padding:4mm 0 3mm}
+ #quote-paper p {margin:0; font-size:10pt}
+ #quote-paper .sheet-head p {font-size:9pt; color:var(--green); letter-spacing:.06em}
+ #quote-paper h2 {margin:1mm 0 0; font:600 19pt/1.3 var(--serif); color:var(--green)}
+ #quote-paper .sheet-brand {font-weight:700; font-size:13pt; color:var(--green)}
+ #quote-paper .sheet-brand img {width:9mm; height:9mm}
+ #quote-paper .sheet-sample {border:1px solid #907048; padding:1.5mm 3mm; color:#664722; font-weight:600; margin-bottom:2mm}
+ #quote-paper .sheet-names {display:grid; grid-template-columns:1fr 1fr .8fr; gap:6mm; color:#345244}
+ #quote-paper .sheet-names div {padding:2mm 0; border-bottom:.25mm solid #84988b}
+ #quote-paper .sheet-title {margin:5mm 0 2mm; align-items:baseline}
+ #quote-paper h3 {font:700 12pt/1.4 var(--sans); margin:0; color:var(--green)}
+ #quote-paper h3 span {font:600 10pt var(--sans); margin-right:1mm; color:#487157}
+ #quote-paper small {font-size:9pt}
+ #quote-paper table {table-layout:fixed; width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; font-size:10pt}
+ #quote-paper th,#quote-paper td {border:.2mm solid #9caf9f; padding:1.4mm 3mm; text-align:center; vertical-align:middle}
+ #quote-paper th:first-child {text-align:left; width:42%; font-weight:500}
+ #quote-paper thead th {font-weight:700; color:var(--green); background:#ebf1eb; border-top:.4mm solid var(--green)}
+ #quote-paper .sheet-money td {text-align:right}
+ #quote-paper .sheet-money tbody tr:nth-last-child(-n+2)>* {font-weight:700; color:var(--green)}
+ #quote-paper .sheet-money tbody tr:nth-last-child(2)>* {border-top:.4mm solid var(--green)}
+ #quote-paper [data-paper-result] {font-weight:700; margin-top:2.5mm; color:var(--green)}
+ #quote-paper .sheet-formula {margin-top:1mm; font-size:9pt; color:#384c42; line-height:1.55}
+ #quote-paper .sheet-lines {height:10mm; border-bottom:.2mm solid #9caf9f}
+ #quote-paper .sheet-foot {font-size:9pt; color:var(--green); margin-top:4mm; border-top:.4mm solid var(--green); padding-top:2mm}
+}
+
 .lp-read .cost-scope {
   display:flex; align-items:center; justify-content:space-between; gap:12px;
   margin:24px 0 0; padding:17px clamp(14px,3vw,24px);
