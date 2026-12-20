@@ -46,3 +46,17 @@
  .lp-read .term-chart p{letter-spacing:0;font-size:13px}
  .calc-toolbar{gap:10px}
 }
+
+.lp-read .cost-scope {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  margin:24px 0 0; padding:17px clamp(14px,3vw,24px);
+  border:1px solid var(--line); border-left:3px solid var(--green);
+  background:#fff; color:var(--green); border-radius:3px;
+  line-height:1.65; text-decoration:none; scroll-margin-top:1rem;
+}
+.cost-scope small {display:block; color:#415e51; font-size:14px; margin-bottom:4px}
+.cost-scope strong {font-size:clamp(16px,2vw,18px); font-weight:700}
+.cost-scope img {flex:none}
+.cost-scope:hover, .cost-scope:focus-visible {background:#f1f6f0; border-color:var(--green)}
+.cost-scope:hover strong, .cost-scope:focus-visible strong {text-decoration:underline}
+.cost-scope:focus-visible {outline:2px solid var(--green); outline-offset:4px}
