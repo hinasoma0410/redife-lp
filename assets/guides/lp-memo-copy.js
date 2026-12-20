@@ -14,6 +14,7 @@
       try {
         await navigator.clipboard.writeText(value);
         status.textContent = 'コピーしました。';
+        if (group.closest('#memo')) document.dispatchEvent(new Event('redaifu:lp-memo-copied'));
       } catch {
         status.textContent = '下の文を選択してコピーしてください。';
         fallback.value = value;
