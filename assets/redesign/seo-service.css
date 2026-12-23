@@ -1,0 +1,144 @@
+/* LP制作と同じ共通部品に、このページの料金表と説明例を合わせる。 */
+.analytics-banner .analytics-banner-title {
+  font:600 15px/1.5 var(--sans);
+  letter-spacing:.03em;
+}
+.seo-hero .split-hero-copy {padding-block:clamp(28px,3.3vw,58px)}
+.seo-hero .hero-lead {max-width:36em; text-wrap:pretty}
+.seo-hero .lp-summary {grid-template-columns:1.2fr 1fr}
+.seo-hero .lp-summary strong {white-space:nowrap}
+.seo-hero .lp-includes {line-height:1.7; text-wrap:pretty}
+.seo-hero .note {margin-bottom:16px}
+.seo-hero .seo-actions,.cta-small .seo-actions {
+  display:flex; flex-flow:row wrap; align-items:center; gap:12px;
+}
+.seo-actions .btn {padding-inline:clamp(14px,1.45vw,24px); gap:10px; margin:0; font-size:15px}
+.cta-small .seo-actions {flex-shrink:0}
+.seo-example {padding:clamp(28px,3.9vw,64px)}
+.seo-example .lp-story-inner {max-width:560px}
+.seo-example figcaption {font-size:14px; font-weight:600; margin-bottom:18px; letter-spacing:.075em}
+.seo-query {background:white; padding:15px 22px; box-shadow:0 1px 2px #194c3d12; border-radius:4px}
+.seo-query + .seo-query {margin-top:12px}
+.seo-query p {display:flex; gap:8px; align-items:center; margin:0 0 5px; font-size:14px; font-weight:600}
+.seo-query strong {display:block; font-size:clamp(17px,3.55cqi,21px); line-height:1.65; color:var(--ink); text-wrap:pretty}
+.seo-example .lp-story-direction {margin-block:9px 12px}
+.seo-answer {
+  background:#fffdf5; padding:clamp(18px,4cqi,28px);
+  border:4px solid white; border-radius:4px;
+  box-shadow:0 12px 26px -8px #15352620,0 1px 2px #1535261a;
+}
+.seo-answer strong {display:block; font:600 clamp(20px,4.8cqi,28px)/1.5 var(--serif); text-wrap:balance}
+.seo-answer strong span:last-child {display:inline-block; background:linear-gradient(transparent 72%, #f7dd89 72% 93%,transparent 93%)}
+.seo-answer p {margin-top:12px; color:var(--ink); font-size:clamp(15px,3.1cqi,17px); text-wrap:pretty}
+.seo-answer b {display:block; color:var(--green)}
+main :is(h2,h3),.seo-faq summary,.seo-related strong {text-wrap:balance; line-break:strict}
+.seo-concerns h3 {line-break:strict; margin-bottom:8px}
+.seo-concerns p,.seo-tasks p,.seo-flow p,.seo-faq p,.seo-fees td,.seo-boundaries p {line-break:strict; text-wrap:pretty}
+.seo-narrow {max-width:960px}
+.seo-split {display:grid; grid-template-columns:minmax(0, .9fr) minmax(0, 1.1fr); gap:clamp(32px,6vw,90px)}
+.seo-split h2 {font-size:clamp(26px,2.5vw,38px)}
+.seo-split h2:last-child {margin-bottom:0}
+.seo-tasks {counter-reset:task; list-style:none; margin:0; padding:0}
+.seo-tasks li {counter-increment:task; position:relative; padding-left:56px}
+.seo-tasks li+li {margin-top:22px; padding-top:22px; border-top:1px solid var(--line)}
+.seo-tasks li::before {content:counter(task,decimal-leading-zero); position:absolute; left:0; color:var(--green); font:600 23px/1.4 var(--serif)}
+.seo-tasks h3 {font-size:clamp(20px,1.65vw,24px); margin-bottom:8px}
+.seo-fees {width:100%; table-layout:fixed; border-collapse:collapse; margin-block:26px 14px; line-height:1.75}
+.seo-fees th,.seo-fees td {text-align:left; vertical-align:middle; padding:19px 20px; border-bottom:1px solid var(--line)}
+.seo-fees thead th {background:var(--green); color:white; padding-block:12px}
+.seo-fees th:first-child {width:24%}
+.seo-fees th:nth-child(2) {width:26%}
+.seo-fees td:nth-child(2),.seo-fees tbody th {color:var(--green); font-weight:600}
+.seo-core {background:var(--soft)}
+.seo-flow .number {margin-right:0}
+.seo-flow h3 {margin-bottom:8px}
+.seo-flow li {min-width:0}
+.seo-boundaries h3 {margin-bottom:8px; font:700 18px/1.6 var(--sans); color:var(--green)}
+.seo-boundaries h3:not(:first-child) {padding-top:20px; border-top:1px solid var(--line)}
+.seo-area {display:flex; align-items:flex-start; gap:18px; align-self:center}
+.seo-area .icon {flex:none}
+.seo-faq summary {padding-right:4px}
+.seo-faq p:last-child {margin-bottom:0}
+.seo-terms {margin:0; max-width:800px}
+.seo-terms > div {display:grid; grid-template-columns:4.5em 1fr; padding-block:10px; border-top:1px solid var(--line)}
+.seo-terms dt {font-weight:bold; color:var(--green)}
+.seo-terms dd {margin:0}
+.seo-related {list-style:none; margin:0; padding:0; border-top:1px solid var(--line)}
+.seo-related a {display:grid; grid-template-columns:15em 1fr auto; align-items:center; gap:18px; padding-block:20px; border-bottom:1px solid var(--line); text-decoration:none}
+.seo-related a:is(:hover,:focus-visible) strong {text-decoration:underline}
+.seo-related a > span {font-size:14px; color:var(--muted)}
+@media (min-width:701px) {
+  .seo-hero .seo-example {grid-row:1}
+  .seo-hero .split-hero-inner {grid-template-columns:50% 50%}
+}
+@media (min-width:701px) and (max-width:1039px) {
+  .seo-hero .seo-actions {display:grid; grid-template-columns:1fr; max-width:365px; gap:9px}
+  .seo-hero .lp-summary {grid-template-columns:1.3fr 1fr; margin-top:16px}
+  .seo-hero .lp-summary span {font-size:13px}
+  .seo-hero .lp-summary p+p {padding-left:12px}
+  .seo-hero .lp-summary strong {font-size:31px}
+  .seo-example {padding-inline:22px}
+}
+@media (max-width:980px) {
+  .seo-fees th,.seo-fees td {padding-inline:14px}
+  .seo-fees th:first-child {width:26%}
+  .seo-fees th:nth-child(2) {width:24%}
+  .seo-related a {grid-template-columns:12em 1fr auto}
+  .cta-small .seo-actions {flex-shrink:1; display:grid; grid-template-columns:1fr; gap:10px}
+  .seo-flow {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:820px) {
+  .seo-split {grid-template-columns:1fr; gap:24px}
+  .seo-concerns {grid-template-columns:1fr; gap:22px}
+  .seo-concerns>div {display:grid; grid-template-columns:34px minmax(0,1fr); align-items:center; gap:5px 14px}
+  .seo-concerns h3 {margin:0}
+  .seo-concerns p {grid-column:2}
+  .seo-hero .lp-summary span {font-size:12.5px; letter-spacing:0}
+  .cta-small .seo-actions {min-width:218px}
+  .seo-related a {grid-template-columns:1fr auto; gap:4px 14px}
+  .seo-related .icon {grid-column:2; grid-row:1/3}
+}
+@media (max-width:700px) {
+  .seo-hero .split-hero-copy {padding-block:11px 24px}
+  .seo-hero .eyebrow {letter-spacing:.03em; margin-bottom:7px}
+  .seo-hero .lp-summary {padding-block:12px; margin:16px 0 12px}
+  .seo-hero .lp-summary span {font-size:clamp(12px,3.55vw,14px)}
+  .seo-hero .lp-summary p+p {padding-left:12px}
+  .seo-hero .lp-includes {font-size:14px; text-wrap:balance}
+  .seo-hero .note {font-size:13px; line-height:1.7; margin-bottom:14px; text-wrap:pretty}
+  .seo-hero .seo-actions {display:grid; grid-template-columns:1fr; gap:10px; margin:0}
+  .seo-hero .seo-actions .btn,.cta-small .seo-actions .btn {min-height:50px; padding:12px 16px; margin:0}
+  .seo-hero .seo-example {padding:26px clamp(18px,6vw,32px) 30px}
+  .seo-example figcaption {margin-bottom:10px}
+  .seo-query {padding:12px 15px}
+  .seo-query p {font-size:13px}
+  .seo-query strong {font-size:16px}
+  .seo-answer {padding:14px}
+  .seo-example .lp-story-direction {margin-block:6px}
+  .seo-answer p {margin-top:8px}
+  .seo-tasks li {padding-left:37px}
+  .seo-tasks li::before {font-size:19px}
+  .seo-flow {grid-template-columns:1fr; gap:20px}
+  .seo-fees,.seo-fees tbody,.seo-fees tr,.seo-fees th,.seo-fees td {display:block}
+  .seo-fees thead {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+  .seo-fees {border-top:1px solid var(--line); margin-top:20px}
+  .seo-fees tr {padding:18px 12px; border-bottom:1px solid var(--line)}
+  .seo-fees tbody th:first-child,.seo-fees td {width:auto; padding:0; border:0}
+  .seo-fees td:nth-child(2) {font-size:19px; margin-block:2px 6px}
+  .seo-fees td:nth-child(2) .phrase + .phrase {font-size:15px}
+  .seo-fees td:last-child {font-size:15px}
+  .seo-fees th[scope=row] {background:transparent; color:var(--ink)}
+  .seo-fees .seo-core td:nth-child(2) {font-size:22px}
+  .seo-terms > div {display:block}
+  .seo-related a {padding-block:15px}
+  .seo-related strong {text-wrap:pretty}
+  .seo-area {gap:12px}
+  .seo-concerns p {grid-column:1/-1}
+  .seo-split h2 {font-size:clamp(23px,6.5vw,29px)}
+}
+@media (max-width:360px) {
+  .seo-hero .lp-summary {grid-template-columns:1.33fr 1fr}
+  .seo-hero .lp-summary strong {font-size:29px}
+  .seo-hero .lp-summary p+p {padding-left:10px}
+  .seo-hero .lp-summary span {font-size:12px}
+}
