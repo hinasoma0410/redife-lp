@@ -119,7 +119,7 @@
 <p>AIの提供者の中には、ファイルをアップロードして質問したり、数式を作ったりする使い方を案内しているところもあります。ただ、この記事ではファイルを渡す方法は勧めません。</p>
 <h3 id="h3-1">ファイルを共有する前に確かめること</h3>
 <p>2つの渡し方を比べると、次のようになります。</p>
-<div class="table-wrap"><p class="scroll-hint" data-editorial="scroll-hint" aria-hidden="true">← 横スクロールできます →</p><div class="table-scroll" role="region" tabindex="0" aria-label="渡し方・同じ結果になるかの表"><table id="table-3" class="table-cols-4"><thead><tr><th scope="col">渡し方</th><th scope="col">同じ結果になるか</th><th scope="col">検算のしやすさ</th><th scope="col">AIに渡る情報</th></tr></thead><tbody><tr><td>ファイルをそのまま渡して集計させる</td><td>頼むたびに答えが変わる場合があります。</td><td>AIの答えを、元の表と見比べて確かめる必要があります</td><td>表の中身すべて。顧客名や未公開の数字も含まれます</td></tr><tr><td>列名と架空の値だけを渡して式を頼む</td><td>計算はExcelの式がするので、同じ表なら同じ結果になります</td><td>合計や件数をExcelで確かめられます</td><td>列名と、作り話の値だけ</td></tr></tbody></table></div></div>
+<div class="table-wrap"><p class="scroll-hint" data-editorial="scroll-hint" aria-hidden="true">← 横スクロールできます →</p><div class="table-scroll" role="region" tabindex="0" aria-label="渡し方・同じ結果になるかの表"><table id="table-3" class="table-cols-4"><thead><tr><th scope="col">渡し方</th><th scope="col">同じ結果になるか</th><th scope="col">検算のしやすさ</th><th scope="col">AIに渡る情報</th></tr></thead><tbody><tr><td>ファイルをそのまま渡して集計させる</td><td>頼むたびに答えが変わる場合があります。</td><td>AIの答えを元の表と照合します。</td><td>表の中の顧客名や未公開の数字も含まれます。</td></tr><tr><td>列名と架空の値だけを渡して式を頼む</td><td>Excelの式で計算するため、同じ入力なら同じ結果になります。</td><td>合計や件数をExcelで確かめられます。</td><td>列名と、作り話の値だけ</td></tr></tbody></table></div></div>
 <p>顧客名や個人の情報、まだ外に出していない数字を含む表は、そのまま渡さないと判断するのが安全です。個人情報保護委員会も、生成AIに個人情報を入力するときの注意を出しています。</p>
 <p>ここでは、法律上の判断には立ち入りません。迷う場合は、渡さない側を選ぶのが無難です。</p>
 <p>入力した内容がどう扱われるかは、AIの種類や契約で変わります。ChatGPTでは、プランやワークスペースの設定によって使える管理の項目が違う、と公式ヘルプに書かれています。</p>
@@ -135,7 +135,7 @@
 <p>使っているExcelの種類や契約によって、選べる方法が変わります。記事で見た機能が自分のExcelにない場合は、まず自分の契約を確かめてください。</p>
 <p>Officeスクリプトは、Excelの操作を記録して自動化する機能です。Power Queryは、データの取り込みや整理に使う機能です。</p>
 <p>Microsoftの公式情報（2026-11-11確認）では、条件は次のとおりです。</p>
-<div class="table-wrap"><div class="table-scroll" role="region" tabindex="0" aria-label="方法・必要な環境の表"><table id="table-4" class="table-cols-2"><thead><tr><th scope="col">方法</th><th scope="col">必要な環境</th></tr></thead><tbody><tr><td>SUMIFS関数・ピボットテーブル</td><td>Microsoft 365（Windows・Mac）、Excel 2024・2021・2019・2016。SUMIFS関数はWeb版でも使えると案内されています</td></tr><tr><td>Power Query</td><td>Windows版・Mac版・Web版のExcelで使えます。版による機能の違いは、この記事では扱いません</td></tr><tr><td>Officeスクリプト（法人・教育向け）</td><td>Web版のExcel、Windows版（バージョン2210以降）、Mac版。OneDrive for Businessと、対象の法人・教育向けライセンスが必要です</td></tr><tr><td>Officeスクリプト（個人・家族向け）</td><td>プレビューの扱いで、Microsoft 365 Insiderへの参加が必要です</td></tr></tbody></table></div></div>
+<div class="table-wrap"><div class="table-scroll" role="region" tabindex="0" aria-label="方法・必要な環境の表"><table id="table-4" class="table-cols-2"><thead><tr><th scope="col">方法</th><th scope="col">必要な環境</th></tr></thead><tbody><tr><td>SUMIFS関数・ピボットテーブル</td><td>Microsoft 365（Windows・Mac）、Excel 2024・2021・2019・2016。SUMIFS関数はWeb版でも使えると案内されています。</td></tr><tr><td>Power Query</td><td>Windows版・Mac版・Web版のExcelで使えます。版による機能の違いは、この記事では扱いません。</td></tr><tr><td>Officeスクリプト（法人・教育向け）</td><td>Web版のExcel、Windows版（バージョン2210以降）、Mac版。OneDrive for Businessと、対象の法人・教育向けライセンスが必要です。</td></tr><tr><td>Officeスクリプト（個人・家族向け）</td><td>プレビューの扱いで、Microsoft 365 Insiderへの参加が必要です。</td></tr></tbody></table></div></div>
 <p>買い切り版のExcelでOfficeスクリプトを使えるかは、公式情報に明記がありません。上の条件に当てはまらない場合は、使えないことがあります。</p>
 <p>確かめる順番は、次のとおりです。</p>
 <ol><li>自分のExcelが、Microsoft 365か買い切り版かを確かめる。</li><li>Microsoft 365なら、法人・教育向けか、個人・家族向けかを確かめる。</li><li>上の表に当てはめ、選べる方法を決める。</li></ol>
