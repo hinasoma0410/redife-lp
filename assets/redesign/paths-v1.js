@@ -57,13 +57,21 @@
     const normalize = v => v.normalize('NFKC').toLowerCase()
       .replace(/お問い合わせ|お問合せ|問い合わせ|問合せ/g,'問合')
       .replace(/ホームページ|ウェブサイト|webサイト/g,'サイト')
+      .replace(/(?:ウェブ|web|hp)(?=制作|作成)/g,'サイト')
+      .replace(/サイト作成/g,'サイト制作')
+      .replace(/岡山市/g,'岡山').replace(/倉敷市/g,'倉敷')
       .replace(/見積もり|見積り/g,'見積').replace(/クチコミ/g,'口コミ')
       .replace(/費用|料金|価格|値段/g,'金額')
       .replace(/インスタグラム|instagram/g,'インスタ')
       .replace(/ランディングページ/g,'lp')
       .replace(/グーグル/g,'google').replace(/エクセル/g,'excel');
     const hints = {
-      'website-no-inquiries':'問合 相談 増えない 集客 来ない サイト',
+      'website-no-inquiries':'問合 相談 増やす 増えない 集客 できない 来ない サイト 修正 依頼 フォーム 改善',
+      'website-partner':'中小企業 サイト制作 依頼 取材 契約 フリーランス',
+      'website-maintenance-cost':'WordPress 維持費 管理費 年額 ドメイン 更新 解約 変更',
+      'website-cost':'中小企業 料金表 制作費 初年度 予算 見積もり 自作 外注',
+      'homepage-or-lp':'法人研修 中小企業 サイト制作 部分修正 依頼 LP',
+      'seo-construction':'注文住宅 施工事例 設計事務所 見学会 土地',
       'gbp-hours-holiday':'休み 臨時休業 祝日 営業時間',
       'gbp-add-manager':'管理者 権限 スタッフ',
       'quote-follow-up':'追客 催促 返信 返事',
@@ -71,14 +79,15 @@
       'seo-cost-okayama':'seo 相場 金額 見積'
     };
     function render() {
-      const keys = normalize(q.value).trim().split(/\s+/);
+      const keys = normalize(q.value).trim().replace(/(^|\s)(?:web|ウェブ|hp)\s+(?=制作|作成)/g,'$1サイト').replace(/サイト\s*作成/g,'サイト制作').split(/\s+/);
       const active = options.find(btn => btn.getAttribute('aria-pressed') === 'true').dataset.group;
       let found = 0;
       for (const group of groups) {
         let matches = 0;
         for (const item of group.querySelectorAll('article')) {
           const key = item.querySelector('a').pathname.split('/guides/').pop().split('/')[0];
-          const text = normalize([item.textContent,group.querySelector('h2').textContent,hints[key] || ''].join(' '));
+          const category = group.id === 'lp-guides' ? '' : group.querySelector('h2').textContent;
+          const text = normalize([item.textContent,category,hints[key] || ''].join(' '));
           item.hidden = Boolean(active && active !== group.id) || !keys.every(k => text.includes(k));
           if (!item.hidden) matches++;
         }
