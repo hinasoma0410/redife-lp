@@ -413,6 +413,7 @@ function confirmInputs(remember=true){
   if(!review.hidden)showInput()
   fields.forEach(id=>mark(id,map[id]))
   errorBox.textContent=Object.keys(map).length+'か所をご確認ください'
+  document.dispatchEvent(new Event('redaifu:invalid-entry'))
   jump(el(first),'center')
   return
  }
@@ -435,6 +436,7 @@ function confirmInputs(remember=true){
  offerSend()
  formView.hidden=true
  review.hidden=false
+ if(remember)document.dispatchEvent(new Event('redaifu:review-opened'))
  jump(prepare)
 }
 formView.addEventListener('submit',event=>{event.preventDefault();confirmInputs()})
@@ -507,6 +509,7 @@ function completed(category){
 }
 function problem(unknown,reason){
  phase=unknown?'unknown':'failed'
+ if(unknown)document.dispatchEvent(new Event('redaifu:receipt-unknown'))
  try{
   if(unknown)history.replaceState({waitingForReceipt:true},'','#receipt-unknown')
   else if(history.state?.waitingForReceipt)history.replaceState({inquiryReview:true},'','#check-panel')

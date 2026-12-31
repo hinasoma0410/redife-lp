@@ -74,6 +74,7 @@
     eraseCookies();
   };
   const applyChoice = (choice, persist = false) => {
+    if (choice !== 'granted') edited = new WeakSet();
     consent = choice;
     if (persist) {
       try { localStorage.setItem(storageKey, JSON.stringify({ choice, time: Date.now() })); } catch { /* Choice still applies to this page. */ }
@@ -218,6 +219,8 @@
   }
   const incoming = source();
 
+  // Only the same calculator can qualify a later click. No values or persistent IDs.
+  let edited = new WeakSet();
   const calculators = '.rd-calc, .estimate';
   let observer;
   function observeActions() {
@@ -255,16 +258,29 @@
     if (isConsult(link)) {
       once('rd_cta_view');
       once('rd_cta_click');
+      const box = link.closest(calculators);
+      if (box && edited.has(box)) once('rd_calc_consult');
     }
   }, true);
   function humanInput(event) {
     const field = event.target;
     if (!event.isTrusted || !allowed() || !field.matches('input, textarea, select')) return;
-    if (field.closest(calculators) && event.type === 'change') useCalc();
+    const box = field.closest(calculators);
+    if (box && event.type === 'change') {
+      useCalc();
+      if (field.matches('select, input[type=checkbox], input[type=radio]')) {
+        edited.add(box);
+        once('rd_calc_edit');
+      }
+    }
     if (field.closest('#inquiry, form[data-email-form]') &&
         !field.matches('[type=hidden], [name=website], #website')) once('rd_form_start');
   }
   for (const type of ['input', 'change']) document.addEventListener(type, humanInput, true);
+  // Only boolean milestones. Never read the message, field name, amount or error text.
+  document.addEventListener('redaifu:review-opened', () => once('rd_form_review'));
+  document.addEventListener('redaifu:invalid-entry', () => once('rd_form_invalid'));
+  document.addEventListener('redaifu:receipt-unknown', () => once('rd_receipt_unknown'));
   document.addEventListener('redaifu:contact-success', () => {
     if (!allowed() || recorded.has('rd_accept')) return;
     once('rd_accept');
