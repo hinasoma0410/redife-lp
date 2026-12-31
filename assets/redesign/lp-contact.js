@@ -39,14 +39,14 @@
     if (panel.querySelector('[type=submit]').disabled || panel.querySelector('[data-form-status]').dataset.state === 'success') return;
     const estimate = category.selectedIndex === 1;
     instructions.textContent = estimate
-      ? '紹介したい商品やサービスを分かる範囲でお書きください　3営業日以内にメールで返信します'
-      : '商品やサービスの名前と増やしたい予約や申し込みについてお聞かせください　3営業日以内にメールで返信します';
+      ? '紹介したい商品やサービスを、分かる範囲でお書きください。3営業日以内にメールで返信します。'
+      : '商品やサービスの名前と、増やしたい予約や申し込みについてお聞かせください。3営業日以内にメールで返信します。';
     (estimate ? originalPosition : instructions).after(review);
     panel.querySelector('h1').textContent = estimate ? 'LP制作のお見積もり' : 'LP制作の無料相談';
     panel.querySelector('[data-submit-label]').textContent = estimate ? '見積もりを依頼する' : '相談内容を送信する';
     form.elements.message.placeholder = estimate
-      ? '例　手元の写真を使ってお店の紹介ページを作るといくらかかりますか'
-      : '例　体験会の予約を増やしたいです　今の予約サイトをそのまま使えますか';
+      ? '例）手元の写真を使ってお店の紹介ページを作るといくらかかりますか。'
+      : '例）体験会の予約を増やしたいです。今の予約サイトをそのまま使えますか。';
   }
   setRequest();
   category.addEventListener('change', setRequest);

@@ -24,14 +24,14 @@
         });
         if (!valid) {
           output.textContent = when.value || when.validity.badInput ?
-            '日付を西暦4桁の年月日でご確認ください' : '公開希望日を選ぶと表に日付が入ります';
+            '日付を西暦4桁の年月日でご確認ください。' : '公開希望日を選ぶと表に日付が入ります。';
           return;
         }
         const today = new Date();
         const start = Date.UTC(today.getFullYear(),today.getMonth(),today.getDate());
-        output.textContent = '準備開始の目安は' + format(times[0]) +
-          (times[0].getTime() < start ? '\n開始の目安を過ぎています\n公開する範囲と日程を制作会社にご相談ください' :
-           [0,6].includes(times[0].getUTCDay()) ? '\n土日にあたるので営業日をご確認ください' : '');
+        output.textContent = '準備開始の目安は、' + format(times[0]) + 'です。' +
+          (times[0].getTime() < start ? '\n開始の目安を過ぎています。公開範囲と日程を制作会社にご相談ください。' :
+           [0,6].includes(times[0].getUTCDay()) ? '\n土日にあたるため、営業日をご確認ください。' : '');
       }
       when.addEventListener('input',render);
       when.addEventListener('change',render);
@@ -58,9 +58,9 @@
       const extra = Math.max(0, n - 10);
       const a = 660000 + extra * 5500;
       const b = 726000;
-      display.textContent = n + '件なら' + (a === b ? '同額です' :
-        (a < b ? 'A' : 'B') + '案が' + money(Math.abs(a-b)) + '安くなります');
-      breakdown.textContent = 'A案 ' + money(a) + '（追加' + extra + '件）\nB案 ' + money(b);
+      display.textContent = n + '件なら、' + (a === b ? '同額です。' :
+        (a < b ? 'A' : 'B') + '案が' + money(Math.abs(a-b)) + '安くなります。');
+      breakdown.textContent = 'A案・' + money(a) + '（追加' + extra + '件）\nB案・' + money(b);
     }
     count.addEventListener('change',compare);
     window.addEventListener('pageshow',compare);

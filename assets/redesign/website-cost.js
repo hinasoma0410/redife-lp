@@ -8,9 +8,9 @@
     status.textContent = '';
     try {
       await navigator.clipboard.writeText([...example.children].map(p => p.textContent).join('\n'));
-      status.textContent = 'コピーしました';
+      status.textContent = 'コピーしました。';
     } catch {
-      status.textContent = '文例を選択してコピーしてください';
+      status.textContent = '文例を選択してコピーしてください。';
     }
   });
 })();
