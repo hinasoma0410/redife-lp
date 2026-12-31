@@ -32,6 +32,12 @@
   const submitLabel = submitButton.querySelector('[data-submit-label]');
   let sending = false;
   let sent = false;
+  let unresolved = false;
+  function unknownReceipt() {
+    unresolved = true;
+    submitLabel.textContent = '受付状況をご確認ください';
+    showStatus('受付を確認できませんでした　入力内容は残しています　再送する前に下のメールまたはLINEから受付状況をお問い合わせください', 'error');
+  }
   const messages = { name: 'お名前を入力してください。', email: 'メールアドレスの形式をご確認ください。', category: '相談したいことを選んでください。', message: '相談内容を入力してください。', privacy: '送信への同意を確認してください。', url: 'URLはhttps://またはhttp://から入力してください。' };
   const requireIdentity = form.querySelector('[data-require-identity]') !== null;
   messages.company = '店名・会社名かURLが必要です。';
@@ -77,7 +83,7 @@
   };
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    if (sending || sent) return;
+    if (sending || sent || unresolved) return;
     if (form.elements.website.value.trim()) return;
     if (!validate()) { showStatus('入力内容をご確認ください。まだ送信されていません。', 'error'); return; }
     const values = new FormData(form);
@@ -115,20 +121,20 @@
         document.dispatchEvent(new Event('redaifu:contact-success'));
       } else if (response.status === 429) {
         showStatus('現在、フォームの受付が制限されています。入力内容は残しています。下のメールまたはLINEからご相談ください。', 'error');
-      } else if (response.status >= 500) {
-        showStatus('送信サービスで問題が発生し、送信結果を確認できませんでした。入力内容は残しています。繰り返し送信せず、下のメールまたはLINEをご利用ください。', 'error');
+      } else if (response.status >= 500 || response.status === 408 || (response.ok && result.success !== false)) {
+        unknownReceipt();
       } else {
         showStatus('送信を受け付けられませんでした。入力内容は残しています。入力内容をご確認ください。解決しない場合は、下のメールまたはLINEをご利用ください。', 'error');
       }
     } catch {
       // A timeout or network failure does not prove that the server rejected the message.
-      showStatus('通信が途切れたため、送信結果を確認できませんでした。入力内容は残しています。繰り返し送信せず、下のメールまたはLINEから送信状況をお問い合わせください。', 'error');
+      unknownReceipt();
     } finally {
       window.clearTimeout(timeout);
       sending = false;
       form.removeAttribute('aria-busy');
       controls.forEach(input => { input.disabled = false; });
-      if (!sent) {
+      if (!sent && !unresolved) {
         submitButton.disabled = false;
         submitLabel.textContent = initialSubmitLabel;
       }
