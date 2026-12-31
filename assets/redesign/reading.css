@@ -177,3 +177,10 @@ main a[href^="mailto:"] {word-break:normal;overflow-wrap:anywhere}
 main .article-table :is(th,td),main .article-body a {text-wrap:balance}
 main table td.data-value>span:last-child{display:block;text-wrap:balance}
 main .rv-nav a>span{text-wrap:balance}
+
+@media(max-width:359px){
+ main .rv-nav:not(.rv-choices),main .rv-nav.rv-choices:has(a:nth-child(3):last-child){grid-template-columns:1fr;padding:4px 12px}
+ main .rv-nav:not(.rv-choices) a,main .rv-nav.rv-choices:has(a:nth-child(3):last-child) a{display:flex;flex-direction:row;gap:14px;text-align:left;padding:9px 6px;border:none}
+ main .rv-nav:not(.rv-choices) a+a,main .rv-nav.rv-choices:has(a:nth-child(3):last-child) a+a{border-top:1px solid #bdcdeb}
+ main .rv-nav .rv-icon{width:34px;flex:none}
+}
