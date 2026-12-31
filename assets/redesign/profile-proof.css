@@ -1,0 +1,33 @@
+#price #profile{container-type:inline-size;container-name:profile;min-width:0;align-self:start}
+#profile .profile-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:center;color:#081329}
+#profile .proof{border-top:1px solid #b4c6e8;padding-top:19px;min-width:0}
+#profile .proof dl{display:grid;grid-template-columns:1fr 1.2fr;gap:9px;align-items:stretch;margin:0 0 16px;letter-spacing:0}
+#profile .proof dl div+div{border-left:1px solid #b4c6e8;padding-left:12px}
+#profile .proof dt{font-size:clamp(14px,4.35cqw,16px);font-weight:700;line-height:1.55}
+#profile .proof dd{margin:6px 0 0;line-height:1.25;font-weight:700;font-size:15px}
+#profile .proof dd b{font:700 clamp(34px,11cqw,48px)/1 Arial,sans-serif;color:#173de0;letter-spacing:-.04em;margin-right:.08em}
+#profile .proof dd small{display:block;font-size:13px;color:#445574;font-weight:500;line-height:1.6;margin-top:5px}
+#profile .proof a{display:grid;text-decoration:none;gap:9px;align-items:center;line-height:1.65;color:inherit}
+#profile .proof a>span{display:block;overflow:hidden}
+#profile .proof img{display:block;width:100%;aspect-ratio:2.7;object-fit:cover;object-position:50% 38%;height:auto;transition:transform .25s ease}
+#profile .proof a b{font-size:16px;color:#153aca;display:block;letter-spacing:0}
+#profile .proof a small{display:block;font-size:15px;letter-spacing:0}
+#profile .proof a:hover img,#profile .proof a:focus-visible img{transform:scale(1.03)}
+#profile .proof a:is(:hover,:focus-visible) b{text-decoration:underline;text-underline-offset:4px}
+#profile .proof a:focus-visible{outline:3px solid #143ca9;outline-offset:4px}
+@container profile (min-width: 680px){
+ #profile .profile-grid{grid-template-columns:1fr 1fr;gap:5%}
+ #profile .proof{border:0;border-left:1px solid #b4c6e8;padding:0 0 0 9%}
+ #profile .proof img{aspect-ratio:2.55}
+ #profile .proof dl div+div{padding-left:18px}
+}
+@container profile (min-width:460px) and (max-width:679px){
+ #profile .proof a{grid-template-columns:35% 1fr;gap:16px}
+ #profile .proof img{aspect-ratio:1.45}
+}
+@container profile (max-width:305px){
+ #profile .proof dt{font-size:14px}
+ #profile .proof dl div+div{padding-left:7px}
+ #profile .proof dd small{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){#profile .proof img{transition:none}}

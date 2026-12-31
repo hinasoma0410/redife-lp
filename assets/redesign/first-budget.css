@@ -1,0 +1,78 @@
+.wc-heading .article-title span{display:inline-block;max-width:100%}
+.wc-heading .article-title{font-size:clamp(28px,3.5vw,49px);line-height:1.38;letter-spacing:-.03em}
+.wc-heading p+p{margin-top:14px}
+.wc-heading .wc-link{margin-top:8px}
+.wc :is(.year-one,.distribution,.branches){margin:0}
+.wc .year-one{grid-area:1 / 2 / 3;border-block:3px solid #2344b5;padding:clamp(19px,2.6vw,36px);background:#f2f6ff;font-variant-numeric:tabular-nums}
+.year-one figcaption,.year-one .receipt,.distribution figcaption{display:flex;align-items:baseline;flex-wrap:wrap;gap:.25em 1em;justify-content:space-between;line-height:1.6;font-weight:700}
+.year-one .total{font:700 clamp(36px,4.6vw,66px)/1.3 Arial,sans-serif;color:#143bb9;margin:.22em 0 .38em;letter-spacing:-.035em}
+.year-one .total small{font:700 .39em var(--sans);letter-spacing:0;margin-left:.25em}
+.year-one .receipt{border-top:1px solid #c6d4f0;padding-block:12px;font-size:16px}
+.year-one .receipt b{font-size:18px}
+.year-one .receipt small{display:block}
+.year-one figcaption span,.year-one .receipt small,.year-one .scope,.distribution small{color:#40536f;font-size:15px;font-weight:500;line-height:1.7}
+.year-one .scope{margin-top:4px}
+.year-one a,.branches a{display:inline-flex;align-items:center;gap:.45em;min-height:48px;text-underline-offset:.25em;font-size:16px;line-height:1.6;font-weight:700;color:#183faa}
+.year-one a:hover,.branches a:hover,.research summary:hover{text-decoration:underline;text-decoration-thickness:2px;color:#0b245c}
+.wc .distribution{margin-block:24px;border-block:1px solid #bbc9dc;padding-block:22px}
+.distribution ul{margin:1.2em 0;padding:0;list-style:none}
+.distribution li{display:grid;grid-template-columns:7.4em minmax(0,1fr) 3.1em;align-items:center;gap:.55em;font-size:clamp(15px,1.35vw,18px);margin-bottom:.8em;font-variant-numeric:tabular-nums}
+.distribution li b{text-align:right}
+.distribution li i{height:16px;display:block;background:#e8eff9;border-left:0}
+.distribution li i::before{content:"";display:block;height:100%;background:#607aa8}
+.distribution .amount-57::before{width:57%;background:#1645cb}
+.distribution .amount-23::before{width:23%}
+.distribution .amount-13::before{width:13%}
+.distribution .amount-3::before{width:3%}
+.distribution .amount-4::before{width:4%}
+.distribution li:first-child{color:#183fae;font-weight:700}
+.distribution p{margin-bottom:8px}
+.distribution strong{white-space:nowrap}
+.wc .wc-text .research{margin:14px 0 20px;background:#f3f7fd;padding:4px 18px}
+.research summary{min-height:48px;line-height:1.65;cursor:pointer;color:#123fa9;font-weight:700;padding:.65em 0;font-size:16px}
+.wc .branches{margin-block:28px}
+.branches figcaption{padding:15px;background:#123c99;color:white;text-align:center;font-weight:700;line-height:1.55}
+.fork{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.fork>div{background:#f2f6ff;padding:18px;display:flex;flex-direction:column;position:relative;margin-top:31px}
+.fork>div::before{content:"";position:absolute;left:50%;bottom:100%;height:31px;border-left:2px solid #2146b2}
+.fork>div::after{content:"";position:absolute;left:calc(50% - 4px);top:-11px;width:8px;height:8px;border:solid #2146b2;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.fork strong{font-size:1.1em}
+.fork p{margin:.5em 0}
+.fork a{margin-top:auto}
+#diy h3,#annual h3{font-size:1.16em;margin:1.8em 0 .65em}
+#market p+p,#diy p+p,#annual p+p{margin-top:.85em}
+@media(max-width:960px){.wc .year-one{grid-area:auto;margin-top:18px}.wc-hero{display:block}.wc-heading .article-title{font-size:clamp(22px,7.05vw,42px)}}
+@media(max-width:630px){
+.fork{display:block;border-left:2px solid #2146b2;padding:1px 0 0 18px;margin-left:10px}
+.fork>div{margin-top:16px;padding:13px 16px 7px}
+.fork>div::before{bottom:auto;top:28px;left:-20px;height:0;width:19px;border-top:2px solid #2146b2}
+.fork>div::after{top:24px;left:-11px;transform:rotate(-45deg)}
+.wc-heading .wc-link{font-size:15px}
+.wc .year-one{padding:16px}
+.year-one .receipt{font-size:15px;gap:4px}
+.year-one .receipt small{font-size:14px}
+.year-one .receipt b{margin-left:auto;font-size:16px}
+.distribution li{grid-template-columns:7.1em minmax(0,1fr) 3.1em;gap:.4em}
+.distribution strong{white-space:normal}
+}
+.distribution li :is(span,b){white-space:nowrap}
+.wc-chart ul{flex-wrap:wrap}
+.wc-chart .wc-bar i:nth-child(1){flex-basis:calc(100% * 208037 / 568037)}
+.wc-chart .wc-bar i:nth-child(2){flex-basis:calc(100% * 360000 / 568037)}
+.wc-chart .wc-bar{background:transparent}
+@media(max-width:31rem){
+.distribution li{grid-template-columns:1fr auto;gap:1px .5em;margin-bottom:12px}
+.distribution li i{grid-area:2 / 1 / 3 / 3;height:12px}
+.wc-heading .article-title{font-size:clamp(21px,6.8vw,32px)}
+}
+.expense-rows{margin-block:18px 24px;border-top:1px solid #cad7e9}
+.expense-rows div{display:flex;justify-content:space-between;align-items:center;gap:.6em;flex-wrap:wrap;border-bottom:1px solid #cad7e9;padding:18px 0}
+.expense-rows dt{font-weight:700}
+.expense-rows dd{margin:0 0 0 auto;text-align:right;font-size:15px}
+.expense-rows span{display:block;font-size:16px;color:#42526b;font-weight:400}
+.expense-rows b{display:block;font-size:22px;color:#173eb2}
+.wc .branches figcaption{text-wrap:balance}
+.wc .branches a{line-height:1.5}
+.wc .branches p+p{margin-top:0!important}
+.wc #photo p+p{margin-top:.75em}
+@media(max-width:600px){.wc #market h2,.wc #diy h2,.wc #annual h3{text-wrap:balance}}

@@ -192,7 +192,9 @@
     "/works/sara-sauna/": "p35",
     "/guides/website-cost/": "p36",
     "/guides/website-partner/": "p37",
-    "/guides/website-maintenance-cost/": "p38"
+    "/guides/website-maintenance-cost/": "p38",
+    "/guides/website-preparation/": "p39",
+    "/guides/website-renewal-cost/": "p40"
 };
   const recorded = new Set();
   function once(name) {

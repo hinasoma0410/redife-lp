@@ -45,7 +45,7 @@
     panel.querySelector('h1').textContent = estimate ? 'LP制作のお見積もり' : 'LP制作の無料相談';
     panel.querySelector('[data-submit-label]').textContent = estimate ? '見積もりを依頼する' : '相談内容を送信する';
     form.elements.message.placeholder = estimate
-      ? '例：新しい店舗の紹介ページを、写真撮影込みで見積もってほしいです。'
+      ? '例　手元の写真を使ってお店の紹介ページを作るといくらかかりますか'
       : '例　体験会の予約を増やしたいです　今の予約サイトをそのまま使えますか';
   }
   setRequest();

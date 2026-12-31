@@ -1,0 +1,5 @@
+﻿ページ名,現在のURL,扱い,引き継ぐ内容,移行先URL,転送の要否,作業担当,公開前の確認事項,旧URLからの表示確認,相談先の確認,確認日
+例 平屋の施工事例,https://example.com/case/01/,残す,写真と間取りの説明,https://example.com/case/01/,不要,制作会社,写真と説明が順に対応するか,未確認,未確認,
+例 料金一覧,https://example.com/price/,直す,改定後の料金とPDF,https://example.com/price/,不要,自社,配布用PDFにも新料金が入っているか,未確認,未確認,
+例 家づくり 前編,https://example.com/news/21/,まとめる,着工前の記録,https://example.com/case/02/,必要,制作会社,後編と同じページへ転送するか,未確認,未確認,
+例 家づくり 後編,https://example.com/news/22/,まとめる,完成後の写真と説明,https://example.com/case/02/,必要,制作会社,統合後に古い募集案内が残っていないか,未確認,未確認,

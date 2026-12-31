@@ -1,0 +1,37 @@
+.ag .guide-tool{background:#f0f5ff;color:#11203b;border-top:3px solid #2244ba;padding:clamp(15px,3vw,30px);margin-block:24px;font-variant-numeric:tabular-nums}
+.guide-tool label,.guide-tool output{font-weight:700;display:block;line-height:1.65}
+.guide-tool output{color:#123f98}
+.guide-tool .controls{display:flex;flex-wrap:wrap;gap:8px 15px;align-items:center;margin-block:12px}
+.guide-tool :is(input,select,button){border-radius:5px;min-height:48px;box-sizing:border-box;max-width:100%;padding:6px 12px;color:#111f39;border:1px solid #607498;background:#fff;font:inherit;font-size:17px;line-height:1.5}
+.guide-tool select{width:9em}
+.guide-tool button{font-size:16px;color:#19419a;text-decoration:underline;border-color:transparent;background:transparent;cursor:pointer}
+.guide-tool button:hover{background:#dde7ff}
+.guide-tool :focus-visible{outline:3px solid #1548d0;outline-offset:2px}
+.guide-tool small{display:block;margin-top:10px;font-size:15px;line-height:1.7}
+.ag #schedule time{display:block;font-size:.9em;line-height:1.55;font-weight:500}
+.ag #schedule .ag-table th:first-child{width:30%}
+.ag .wc-text .guide-tool p{margin:.4rem 0}
+.ag .wc-text a:not([class]){text-decoration:underline;text-underline-offset:4px;color:#15429c}
+.ag .wc-text a:not([class]):hover{color:#081b47;text-decoration-thickness:2px}
+.ag .wc-index{max-height:calc(100svh - 118px);overflow-y:auto}
+@media(max-width:900px),(max-height:680px){.ag .wc-index{max-height:none;overflow:visible}}
+@media(max-width:580px){
+ .ag #schedule .ag-table,.ag #schedule tbody,.ag #schedule tr,.ag #schedule th,.ag #schedule td{display:block;width:auto!important}
+ .ag #schedule .ag-table thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+ .ag #schedule .ag-table tbody tr{border-top:1px solid #91a8d8;padding-block:10px}
+ .ag #schedule .ag-table tbody :is(td,th){padding:5px 0;line-height:1.6;border:none;background:transparent}
+ .ag #schedule .ag-table tbody th{font-size:17px;color:#174396}
+ .ag #schedule time{display:inline;margin-left:8px}
+ .ag #schedule td:before{display:inline-block;font-size:14px;color:#455d82;margin-right:.65em}
+ .ag #schedule td:nth-child(2):before{content:'社内'}
+ .ag #schedule td:nth-child(3):before{content:'制作会社'}
+}
+#cost-detail{white-space:pre-line;font-variant-numeric:tabular-nums}
+.ag .transfer{margin:24px 0 28px;padding:clamp(12px,2vw,24px);background:#f2f6ff;font-size:16px}
+.transfer figcaption{font-weight:700;text-wrap:balance;line-height:1.6}
+.transfer>div{display:grid;grid-template-columns:2.3em 1fr;align-items:center;margin-top:14px;gap:4px}
+.case-strip{display:flex;background:#1948ac;color:#fff;font-weight:700}
+.case-strip span{padding:7px 2px;text-align:center;flex-grow:1;line-height:1.65;font-size:clamp(14px,3.2vw,16px)}
+.case-strip span+span{background:#fadaac;color:#59310b;flex:0 0 58.33333%}
+
+#calendar-status{white-space:pre-line}
