@@ -80,6 +80,7 @@
     }
     if (choice === 'granted') start(); else stop();
     watchDraft();
+    observeActions();
     banner.hidden = choice !== null;
     settings.setAttribute('aria-expanded', String(!banner.hidden));
     if (persist && returnFocus) { returnFocus.focus(); returnFocus = null; }
@@ -151,6 +152,125 @@
     }, { capture: true });
   }
   document.addEventListener('redaifu:lp-memo-copied', () => track('lp_memo_copy'));
+  // One occurrence per document, not unique people. No form values or query strings.
+  const pageCodes = {
+    "/": "p01",
+    "/contact/": "p02",
+    "/guides/": "p03",
+    "/guides/ad-landing-page/": "p04",
+    "/guides/excel-monthly-aggregation/": "p05",
+    "/guides/gbp-add-manager/": "p06",
+    "/guides/gbp-hours-holiday/": "p07",
+    "/guides/gbp-line/": "p08",
+    "/guides/gbp-review-reply/": "p09",
+    "/guides/gbp-review-request/": "p10",
+    "/guides/homepage-or-lp/": "p11",
+    "/guides/lp-cost-okayama/": "p12",
+    "/guides/lp-partner/": "p13",
+    "/guides/lp-preparation/": "p14",
+    "/guides/quote-follow-up/": "p15",
+    "/guides/restaurant-instagram-chatgpt-menu-caption/": "p16",
+    "/guides/seo-construction/": "p17",
+    "/guides/seo-cost-okayama/": "p18",
+    "/guides/seo-partner/": "p19",
+    "/guides/seo-process/": "p20",
+    "/guides/website-no-inquiries/": "p21",
+    "/legal/": "p22",
+    "/privacy/": "p23",
+    "/services/": "p24",
+    "/services/aio/": "p25",
+    "/services/business-app/": "p26",
+    "/services/follow-up/": "p27",
+    "/services/google-map/": "p28",
+    "/services/lp/": "p29",
+    "/services/seo/": "p30",
+    "/services/web/": "p31",
+    "/works/": "p32",
+    "/works/atelier-cuore/": "p33",
+    "/works/covo-ushimado/": "p34",
+    "/works/sara-sauna/": "p35"
+};
+  const recorded = new Set();
+  function once(name) {
+    if (!allowed() || recorded.has(name)) return;
+    recorded.add(name);
+    track(name);
+  }
+  function pathCode(path) {
+    return pageCodes[path.replace(/index\.html$/, '')] || 'unknown';
+  }
+  const current = pathCode(location.pathname);
+  const isConsult = a => {
+    if (!a || a.origin !== location.origin || a.closest('footer')) return false;
+    if (a.pathname === '/') return /^#(?:prepare(?:-(?:new|lp|seo|ai|advisor|app))?|route-title)$/.test(a.hash);
+    return a.pathname === '/contact/' && a.hash === '#email-form' &&
+      new URL(a.href).searchParams.get('intent') !== 'estimate';
+  };
+  // Retain just a fixed page code in memory on a direct handoff to either form.
+  function source() {
+    if (!(location.pathname === '/contact/' ||
+        (location.pathname === '/' && /^#prepare(?:-|$)/.test(location.hash)))) return current;
+    try {
+      const from = new URL(document.referrer);
+      return from.origin === location.origin ? pathCode(from.pathname) : current;
+    } catch { return current; }
+  }
+  const incoming = source();
+
+  const calculators = '.rd-calc, .estimate';
+  let observer;
+  function observeActions() {
+    observer?.disconnect();
+    if (!allowed()) return;
+    once('rd_view');
+    if (!('IntersectionObserver' in window)) return;
+    observer = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        if (e.intersectionRatio > 0 && !document.hidden && allowed()) {
+          once(e.target.matches(calculators) ? 'rd_calc_view' : 'rd_cta_view');
+          observer.unobserve(e.target);
+        }
+      }
+    }, { threshold: [0, 0.01] });
+    document.querySelectorAll(calculators).forEach(el => observer.observe(el));
+    Array.from(document.links).filter(isConsult).forEach(el => observer.observe(el));
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) {
+      const saved = readChoice();
+      if (saved && saved !== consent) applyChoice(saved);
+      else observeActions();
+    }
+  });
+  function useCalc() {
+    once('rd_calc_view');
+    once('rd_calc_use');
+  }
+  document.addEventListener('click', event => {
+    if (!event.isTrusted || !allowed()) return;
+    const link = event.target.closest('a[href]');
+    if (event.target.closest('.rd-calc .rd-memo, .estimate .share-price') ||
+        link?.closest(calculators)) useCalc();
+    if (isConsult(link)) {
+      once('rd_cta_view');
+      once('rd_cta_click');
+    }
+  }, true);
+  function humanInput(event) {
+    const field = event.target;
+    if (!event.isTrusted || !allowed() || !field.matches('input, textarea, select')) return;
+    if (field.closest(calculators) && event.type === 'change') useCalc();
+    if (field.closest('#inquiry, form[data-email-form]') &&
+        !field.matches('[type=hidden], [name=website], #website')) once('rd_form_start');
+  }
+  for (const type of ['input', 'change']) document.addEventListener(type, humanInput, true);
+  document.addEventListener('redaifu:contact-success', () => {
+    if (!allowed() || recorded.has('rd_accept')) return;
+    once('rd_accept');
+    if (recorded.has('rd_form_start')) once('rd_form_done');
+    once('rd_from_' + incoming);
+  });
+
   settings.hidden = false;
   settings.addEventListener('click', () => {
     returnFocus = settings;
