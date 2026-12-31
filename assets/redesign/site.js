@@ -36,8 +36,8 @@
   function unknownReceipt() {
     unresolved = true;
     document.dispatchEvent(new Event('redaifu:receipt-unknown'));
-    submitLabel.textContent = '受付状況をご確認ください';
-    showStatus('受付を確認できませんでした　入力内容は残しています　再送する前に下のメールまたはLINEから受付状況をお問い合わせください', 'error');
+    submitLabel.textContent = '受付状況をご確認ください。';
+    showStatus('受付を確認できませんでした。入力内容は残しています。再送する前に下のメールまたはLINEから受付状況をお問い合わせください。', 'error');
   }
   const messages = { name: 'お名前を入力してください。', email: 'メールアドレスの形式をご確認ください。', category: '相談したいことを選んでください。', message: '相談内容を入力してください。', privacy: '送信への同意を確認してください。', url: 'URLはhttps://またはhttp://から入力してください。' };
   const requireIdentity = form.querySelector('[data-require-identity]') !== null;

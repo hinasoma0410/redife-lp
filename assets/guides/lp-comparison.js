@@ -12,11 +12,11 @@
   const choices = ['未確認', '含む', '別料金', '対象外'];
   const terms = [
     ['原稿の作成', choices, '打ち合わせの内容から、見出しと本文まで書いてもらえますか？'],
-    ['写真の補正', choices, '用意した画像の明るさやサイズの調整はどこまで含みますか'],
+    ['写真の補正', choices, '用意した画像の明るさやサイズの調整はどこまで含みますか。'],
     ['問い合わせの受信確認', choices, 'フォームの設置後、通知が届くところまで確認してもらえますか？'],
     ['広告の成果計測', choices, '広告からの申し込み完了を測る設定まで含まれますか？'],
     ['公開用ファイルの引き渡し', choices, '公開後に受け取れるファイルと、移転する場合の費用を教えてください。'],
-    ['公開前の修正', ['未確認', 'なし', '1回', '2回', '3回以上', '都度見積'], 'どの修正を1回と数えますか？　上限を超えた場合の料金はいくらですか？'],
+    ['公開前の修正', ['未確認', 'なし', '1回', '2回', '3回以上', '都度見積'], 'どの修正を1回と数えますか？上限を超えた場合の料金はいくらですか？'],
     ['最低契約期間', ['未確認', 'なし', '1〜6か月', '7〜12か月', '1年超'], 'いつから費用が発生し、最短でいつ解約できますか？'],
     ['解約後のページ', ['未確認', '継続可', '非公開', '条件付き', '対象外'], '契約が終わっても、同じURLでページを公開し続けられますか？']
   ];
@@ -46,10 +46,10 @@
     if (unknown >= 0) {
       const [a, b] = controls[unknown];
       const who = a.selectedIndex ? 'B社に' : b.selectedIndex ? 'A社に' : '両社に';
-      return who + '確認　' + terms[unknown][2];
+      return who + '確認しましょう。' + terms[unknown][2];
     }
     const differs = controls.findIndex(([a, b]) => a.value !== b.value);
-    return '次に聞くなら　' + (differs >= 0 ? terms[differs][2]
+    return '次の点を確認しましょう。' + (differs >= 0 ? terms[differs][2]
       : '公開後の変更をお願いするときの窓口と、料金を教えてください。');
   }
 
@@ -86,7 +86,7 @@
         else annual += n * (field.dataset.period === 'month' ? 12 : 1);
       }
     }
-    const message = invalid ? '入力額を確認してください' : missing ? '未入力 ' + missing + '項目' : '';
+    const message = invalid ? '入力額を確認してください。' : missing ? '未入力 ' + missing + '項目' : '';
     const values = [initial + annual, initial + annual * 3];
     group.querySelectorAll('output').forEach((o, i) => {
       o.textContent = message ? '—' : yen(values[i]);
@@ -202,7 +202,7 @@
     paper.querySelector('[data-paper-sample]').hidden = note.hidden;
     paper.querySelector('[data-paper-result]').textContent = totals.hidden
       ? '未確認の金額を確かめてから総額を比べましょう。'
-      : result.textContent.replace('入力例での試算\n', '').replace('\n', '　');
+      : result.textContent.replace('入力例での試算\n', '').replace('\n', '・');
     paper.querySelector('[data-paper-next]').textContent = nextStep();
     paper.querySelector('[data-paper-caution]').textContent = caution.textContent ||
       '最低契約期間と別料金の有無を確認しましょう。';

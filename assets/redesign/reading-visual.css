@@ -1,0 +1,126 @@
+/* 記事内の手順図と比較図 */
+.seo-article .rv,.seo-article .rv-price{
+  --rv-blue:#1a45bc;--rv-border:#bfd0ee;--rv-faint:#f2f6ff;
+  margin:26px 0;padding:clamp(16px,3.8vw,32px);color:#152547;
+  border:1px solid var(--rv-border);border-top:3px solid var(--rv-blue);
+  background:var(--rv-faint);line-height:1.7;overflow-wrap:anywhere;
+}
+.seo-article .rv figcaption,.seo-article .rv-price figcaption{
+  margin:0 0 20px;font:700 clamp(18px,2vw,22px)/1.6 var(--sans,sans-serif);
+  color:#13223f;line-break:strict;text-wrap:pretty;
+}
+.seo-article .rv-icon{display:block;color:var(--rv-blue);height:52px;width:52px;max-width:100%;margin:0 auto 14px}
+.seo-article .rv-line,.seo-article .rv-time {margin:0;padding:0;list-style:none}
+.seo-article .rv-line{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.seo-article .rv-line li {margin:0;padding:0;text-align:center;position:relative;line-height:1.6}
+.seo-article .rv-line li+li:before{
+  content:'';position:absolute;top:20px;left:-27px;width:22px;height:11px;
+  background:#6281c3;clip-path:polygon(0 39%,70% 39%,70% 0,100% 50%,70% 100%,70% 61%,0 61%);
+}
+.seo-article .rv-line strong{font-size:1.02rem;color:#112e73}
+.seo-article .rv-line span,.seo-article .rv-time span{display:block;margin-top:5px;font-size:.95rem;line-height:1.7;color:#2d405d;text-align:left}
+.seo-article .rv-wash .rv-line span{text-align:center}
+.seo-article .rv-alert li:nth-child(2) svg{color:#9c4113;fill:#ffebd3}
+.seo-article .rv-alert li:nth-child(2) strong{color:#8e370d}
+/* ホームページは分岐し、LPは一つの画面内で進む */
+.rv-branch{display:grid;grid-template-columns:1fr 1.4fr;gap:24px;align-items:center}
+.rv-branch+.rv-branch{border-top:1px solid var(--rv-border);margin-top:22px;padding-top:22px}
+.rv-branch strong,.rv-branch small{display:block}
+.rv-branch strong{color:var(--rv-blue);font-size:1.13rem}
+.rv-branch small{font-size:1rem}
+.rv-tree,.rv-scroll{text-align:center;line-height:1.6}
+.rv-tree>b,.rv-tree span,.rv-scroll{padding:9px;background:white;border:1px solid #86a7dc;border-radius:5px}
+.rv-tree>b{display:inline-block;width:55%;border:none;background:#214abd;color:white}
+.rv-tree svg{display:block;width:100%;height:30px;color:#6084ca}
+.rv-tree>div{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rv-scroll{padding:10px 14px}
+.rv-scroll b,.rv-scroll span,.rv-scroll em{display:block}
+.rv-scroll em{width:68%;margin:6px auto 0;background:#d4e2ff;color:#132d6e;font-style:normal;font-weight:bold}
+/* 3社の開始価格を同じ目盛りで示す */
+.seo-article .rv-price dl>div{border:0;padding:12px 0}
+.rv-price dt:after{content:'';display:block;flex-basis:100%;height:10px;background:linear-gradient(to right,#2955b9 var(--len,100%),#d6e1f3 var(--len,100%))}
+.rv-price dl>div:first-child{--len:30.30303%}
+.rv-price dl>div:nth-child(2){--len:66.66667%}
+.seo-article .rv-price dd{line-height:1.72}
+.seo-article .rv-price figcaption span{margin:0;color:#465770}
+/* お客様の声と実際のページを対応させる */
+.rv-from,.rv-fix{display:grid;grid-template-columns:1fr 116px 1fr;align-items:center}
+.rv-from figcaption,.rv-fix figcaption {grid-column:1/-1}
+.rv-quote,.rv-wrong,.rv-right{position:relative;background:#fff;padding:18px;border-radius:14px}
+.rv-quote:after{content:'';position:absolute;bottom:-13px;left:24px;width:18px;height:14px;background:white;clip-path:polygon(0 0,100% 0,0 100%)}
+.rv-link{padding:0 10px;color:#1c48a8;font-size:.88rem;font-weight:700;text-align:center}
+.rv-link:after{content:'';display:block;margin:7px auto 0;background:currentColor;width:72%;height:14px;clip-path:polygon(0 42%,82% 42%,82% 0,100% 50%,82% 100%,82% 58%,0 58%)}
+.rv-browser{background:white;border:1px solid #97aeda;border-radius:8px;padding:0 18px 16px;overflow:hidden}
+.rv-browser:before{content:'';display:block;height:23px;margin:0 -18px 14px;background:radial-gradient(circle at 13px 12px,#7e9acc 2.4px,transparent 3px),radial-gradient(circle at 22px 12px,#7e9acc 2.4px,transparent 3px),radial-gradient(circle at 31px 12px,#7e9acc 2.4px,transparent 3px),#d9e6fc}
+.rv-browser span,.rv-browser b,.rv-wrong span,.rv-right span{display:block;margin-top:8px}
+.rv-browser b{text-align:center;font-size:.92rem;padding:8px;background:#dce9ff;color:#103988}
+.rv-fix del{color:#873524;text-decoration-color:#a64531;background:#fff0e5}
+.rv-fix mark{color:#0c3685;background:#d9e7ff;font-weight:bold}
+.seo-article .rv-extra{margin:16px 0;border-top:1px solid #c4d2ec;border-bottom:1px solid #c4d2ec;background:#f5f8ff;padding-inline:14px}
+.seo-article .rv-extra summary{padding:14px 0;color:#153b9f;cursor:pointer;font-weight:700;line-height:1.65}
+.seo-article .rv-extra summary:hover,.seo-article .rv-extra summary:focus-visible{text-decoration:underline;text-underline-offset:.22em}
+.seo-article .rv-extra[open] .table-wrap{margin-top:0}
+.seo-article .rv-extra[open] ul{margin:0 0 1em}
+/* 実際の時系列と契約期間 */
+.rv-case{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 8px;border-bottom:1px solid var(--rv-border);padding-bottom:16px;color:#3b5175;font-size:.95rem}
+.seo-article .rv-time li{margin:0;display:grid;grid-template-columns:6.8em 1fr;position:relative;line-height:1.6;padding-block-start:18px}
+.rv-time b{color:var(--rv-blue);font-variant-numeric:tabular-nums}
+.rv-time li:before{content:'';position:absolute;top:calc(18px + .4em);left:5em;box-sizing:border-box;width:.8em;height:.8em;background:var(--rv-blue);border-radius:50%;border:2px solid var(--rv-blue);z-index:1}
+.rv-time li:last-child:before{background:white}
+.rv-time li:not(:last-child):after{content:'';position:absolute;top:calc(18px + .8em);left:calc(5.4em - 1px);width:2px;height:100%;background:#7a9ce1}
+.rv-scale{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;text-align:center}
+.rv-scale span{display:block;font-size:.95rem}
+.rv-scale b{display:block;padding-block:.34em;background:#234db8;color:white;font-size:1.09rem;margin-top:6px}
+.rv-sum{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:4px 16px;margin-top:24px}
+.rv-sum strong{color:#163891;font-size:clamp(22px,3.6vw,30px)}
+.rv-sum:before{content:'';flex-basis:100%;height:14px;margin-top:-16px;border:solid #7192d7;border-width:0 2px 2px}
+.seo-article .rv-check div{position:relative;padding-inline-start:78px}
+.seo-article .rv-check div+div{padding-top:18px;border-top:1px solid var(--rv-border);margin-top:18px}
+.seo-article .rv-check dt{font-weight:700;color:#153677}
+.seo-article .rv-check dd{margin:3px 0 0;line-height:1.68}
+.seo-article .rv-check .rv-icon{position:absolute;left:0}
+@media (max-width:720px){
+  .seo-article .rv-line{grid-template-columns:1fr;gap:24px}
+  .seo-article .rv-line li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:15px;text-align:left;align-items:center}
+  .seo-article .rv-line svg{height:42px;width:42px;margin:0}
+  .seo-article .rv-line li+li:before{left:12px;top:-17px;transform:rotate(90deg)}
+  .seo-article .rv-wash .rv-line span{text-align:left}
+  .rv-from,.rv-fix{grid-template-columns:1fr;gap:0}
+  .rv-link{padding:22px 8px 14px;display:flex;align-items:center;justify-content:center;gap:10px}
+  .rv-link:after{height:25px;width:14px;flex-shrink:0;margin:0;clip-path:polygon(42% 0,58% 0,58% 64%,100% 64%,50% 100%,0 64%,42% 64%)}
+  .rv-branch{grid-template-columns:1fr;gap:10px}
+  .rv-branch small,.rv-branch strong{display:inline-block;margin-right:10px}
+  .seo-article .rv-time li{grid-template-columns:5.6em 1fr}
+  .rv-time li:before{left:4.15em}
+  .rv-time li:not(:last-child):after{left:calc(4.55em - 1px)}
+  .seo-article .rv-check div{padding-inline-start:0}
+  .seo-article .rv-check dt{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:center}
+  .seo-article .rv-check .rv-icon{position:static;width:36px;height:36px;margin:0}
+  .seo-article .rv-check dd{margin-top:8px}
+}
+@media print{.seo-article .rv{break-inside:avoid}.rv-scale b,.rv-tree>b{color:#162b65;border:1px solid #9daccc}.rv-extra>summary{display:none}.rv-extra>*:not(summary){display:block}}
+/* 本文の先頭ではタイトルの再掲を避け、右側の挿絵を使う */
+.rv-intro{display:flex;align-items:center;gap:clamp(12px,2.5vw,24px);margin:24px 0}
+.seo-article .rv-intro .seo-article-lead{flex:1;margin:0;min-width:0;line-height:1.8}
+.seo-article .rv-intro .article-cover{width:clamp(96px,22%,158px);margin:0;flex:none}
+.seo-article .rv-intro .article-cover img{display:block;width:100%;height:auto;aspect-ratio:1/1.1;object-fit:cover;object-position:97% 45%;border-radius:49%}
+.seo-article .rv-intro .article-cover figcaption{font-size:.84rem}
+.seo-article .rv-intro.rv-i16 .article-cover img{object-position:99% 47%}
+.seo-article .rv-intro.rv-i16 .article-cover figcaption{line-height:1.5;text-align:center}
+.seo-article .rv-intro .bound{white-space:normal}
+.seo-article.caption-guide .article-title .rv-sub{display:block;font-size:clamp(15px,2.1vw,21px);line-height:1.55;margin-top:12px;color:#334c76;letter-spacing:0;text-wrap:balance}
+.seo-article.caption-guide .rv-separator{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:720px){
+  .seo-article .rv-time li{grid-template-columns:6.3em minmax(0,1fr)}
+  .rv-time li:before{left:4.7em}
+  .rv-time li:not(:last-child):after{left:calc(5.1em - 1px)}
+  .seo-article .rv-intro{display:flow-root;margin:20px 0}
+  .seo-article .rv-intro .article-cover{float:right;width:clamp(73px,22vw,103px);margin:0 0 0 12px}
+  .seo-article .rv-intro .seo-article-lead{font-size:1.06rem}
+}
+.rv-cut{display:block;aspect-ratio:1;overflow:hidden;border-radius:50%}
+.seo-article .rv-intro .article-cover .rv-cut img{width:100%;height:172%;border-radius:0;object-position:99% 50%;transform:translateY(-19%)}
+.seo-article .rv-i16 .article-cover .rv-cut img{height:237%;object-position:100% 48%;transform:translateY(-28%)}
+.seo-article .rv-i17 .article-cover .rv-cut img,.seo-article .rv-i15 .article-cover .rv-cut img{height:191%;transform:translateY(-25%)}
+.seo-article .rv-i21 .article-cover .rv-cut img{height:180%;transform:translateY(-20%)}
+@media(min-width:721px){.seo-article .rv-intro .article-cover{order:2}}

@@ -21,21 +21,21 @@
     box.querySelector('.rd-memo').addEventListener('click', async () => {
       const current = ++revision;
       const value = [
-        'リダイフ　' + box.dataset.product,
+        'リダイフ｜' + box.dataset.product,
         plan ? plan.selectedOptions[0].textContent : '1ページ',
-        '概算（税込）　' + box.querySelector('output').textContent,
+        '概算（税込）' + box.querySelector('output').textContent,
         box.querySelector('p').innerText,
-        '正式な金額は契約前のお見積もりでご確認ください'
+        '正式な金額は契約前のお見積もりでご確認ください。'
       ].filter(Boolean).join('\n');
       try {
         await navigator.clipboard.writeText(value);
         if (revision === current) {
           manual.hidden = true;
-          status.textContent = '概算をコピーしました';
+          status.textContent = '概算をコピーしました。';
         }
       } catch {
         if (revision !== current) return;
-        status.textContent = '下の文章を選択してコピーできます';
+        status.textContent = '下の文章を選択してコピーできます。';
         manual.hidden = false;
         manual.value = value;
         manual.select();
@@ -68,7 +68,7 @@
       'website-renewal-cost':'サイト制作 リニューアル 部分改修 費用 相場 手順 失敗 SEO 移行 追加料金 見積もり 相談',
       'website-no-inquiries':'問合 相談 増やす 増えない 集客 できない 来ない サイト 修正 依頼 フォーム 改善 問合フォーム 公開後 やること 方法 アクセス',
       'website-partner':'中小企業 サイト制作 依頼 取材 契約 フリーランス サイト制作会社 比較 見積書 注意点 外注 違い',
-      'website-maintenance-cost':'WordPress 維持費 管理費 年額 ドメイン 更新 代行 解約 変更 制作会社 保守 内容',
+      'website-maintenance-cost':'WordPress 費用 維持費 管理費 年額 ドメイン 更新 代行 解約 変更 制作会社 保守 内容',
       'website-cost':'中小企業 料金表 制作費 相場 初年度 予算 見積もり 自作 外注 必要なページ コーポレートサイト 制作 個人事業主',
       'homepage-or-lp':'法人研修 中小企業 サイト制作 部分修正 依頼 LP 違い 研修会社',
       'seo-construction':'注文住宅 施工事例 設計事務所 見学会 土地 工務店 サイト制作 集客 リフォーム会社',
@@ -94,7 +94,7 @@
         group.hidden = !matches;
         found += matches;
       }
-      filter.querySelector('[role=status]').textContent = found ? found + '件の記事' : '該当する記事がありません　別の言葉か「すべて」をお試しください';
+      filter.querySelector('[role=status]').textContent = found ? found + '件の記事' : '該当する記事がありません。別の言葉で検索するか「すべて」を選んでください。';
     }
     for (const btn of options) btn.addEventListener('click', () => {
       if (!btn.dataset.group) q.value = '';
@@ -117,14 +117,14 @@
   const panel = document.getElementById('email-form');
   const help = form.querySelector('.rd-help');
   const examples = new Map([
-    ['Googleマップ整備','Googleマップの営業時間と写真を整理したいです'],
-    ['見積もり後の追客管理','見積もり後の次回連絡日を担当者ごとに管理したいです'],
-    ['ホームページ・LP制作','掲載する内容と制作費について相談したいです'],
-    ['今のサイトのSEO・AIO・LLMO対策','検索結果やAIの回答で自社がどう紹介されるか知りたいです'],
-    ['LP制作の相談','予約につなげるページを原稿から相談したいです'],
-    ['LP制作の見積もり','手元の写真を使ったLPの制作費を知りたいです'],
-    ['デジタル顧問','毎月のサイト更新をどこまで頼めるか相談したいです'],
-    ['業務改善ツール制作','毎月の転記や集計にかかる手間を減らしたいです']
+    ['Googleマップ整備','Googleマップの営業時間と写真を整理したいです。'],
+    ['見積もり後の追客管理','見積もり後の次回連絡日を担当者ごとに管理したいです。'],
+    ['ホームページ・LP制作','掲載する内容と制作費について相談したいです。'],
+    ['今のサイトのSEO・AIO・LLMO対策','検索結果やAIの回答で自社がどう紹介されるか知りたいです。'],
+    ['LP制作の相談','予約につなげるページを原稿から相談したいです。'],
+    ['LP制作の見積もり','手元の写真を使ったLPの制作費を知りたいです。'],
+    ['デジタル顧問','毎月のサイト更新をどこまで頼めるか相談したいです。'],
+    ['業務改善ツール制作','毎月の転記や集計にかかる手間を減らしたいです。']
   ]);
   if (direct || (type === 'lp' && ['consult','estimate'].includes(query.get('intent')))) {
     document.querySelector('.rd-entry').hidden = true;
@@ -148,10 +148,10 @@
     const heading = document.createElement('h2');
     heading.textContent = 'ご相談の前に';
     const hint = document.createElement('p');
-    hint.textContent = '今のお困りごとと希望をお聞かせください　顧客名や取引明細は不要です';
+    hint.textContent = '今のお困りごとと希望をお聞かせください。顧客名や取引明細は不要です。';
     const line = left.querySelector('#line');
     line.querySelector('h2').textContent = 'LINEでのご相談';
-    line.querySelector('p').textContent = '希望するサービスとご相談内容をお送りください';
+    line.querySelector('p').textContent = '希望するサービスとご相談内容をお送りください。';
     line.querySelector('.btn').firstChild.textContent = 'LINEで相談する';
     line.querySelector('.link-arrow').firstChild.textContent = 'フォームで相談する';
     left.replaceChildren(heading,hint,line);
@@ -162,7 +162,7 @@
   const status = help.querySelector('[role=status]');
   let inserted = false;
   const update = () => {
-    const draft = examples.get(category.value) || '何から始めるとよいか費用も含めて相談したいです';
+    const draft = examples.get(category.value) || '何から始めるとよいか費用も含めて相談したいです。';
     field.placeholder = draft;
     btn.disabled = Boolean(field.value);
     status.textContent = '';
@@ -172,7 +172,7 @@
     field.value = examples.get(category.value) || field.placeholder;
     field.dispatchEvent(new Event('input', {bubbles: true}));
     inserted = true;
-    status.textContent = '例文を入れました　内容は自由に変更できます';
+    status.textContent = '例文を入れました。内容は自由に変更できます。';
     field.focus();
   });
   field.addEventListener('input', () => { inserted = false; update(); });
@@ -180,7 +180,7 @@
     update();
     if (inserted && !field.disabled && !field.readOnly) {
       field.value = field.placeholder;
-      status.textContent = '相談の種類に合わせて例文を変更しました';
+      status.textContent = '相談の種類に合わせて例文を変更しました。';
     }
   });
   window.addEventListener('pageshow', update);

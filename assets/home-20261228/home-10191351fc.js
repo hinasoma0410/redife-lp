@@ -118,7 +118,7 @@
   '倉敷 lp制作':['LP制作ページ',127,'7.8','検索結果のタイトルに|地域名と料金を入れる','タイトル案',document.querySelector('#suggestion').textContent],
   '倉敷 ランディングページ制作':['LP制作ページ',58,'14.6','見出しで制作を頼める|範囲を伝える','見出し案','倉敷のランディングページ制作|原稿づくりから公開まで'],
   '倉敷 seo':['トップページ',10,'18.5','トップページから|SEOの料金へ案内する','リンクの文言案','既存サイトのSEO分析｜|調査内容と料金を見る'],
-  '岡山 ランディングページ制作':['LP制作ページ',13,'89.4','制作の流れに|相談方法を添える','案内文の例','岡山県内は対面で|全国からオンラインで相談できます'],
+  '岡山 ランディングページ制作':['LP制作ページ',13,'89.4','制作の流れに|相談方法を添える','案内文の例','岡山県内は対面で|全国からオンラインで相談できます。'],
   '岡山 lp制作':['LP制作ページ',12,'95.3','LP制作ページから|岡山の事例へ案内する','リンクの文言案','岡山の制作事例を見る｜|宿泊施設・設計事務所・サウナ']
  }
  const seo=document.querySelector('#report-seo')
@@ -140,7 +140,7 @@
        return part
      }))
    }
-   document.querySelector('#page-observed').textContent=entry?entry[0]+'　'+entry[1]+'回表示・平均'+entry[2]+'位':''
+   document.querySelector('#page-observed').textContent=entry?entry[0]+'・'+entry[1]+'回表示・平均'+entry[2]+'位':''
    document.querySelector('#follow-up').replaceChildren(...entry[3].split('|').map(text=>{
       const part=document.createElement('span')
       part.textContent=text
@@ -224,11 +224,11 @@
     const metrics = row.querySelector('.rank-extra').cloneNode(true)
     metrics.hidden = false
     output.replaceChildren(term, metrics)
-    output.prepend('サイト全体　')
+    output.prepend('サイト全体・')
     const seen=row.querySelector('.rank-count b').textContent
     const clicks=metrics.querySelectorAll('b')[1].textContent
     report.dispatchEvent(new CustomEvent('rankchange', {bubbles: true, detail: {index: rows.indexOf(row)}}))
-    if(!output.hidden) status.textContent=term.textContent+'　表示'+seen+'回　クリック'+clicks+'回　改善案　'+idea.querySelector('#follow-up').textContent
+    if(!output.hidden) status.textContent=term.textContent+'の表示は'+seen+'回、クリック'+clicks+'回。改善案は、'+idea.querySelector('#follow-up').textContent
   }
   rows.forEach((row, i) => {
     const extra = row.querySelector('.rank-extra')
@@ -281,8 +281,8 @@
     const note=line.querySelector('.fee-topic small')
     if(!note.dataset.defaultText)note.dataset.defaultText=note.textContent
     note.textContent=(radio&&radio.value!=='198000'?radio.dataset.name+'プラン':note.dataset.defaultText)
-    box.dataset.guide=name+'　'+price+'（税込）'
-    box.dataset.draft=name+'を検討しています\n必要な作業と費用について相談したいです'
+    box.dataset.guide=name+'・'+price+'（税込）'
+    box.dataset.draft=name+'を検討しています。\n必要な作業と費用について相談したいです。'
    }
    box.addEventListener('change',update)
    window.addEventListener('pageshow',update)
@@ -297,16 +297,16 @@ const el=id=>document.getElementById(id)
 const prepare=el('prepare'),topic=el('topic')
 const free=scope.querySelector('.free-scope'), build=scope.querySelector('.build-scope')
 const group=prepare.querySelector('.contact')
-const diagnosis='Google検索とAIの両方を調べます\nURLか店名・社名をお送りください'
+const diagnosis='Google検索とAIの両方を調べます。\nURLか店名・社名をお送りください。'
 const searchCategory='今のサイトのSEO・AIO・LLMO対策'
 const topics={
- seo:{service:'seo',category:searchCategory,guide:diagnosis,text:'無料診断を希望します\n岡山で工務店を探す方に施工例を見つけてもらいたいです',hint:'サイトのURLを添えてください\nサイトがない場合は店名か会社名で結構です'},
- ai:{service:'seo',category:searchCategory,guide:diagnosis,text:'無料診断を希望します\nAIに料金を聞くと違うプランが紹介されます　公式の案内と比べてほしいです',hint:'サイトのURLを添えてください\nサイトがない場合は店名か会社名で結構です'},
- new:{service:'web',category:'ホームページ・LP制作',price:'3ページ 19.8万円〜',guide:'どんな人に何を伝えたいサイトですか',intro:'「初めてのお客さまにメニューと料金を見てもらい予約につなげたい」など目的を聞かせてください\n必要なページを一緒に考えます',text:'ホームページを作りたいです\n目的に合うページ構成や制作費の目安を知りたいです\n進め方も教えてください',hint:'例「予約を増やしたい」など目的を添えてください'},
- lp:{service:'lp&intent=consult',category:'LP制作の相談',price:'1ページ 10万円〜',guide:'紹介したい商品やサービスを教えてください',intro:'ひとつの商品やサービスを紹介し相談や予約に案内するページです\n原稿作成からデザインと公開まで担当します',text:'LP制作を検討しています\n問い合わせや予約につなげる見せ方と制作費用について相談したいです',hint:'紹介したい商品名やサービス名を添えてください'},
- paid:{service:'seo',category:searchCategory,price:'初回分析 5.5万円',guide:'修正作業は別途お見積もりです',intro:'サイト全体を調べ修正の優先順位と見出しやよくある質問の書き換え案をお伝えします',text:'SEO・AI検索の有料分析を検討しています\n分析する範囲と修正をお願いする場合の費用について教えてください',hint:'調べたいサイトのURLを添えてください'},
- app:{service:'app',category:'業務改善ツール制作',price:'1ツール 3万円〜',guide:'時間のかかる作業を教えてください',intro:'毎日の仕事で手間がかかる作業を伺って業務に合わせたツールを作ります\n動作確認と修正1回を含みます',text:'業務ツール制作の相談です\n繰り返し行う作業を減らしたいのでできることや費用の目安を教えてください',hint:'どんな作業に困っているかを添えてください'},
- advisor:{service:'advisor',category:'デジタル顧問',price:'月額 3万円',guide:'最低3か月　以降1か月ごとに更新です',intro:'パソコン操作やAIの使い方などを月に1回相談できます\n普段お困りのことをお聞かせください',text:'デジタル顧問を検討しています\n相談できる内容や毎月の相談の進め方を教えてください',hint:'使い方を相談したいツールなどを添えてください'}
+ seo:{service:'seo',category:searchCategory,guide:diagnosis,text:'無料診断を希望します。\n岡山で工務店を探す方に施工例を見つけてもらいたいです。',hint:'サイトのURLを添えてください。\nサイトがない場合は店名か会社名で結構です。'},
+ ai:{service:'seo',category:searchCategory,guide:diagnosis,text:'無料診断を希望します。\nAIに料金を聞くと違うプランが紹介されます。公式の案内と比べてほしいです。',hint:'サイトのURLを添えてください。\nサイトがない場合は店名か会社名で結構です。'},
+ new:{service:'web',category:'ホームページ・LP制作',price:'3ページ 19.8万円〜',guide:'どんな人に何を伝えたいサイトですか。',intro:'「初めてのお客さまにメニューと料金を見てもらい予約につなげたい」など、目的を聞かせてください。\n必要なページを一緒に考えます。',text:'ホームページを作りたいです。\n目的に合うページ構成や制作費の目安を知りたいです。\n進め方も教えてください。',hint:'例「予約を増やしたい」など、目的を添えてください。'},
+ lp:{service:'lp&intent=consult',category:'LP制作の相談',price:'1ページ 10万円〜',guide:'紹介したい商品やサービスを教えてください。',intro:'ひとつの商品やサービスを紹介し、相談や予約に案内するページです。\n原稿作成からデザインと公開まで担当します。',text:'LP制作を検討しています。\n問い合わせや予約につなげる見せ方と制作費用について相談したいです。',hint:'紹介したい商品名やサービス名を添えてください。'},
+ paid:{service:'seo',category:searchCategory,price:'初回分析 5.5万円',guide:'修正作業は別途お見積もりです。',intro:'サイト全体を調べ、修正の優先順位と見出しやよくある質問の書き換え案をお伝えします。',text:'SEO・AI検索の有料分析を検討しています。\n分析する範囲と修正をお願いする場合の費用について教えてください。',hint:'調べたいサイトのURLを添えてください。'},
+ app:{service:'app',category:'業務改善ツール制作',price:'1ツール 3万円〜',guide:'時間のかかる作業を教えてください。',intro:'毎日の仕事で手間がかかる作業を伺って、業務に合わせたツールを作ります。\n動作確認と修正1回を含みます。',text:'業務ツール制作の相談です。\n繰り返し行う作業を減らしたいので、できることや費用の目安を教えてください。',hint:'どんな作業に困っているかを添えてください。'},
+ advisor:{service:'advisor',category:'デジタル顧問',price:'月額 3万円',guide:'最低契約期間は3か月です。以降は1か月ごとの更新です。',intro:'パソコン操作やAIの使い方などを月に1回相談できます。\n普段お困りのことをお聞かせください。',text:'デジタル顧問を検討しています。\n相談できる内容や毎月の相談の進め方を教えてください。',hint:'使い方を相談したいツールなどを添えてください。'}
 }
 let active=''
 const formView=el('inquiry'),review=el('check-panel'),desk=prepare.querySelector('.desk')
@@ -350,19 +350,19 @@ function syncTopic(){
  el('either').textContent=active==='lp'?'どちらも任意':'どちらか一方は必須'
  el('either').classList.toggle('optional',active==='lp')
  el('route-title').textContent=['seo','ai'].includes(active)?'無料診断':'無料相談'
- msg.placeholder='例　予約を増やすには何を直せばよいですか'
- if(active!=='general'||chosen)msg.placeholder='ご希望やお悩みをお書きください'
+ msg.placeholder='例）予約を増やすには何を直せばよいですか。'
+ if(active!=='general'||chosen)msg.placeholder='ご希望やお悩みをお書きください。'
  syncDraft()
  if(lastExample && lastExample!==sample && msg.value===lastExample){
   msg.value=lastExample=sample
-  note.textContent='選んだ内容に合わせて例文を更新しました'
+  note.textContent='選んだ内容に合わせて例文を更新しました。'
  }
 }
 draft.addEventListener('click',()=>{
  if(content('message'))return
  msg.value=lastExample=sample
  msg.dispatchEvent(new Event('input',{bubbles:true}))
- note.textContent='例文を入れました　自由に書き換えられます'
+ note.textContent='例文を入れました。自由に書き換えられます。'
  msg.focus()
  msg.setSelectionRange(msg.value.length,msg.value.length)
 })
@@ -375,12 +375,12 @@ function validSite(value){
 }
 function errors(){
  const map={}
- if(!content('message'))map.message='本文を書くか「例文を入力」を押してください'
- if(!content('name'))map.name='お名前を入力してください'
- if(!content('email')||el('email').validity.typeMismatch||!/@[^@]+\.[^@.]+$/.test(content('email')))map.email='返信先のメールアドレスを確認してください'
- if(active!=='lp'&&!content('company')&&!content('url'))map.company='店名・会社名かサイトのURLを入力してください'
- if(content('url')&&!validSite(content('url')))map.url='サイトのURLを確認してください\n例　https://example.com'
- if(!el('privacy').checked)map.privacy='内容を確認して同意にチェックを入れてください'
+ if(!content('message'))map.message='本文を書くか「例文を入力」を押してください。'
+ if(!content('name'))map.name='お名前を入力してください。'
+ if(!content('email')||el('email').validity.typeMismatch||!/@[^@]+\.[^@.]+$/.test(content('email')))map.email='返信先のメールアドレスを確認してください。'
+ if(active!=='lp'&&!content('company')&&!content('url'))map.company='店名・会社名かサイトのURLを入力してください。'
+ if(content('url')&&!validSite(content('url')))map.url='サイトのURLを確認してください。\n例）https://example.com'
+ if(!el('privacy').checked)map.privacy='内容を確認して同意にチェックを入れてください。'
  return map
 }
 formView.addEventListener('input',event=>{
@@ -411,7 +411,7 @@ function confirmInputs(remember=true){
  if(first){
   if(!review.hidden)showInput()
   fields.forEach(id=>mark(id,map[id]))
-  errorBox.textContent=Object.keys(map).length+'か所をご確認ください'
+  errorBox.textContent=Object.keys(map).length+'か所をご確認ください。'
   document.dispatchEvent(new Event('redaifu:invalid-entry'))
   jump(el(first),'center')
   return
@@ -500,7 +500,7 @@ function completed(category){
  progress.textContent=''
  review.hidden=formView.hidden=true
  el('done').hidden=false
- el('done-title').textContent=['seo','ai'].includes(active)?'無料診断のお申し込みを受け付けました':'ご相談を受け付けました'
+ el('done-title').textContent=['seo','ai'].includes(active)?'無料診断のお申し込みを受け付けました。':'ご相談を受け付けました。'
  steps[1].removeAttribute('aria-current')
  steps[2].setAttribute('aria-current','step')
  try{history.replaceState(null,'','#received')}catch{}
@@ -517,7 +517,7 @@ function problem(unknown,reason){
  send.hidden=unknown
  send.textContent='もう一度送信する'
  help.hidden=false
- progress.textContent=unknown?'受付結果を確認できませんでした\nすでに届いている可能性があります\n再送せずメールかLINEで受付状況をお問い合わせください':reason
+ progress.textContent=unknown?'受付結果を確認できませんでした。\nすでに届いている可能性があります。\n再送せずメールかLINEで受付状況をお問い合わせください。':reason
  if(unknown)review.querySelectorAll('#answers button,#back-edit').forEach(b=>b.hidden=true)
  jump(progress,'center')
 }
@@ -525,18 +525,18 @@ send.addEventListener('click',async()=>{
  if(!['review','failed'].includes(phase)||review.hidden)return
  if(Object.keys(errors()).length||JSON.stringify(payload())!==checked){
   edit('topic')
-  errorBox.textContent='変更後の内容をもう一度ご確認ください'
+  errorBox.textContent='変更後の内容をもう一度ご確認ください。'
   return
  }
  if(el('website').value||navigator.onLine===false){
-  problem(false,'送信できませんでした\n入力内容と通信環境をご確認ください')
+  problem(false,'送信できませんでした。\n入力内容と通信環境をご確認ください。')
   return
  }
  const record=payload()
  phase='sending'
  freeze(true)
  send.textContent='送信中'
- progress.textContent='この画面を閉じずにお待ちください'
+ progress.textContent='この画面を閉じずにお待ちください。'
  help.hidden=true
  let posted=false,accepted=false
  const abort=new AbortController()
@@ -555,9 +555,9 @@ send.addEventListener('click',async()=>{
    body,signal:abort.signal})
   const result=await response.json()
   if(response.ok&&result?.success===true)accepted=true
-  else problem(!(result?.success===false&&response.status<500),'受け付けられませんでした\n入力内容をご確認いただくかメールまたはLINEをご利用ください')
+  else problem(!(result?.success===false&&response.status<500),'受け付けられませんでした。\n入力内容をご確認いただくかメールまたはLINEをご利用ください。')
  }catch{
-  problem(posted,'送信の準備ができませんでした\n通信環境をご確認いただくかメールまたはLINEをご利用ください')
+  problem(posted,'送信の準備ができませんでした。\n通信環境をご確認いただくかメールまたはLINEをご利用ください。')
  }finally{clearTimeout(timer)}
  if(accepted)completed(record.category)
 })
@@ -569,32 +569,32 @@ el('copy-all').onclick=async()=>{
  const token=++stamp
  try{
   await navigator.clipboard.writeText(text)
-  if(stamp===token)el('copied').textContent='相談内容をコピーしました'
+  if(stamp===token)el('copied').textContent='相談内容をコピーしました。'
  }catch{
   if(stamp!==token)return
   const fallback=el('manual-copy')
   fallback.value=text
   fallback.hidden=false
-  el('copied').textContent='下の文章を選択してコピーしてください'
+  el('copied').textContent='下の文章を選択してコピーしてください。'
   fallback.focus();fallback.select()
  }
 }
 desk.hidden=false
 
 const paths={
- general:['改善点を一緒に整理','今のサイトの改善点や\n必要なページを考えます','提案内容と費用を確認','作業と費用をお伝えします\n相談だけでも大丈夫です'],
- new:['必要なページを一緒に整理','誰に何を伝えたいかを伺い原稿や写真の準備も含めて考えます','制作内容と費用を確認','制作費のほかにサーバーなどにかかる費用も確認してから依頼を決められます'],
- lp:['商品の魅力と目的を整理','紹介したい商品やサービスについて伺い予約や購入までの流れを考えます','制作範囲と見積もりを確認','費用とスケジュールを確認してから依頼を決められます'],
- seo:['Google検索とAIの回答を確認','どんな言葉で見つかるかを調べてAIの回答を公式の情報と照らし合わせます','無料診断の結果を見て検討','優先して直したい箇所をお伝えします\nご希望の方は30〜60分の無料相談で改善方法を一緒に考えられます'],
- paid:['分析したいページや検索語を整理','どの商品やサービスを見つけてほしいかを伺い調べる範囲を決めます','分析内容と費用を確認','初回分析は税込5.5万円です\n実際の修正をご希望の場合は別途お見積もりします'],
- app:['今の作業を一緒に確認','手間のかかる作業と使う人数を伺い必要な機能を絞ります','機能と費用を確認','ツールの制作費と外部サービスの利用料を確認してから依頼を決められます'],
- advisor:['毎月の作業を整理','更新したい内容と頻度を伺い月額に含まれる作業と別途費用がかかる作業を分けてご案内します','月額料金と契約期間を確認','月額3万円（税込）で最低3か月の契約です\nその後は1か月ごとの更新です']
+ general:['改善点を一緒に整理','今のサイトの改善点や\n必要なページを考えます。','提案内容と費用を確認','作業と費用をお伝えします。\n相談だけでも大丈夫です。'],
+ new:['必要なページを一緒に整理','誰に何を伝えたいかを伺い、原稿や写真の準備も含めて考えます。','制作内容と費用を確認','制作費のほかにサーバーなどにかかる費用も確認してから依頼を決められます。'],
+ lp:['商品の魅力と目的を整理','紹介したい商品やサービスについて伺い、予約や購入までの流れを考えます。','制作範囲と見積もりを確認','費用とスケジュールを確認してから依頼を決められます。'],
+ seo:['Google検索とAIの回答を確認','どんな言葉で見つかるかを調べて、AIの回答を公式の情報と照らし合わせます。','無料診断の結果を見て検討','優先して直したい箇所をお伝えします。\nご希望の方は30〜60分の無料相談で改善方法を一緒に考えられます。'],
+ paid:['分析したいページや検索語を整理','どの商品やサービスを見つけてほしいかを伺い、調べる範囲を決めます。','分析内容と費用を確認','初回分析は税込5.5万円です。\n実際の修正をご希望の場合は、別途お見積もりします。'],
+ app:['今の作業を一緒に確認','手間のかかる作業と使う人数を伺い、必要な機能を絞ります。','機能と費用を確認','ツールの制作費と外部サービスの利用料を確認してから依頼を決められます。'],
+ advisor:['毎月の作業を整理','更新したい内容と頻度を伺い、月額に含まれる作業と別途費用がかかる作業を分けてご案内します。','月額料金と契約期間を確認','月額3万円（税込）で最低3か月の契約です。\nその後は1か月ごとの更新です。']
 }
 const concerns=[
- ['予約や相談を増やしたい','サイトからの予約が少なく\n改善点を相談したいです'],
- ['検索からの訪問を増やしたい','検索からの訪問が少ないので\n原因と改善策を相談したいです'],
- ['改修と新規制作の費用を比べたい','今のサイトを活かして問い合わせを増やしたいです\n部分修正で対応できる範囲と作り直す場合の費用を教えてください'],
- ['今のサイトを改善したい','サイトからの問い合わせを増やしたいです\n今のページを活かして直せる箇所と費用の目安を教えてください']
+ ['予約や相談を増やしたい','サイトからの予約が少なく、\n改善点を相談したいです。'],
+ ['検索からの訪問を増やしたい','検索からの訪問が少ないので\n原因と改善策を相談したいです。'],
+ ['改修と新規制作の費用を比べたい','今のサイトを活かして問い合わせを増やしたいです。\n部分修正で対応できる範囲と作り直す場合の費用を教えてください。'],
+ ['今のサイトを改善したい','サイトからの問い合わせを増やしたいです。\n今のページを活かして直せる箇所と費用の目安を教えてください。']
 ]
 let activeQuote=null,chosen=''
 
@@ -612,7 +612,7 @@ function select(key,ref='',quote=null,path=''){
  const first=document.querySelector('#process li:first-child span')
  const examples={new:'ホームページを新しく作りたい',lp:'ひとつの商品を紹介したい',seo:'検索からの訪問を増やしたい',ai:'AIに正しい料金を紹介してほしい',paid:'検索で競合との差を知りたい',app:'毎月の集計を楽にしたい',advisor:'サイトの更新を任せたい'}
  const wish=need?.[0]||examples[key]||'予約を増やしたい'
- first.textContent='「'+wish+'」など\nフォームかLINEでお気軽に'
+ first.textContent='「'+wish+'」など\nフォームかLINEでご相談ください。'
  const steps=paths[key==='ai'?'seo':key]
  document.querySelectorAll('#process li:not(:first-child)').forEach((li,i)=>{
    li.querySelector('b').textContent=steps[i*2]
@@ -626,16 +626,16 @@ function select(key,ref='',quote=null,path=''){
  build.hidden=isFree
  scope.setAttribute('aria-labelledby',isFree?'consult-title':'build-title')
  el('build-title').textContent=key==='general'?'まずは無料相談から':topic.selectedOptions[0].textContent
- el('build-intro').textContent=item?.intro||'「予約を増やしたい」などご希望をひとつ\n必要な作業と費用の目安をお伝えします'
+ el('build-intro').textContent=item?.intro||'「予約を増やしたい」など、ご希望をお聞かせください。\n必要な作業と費用の目安をお伝えします。'
 
- sample=quote?.draft||(ref?'「'+ref+'」の事例を見ました\n自社に合うページ構成と制作費を相談したいです':need?.[1]||item?.text||'料金は見られていますが予約が増えません\n今のサイトを活かせますか')
- context=quote?.guide||(ref?'参考事例　'+ref:'')
- let guide='気になることをひとつお書きください'
- if(item?.price)guide=(['new','lp','app'].includes(key)?'制作費　':'')+item.price+'（税込）'
- if(isFree)guide='月3社まで　Google検索とAIの両方を調べます'
- if(key==='paid')guide='相談は無料です　分析は初回5.5万円（税込）\n修正作業は別途お見積もりです'
- if(key==='advisor')guide+='　最低3か月'
- if(path==='2'||path==='3')guide='初回相談は無料です　部分修正の費用は個別にお見積もりします'
+ sample=quote?.draft||(ref?'「'+ref+'」の事例を見ました。\n自社に合うページ構成と制作費を相談したいです。':need?.[1]||item?.text||'料金は見られていますが、予約が増えません。\n今のサイトを活かせますか。')
+ context=quote?.guide||(ref?'参考事例・'+ref:'')
+ let guide='気になることをひとつお書きください。'
+ if(item?.price)guide=(['new','lp','app'].includes(key)?'制作費は':'')+item.price+'（税込）'
+ if(isFree)guide='月3社までです。Google検索とAIの両方を調べます。'
+ if(key==='paid')guide='相談は無料です。分析は初回5.5万円（税込）です。\n修正作業は別途お見積もりです。'
+ if(key==='advisor')guide+='（最低3か月）'
+ if(path==='2'||path==='3')guide='初回相談は無料です。部分修正の費用は個別にお見積もりします。'
  el('route-guide').textContent=context||guide
  syncTopic()
  return true
@@ -1078,17 +1078,17 @@ restoreTopic(location.hash)
   }
   copy.addEventListener('click',async()=>{
     const guide=box.dataset.guide
-    const memo=['リダイフ　制作費の目安',guide,box.querySelector('.price-math').textContent,
-      '原稿作成と公開前の修正2回分を含みます',
-      'ドメイン・サーバー・有料サービス・3回目以降の修正は別料金です',
-      ...(box.dataset.kind==='lp'?['予約機能の開発は別途見積です']:[]),
-      '正式な金額は契約前の見積書でご確認ください','https://redaifu.com/#price'].join('\n')
+    const memo=['リダイフ｜制作費の目安',guide,box.querySelector('.price-math').textContent,
+      '原稿作成と公開前の修正2回分を含みます。',
+      'ドメイン・サーバー・有料サービス・3回目以降の修正は別料金です。',
+      ...(box.dataset.kind==='lp'?['予約機能の開発は別途見積です。']:[]),
+      '正式な金額は契約前の見積書でご確認ください。','https://redaifu.com/#price'].join('\n')
     try{
      await navigator.clipboard.writeText(memo)
-     if(guide===box.dataset.guide){status.textContent='内訳と別料金の項目をコピーしました';manual.hidden=true}
+     if(guide===box.dataset.guide){status.textContent='内訳と別料金の項目をコピーしました。';manual.hidden=true}
     }catch{
      if(guide!==box.dataset.guide)return
-     status.textContent='下のメモを選択してコピーできます'
+     status.textContent='下のメモを選択してコピーできます。'
      manual.value=memo;manual.hidden=false;manual.focus();manual.select()
     }
   })

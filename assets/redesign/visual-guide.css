@@ -1,0 +1,70 @@
+/* 読者が目的別に手順を選べる案内図 */
+.rv-icon { flex:none;display:block;max-width:100%;height:auto }
+.rv-diag {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;max-width:530px;margin:24px auto 28px;line-height:1.4;text-align:center;color:#132040;font-weight:700;font-size:clamp(15px,1.35vw,20px)}
+.rv-diag>div { display:flex;align-items:center;justify-content:center;gap:clamp(6px,1vw,18px) }
+.rv-diag>svg {width:100%;height:42px;grid-column:1/-1;margin:12px auto}
+.rv-diag>div:last-child {grid-column:1/-1;border-radius:14px;background:#eaf2ff;padding:14px 4px;gap:18px}
+.rv-diag>div strong {display:block;color:#194bcd;font:800 clamp(36px,3.5vw,54px)/1.08 system-ui,sans-serif;letter-spacing:-.025em}
+.rv-diag>div small {font-weight:700;font-size:.47em;margin-left:3px}
+.rv-intake {background:#fff;padding:clamp(14px,3vw,46px);border:1px solid #c8d9fa;border-radius:18px}
+.rv-intake .rv-diag {margin:auto}
+.cp-path nav a .rv-icon {width:clamp(34px,3.5vw,54px);margin-right:14px}
+.cp-path nav a {display:flex;align-items:center;justify-content:flex-start}
+.cp-path nav a span[aria-hidden] {margin-left:auto}
+.rd-filter>div>button[data-group] {display:flex;flex-flow:column;align-items:center;justify-content:center;gap:6px;flex:1 0 116px;border-radius:10px;min-height:94px;padding:9px 5px;line-height:1.45;font-weight:700}
+.rd-filter .rv-icon {width:40px}
+.rd-filter button[aria-pressed=true] .rv-icon {background:#fff;border-radius:8px}
+.rd-filter button[data-group]:hover {border-color:#1e4dc4;box-shadow:inset 0 0 0 1px #1e4dc4}
+.rv-nav {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:24px 0 16px;padding:16px 0;background:#f1f6ff;border-radius:14px;line-height:1.45}
+.rv-nav.rv-choices:has(a:nth-child(4)) {grid-template-columns:repeat(4,minmax(0,1fr))}
+main .rv-nav a {display:flex;align-items:center;flex-direction:column;color:#143faf;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;font-weight:700;gap:10px;position:relative;padding:8px 4px;line-height:1.5;text-align:center;font-size:clamp(15px,1.45vw,19px)}
+.rv-nav .rv-icon {width:clamp(42px,5vw,64px);transition:transform .2s ease}
+.rv-nav a:is(:hover,:focus-visible) {color:#0e1c41;text-decoration-thickness:2px}
+.rv-nav a:is(:hover,:focus-visible) .rv-icon {transform:translateY(-3px)}
+.rv-nav a em {display:block;font-style:normal;font-size:.94em;margin-top:5px}
+.rv-choices a+a {border-left:1px solid #c8d9fa}
+.rv-flow a+a:before {content:"";position:absolute;left:0;top:40%;transform:translate(-55%,-50%);width:clamp(18px,4vw,52px);height:18px;background:#3664db;clip-path:polygon(0 45%,84% 45%,calc(84% - 7px) 8%,calc(84% - 4px) 0,100% 50%,calc(84% - 4px) 100%,calc(84% - 7px) 92%,84% 55%,0 55%)}
+.rv-legal .rv-icon,.work-step .rv-icon {display:inline-block;width:34px;margin-right:8px;vertical-align:middle}
+.legal-list>div[id] {scroll-margin-top:110px}
+@media(max-width:850px){
+ .rv-diag>div:not(:last-child) {flex-direction:column}
+ .rv-diag>div:not(:last-child) .rv-icon {width:44px}
+ .cp-path nav a .rv-icon {margin-right:7px}
+ .rd-filter>div>button[data-group] {min-height:48px;flex:1 0 40%;flex-direction:row;gap:4px;font-size:14px}
+ .rd-filter>div>button:first-child {flex-basis:100%}
+ .rd-filter .rv-icon {width:27px}
+}
+@media(max-width:570px){
+ .rv-nav.rv-choices:has(a:nth-child(4)) {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}
+ .rv-choices a:nth-child(4n-1):has(+a) {border:0}
+ .rv-nav.rv-choices:has(em) {grid-template-columns:1fr;padding:5px 12px}
+ main .rv-choices a:has(em) {flex-direction:row;gap:8px;border:0;padding:10px 0}
+ main .rv-choices a+a:has(em) {border-top:1px solid #cad9f4}
+ .rv-choices a:has(em) .rv-icon {width:32px}
+ .rv-choices a:has(em) span {flex:auto;display:flex;justify-content:space-between;align-items:center;text-align:left}
+ .rv-choices a em {margin:0;text-align:right}
+ .rv-choices a em:before {content:"→";margin-right:5px}
+ .rv-nav a span {word-break:keep-all;overflow-wrap:anywhere}
+ .work-step .rv-icon {width:28px}
+}
+@media(max-width:375px){main .rv-nav a {font-size:14px}.rv-choices a:has(em) .rv-icon{width:23px}.rd-filter>div>button[data-group]{flex-basis:auto}.rv-nav.rv-choices:has(em){padding-inline:7px}}
+@media(prefers-reduced-motion:reduce){.rv-nav .rv-icon {transition:none;transform:none!important}}
+.split-hero .rv-intake,.rv-intake {display:grid;align-content:center;align-self:center;aspect-ratio:auto;min-height:0;width:100%;box-sizing:border-box}
+.rv-intake .rv-diag {width:100%}
+main .rv-sheet,main .rv-sample {margin:1.6em auto;padding:clamp(16px,3vw,30px);border:1px solid #cdddfa;border-radius:12px;background:#f3f7ff;color:#101a34}
+main .rv-sample figcaption,main .rv-sheet figcaption {display:flex;align-items:center;gap:10px;font-size:1rem;font-weight:700;text-align:left;color:#113eae;margin:0 0 15px}
+.rv-sample .rv-icon {width:36px}
+main .rv-sample blockquote {background:#fff;border:0;padding:1em;position:relative;margin:0;border-radius:0 12px 12px 12px}
+main .rv-sample blockquote:before {content:"";position:absolute;top:-10px;left:16px;width:18px;height:10px;background:white;clip-path:polygon(0 0,100% 100%,0 100%)}
+.rv-sample blockquote p:last-child,main .rv-sheet p:last-child {margin:0;font-size:1rem;line-height:1.8;text-align:left}
+main .rv-sheet {text-align:center}
+.rv-sheet>div {display:flex;gap:8px}
+.rv-sheet>div span {flex:1;padding:7px 3px;background:white;border:1px solid #b2c8ef;border-radius:6px;font-weight:600;font-size:1rem}
+.rv-sheet>svg {width:100%;display:block;margin:6px auto}
+.rv-sheet .rv-cols {gap:0;margin:10px 0 16px}
+.rv-sheet .rv-cols span {background:#dceaff;border-radius:0;border:1px solid white}
+@media (max-width:760px){.split-hero .rv-intake {width:90%;justify-self:center;margin:auto}}
+.split-hero-inner:has(.rv-intake){min-height:0;padding-block:clamp(24px,4vw,68px)}
+.split-hero-inner:has(.rv-intake) .hero-actions+p{margin-top:16px}
+main a.rv-legal{display:inline-flex;align-items:center;min-height:44px;vertical-align:middle;max-width:100%;line-height:1.4}
+.free-scope .rv-diag>div:last-child {background:white;border:1px solid #bfd3f6}
