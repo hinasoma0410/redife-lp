@@ -1,0 +1,186 @@
+/* Responsive type and spacing for the public guides and decision pages */
+main[data-layout] {
+  --read-font:clamp(1rem,.94rem + .15vw,1.0625rem);
+  --read-ink:#112038;--read-muted:#43526a;--read-blue:#1745bd;--read-edge:#c5d4ed;
+  --read-gap:clamp(2.75rem,5.4vw,4.5rem);
+  --read-block:clamp(1.5rem,2.8vw,2.25rem);
+  --read-space:clamp(1rem,1.4vw,1.25rem);
+  line-break:strict;
+}
+main[data-layout] :is(h1,h2,h3,h4,legend,figcaption){text-wrap:balance;line-break:strict}
+main[data-layout] :is(p,dt,dd,li,label){text-wrap:pretty}
+main[data-layout] :is(p,li,dt,dd,td,th,figcaption){word-break:normal;overflow-wrap:anywhere}
+main[data-layout] :is(.breadcrumb li,.article-meta,.source-note){font-size:clamp(.8125rem,1.02vw,.9375rem);line-height:1.7;color:var(--read-muted)}
+main[data-layout] :is(h2,h3,h4,section,table,figure)[id] {scroll-margin-top:clamp(90px,8vw,120px)}
+/* Article rhythm */
+#main[data-layout=guide] article.seo-article{max-width:min(100% - 2.5rem,46rem);padding-inline:0;margin-inline:auto}
+#main[data-layout=guide] .seo-article :is(p,li,dd,td,th,blockquote,figcaption):not(.eyebrow,.article-meta,.source-note){font-size:var(--read-font);line-height:1.83;letter-spacing:.012em;color:var(--read-ink)}
+#main[data-layout=guide] .seo-article p:not([class]){margin-block:0 1em}
+#main[data-layout=guide] .seo-article-header {margin:var(--read-block) 0 var(--read-space);padding:0}
+#main[data-layout=guide] .seo-article-header h1 {font-size:clamp(1.55rem,1.1rem + 1.85vw,2.7rem);font-weight:800;line-height:1.4;letter-spacing:.002em;margin-block:.45em}
+#main[data-layout=guide] .seo-article-header :is(.article-meta,.eyebrow) {margin-block:0;font-size:.875rem;line-height:1.65}
+#main[data-layout=guide] .seo-article-header h1 .phrase {display:inline-block;max-width:100%;white-space:normal}
+#main[data-layout=guide] .seo-article p.seo-article-lead {font-size:clamp(1.0625rem,1.4vw,1.125rem);line-height:1.82;letter-spacing:.01em;font-weight:500;margin:var(--read-space) 0 1.25em}
+#main[data-layout=guide] .seo-article :is(h2,h3,h4){font-weight:750;line-height:1.48;letter-spacing:.002em;color:#101d35;text-wrap:balance}
+#main[data-layout=guide] .seo-article h2 {font-size:clamp(1.375rem,1rem + 1.15vw,1.9375rem);padding:0 0 .48em;margin:var(--read-gap) 0 .7em;border:0;border-bottom:1px solid var(--read-edge)}
+#main[data-layout=guide] .seo-article h3 {font-size:clamp(1.16rem,.98rem + .58vw,1.45rem);margin:var(--read-block) 0 .55em}
+#main[data-layout=guide] .seo-article h4 {font-size:1.1rem;margin:1.4em 0 .4em}
+#main[data-layout=guide] .seo-article :is(h2,h3)+:is(h3,h4){margin-top:.8em}
+#main[data-layout=guide] .seo-article :is(h2,h3,h4) .phrase {display:inline-block;max-width:100%;white-space:normal}
+#main[data-layout=guide] .seo-article :is(p,li) strong {font-weight:700}
+#main[data-layout=guide] :is(.article-related,.article-cta,.article-jump,.seo-toc,.sources)>:is(h2,h3):first-child{margin-top:0}
+#main[data-layout=guide] .rv-sample figcaption {font-weight:700;color:var(--read-blue);margin:0 0 .7em}
+#main[data-layout=guide] .rv-sample blockquote p:last-child {margin:0}
+#main[data-layout=guide] .seo-article :is(.rv-sample,.rv-sheet,figure.decision,figure.process,.article-decision,.article-stages,.ad-map) {margin:1.35em 0 1.65em;padding:clamp(16px,2.4vw,28px);border:0;border-radius:6px;background:#f3f7ff}
+#main[data-layout=guide] .seo-article :is(figure.decision,figure.process,.article-decision,.article-stages,.ad-map) figcaption {font-size:clamp(1.0625rem,1.55vw,1.25rem);line-height:1.55;font-weight:700;margin:0 0 .9em}
+#main[data-layout=guide] .seo-article :is(.diagram-note,.article-decision-note){margin:1.2em 0 0;padding-top:1em;border-top:1px solid var(--read-edge);font-size:1rem;line-height:1.75;color:var(--read-muted)}
+#main[data-layout=guide] .rv-nav {margin:var(--read-space) 0 .85rem}
+#main[data-layout=guide] .ty-order ol {padding:1em 0;list-style:none}
+#main[data-layout=guide] .ty-order li {display:grid;place-items:center;margin:0;padding:0;position:relative;min-width:0}
+#main[data-layout=guide] .ty-order li a {width:100%;height:100%;text-align:center;box-sizing:border-box;text-wrap:balance}
+#main[data-layout=guide] .ty-order li+li:before {content:"";position:absolute;width:clamp(14px,5vw,46px);height:16px;background:#2957c8;left:0;top:calc(4px + clamp(21px,2.5vw,32px));transform:translate(-50%,-50%);clip-path:polygon(0 45%,calc(100% - 5px) 45%,calc(100% - 10px) 8%,calc(100% - 7px) 0,100% 50%,calc(100% - 7px) 100%,calc(100% - 10px) 92%,calc(100% - 5px) 55%,0 55%)}
+#main[data-layout=guide] .rv-choices a em:before{content:none}
+#main[data-layout=guide] .rv-choices a em {font-size:1em}
+#main[data-layout=guide] .rv-choices a>span{overflow-wrap:anywhere}
+#main[data-layout=guide] .rv-nav a{font-size:clamp(1rem,1.32vw,1.125rem);line-height:1.5}
+#main[data-layout=guide] .rv-nav a .ty-pair {display:inline-block;color:var(--read-blue)}
+/* One question shared by several answers */
+#main[data-layout] figure.decision .origin {background:transparent;color:var(--read-blue);border:0;padding:0;margin:0 auto;font-weight:700;line-height:1.6}
+#main[data-layout] dl.ty-split {display:flex;position:relative;padding:0;margin:2.3rem 0 0;gap:0}
+.ty-split>div {flex:1;position:relative;padding:1.35rem .5em 0;min-width:0}
+.ty-split:before,.ty-split>div:before,.ty-split>div:after {content:"";position:absolute;top:0}
+.ty-split:before {left:50%;height:1.55rem;top:-1.55rem;border-left:2px solid #7391d1}
+.ty-split>div:before {left:0;right:0;border-top:2px solid #7391d1}
+.ty-split>div:first-child:before {left:50%}
+.ty-split>div:last-child:before {right:50%}
+.ty-split>div:after {left:50%;height:.95rem;border-left:2px solid #7391d1}
+#main[data-layout] .ty-split dt {font-size:1.04rem;line-height:1.6;color:var(--read-ink);font-weight:750;text-wrap:balance;padding:0}
+#main[data-layout] .ty-split :is(dd,dd p){padding:0;margin:.4em 0 0;line-height:1.7;font-size:1rem}
+#main[data-layout] .ty-split dd :is(a,.destination){display:inline-flex;align-items:center;min-height:44px;line-height:1.5;color:var(--read-blue);font-size:1rem;background:none;border:0;padding:0;font-weight:700}
+@media(min-width:701px){#main[data-layout] .ty-split :is(dt,dd,dd p){text-align:center}}
+@media(max-width:700px){
+ #main[data-layout] figure.decision .origin{text-align:left}
+ #main[data-layout] dl.ty-split{flex-direction:column;margin-top:.9em}
+ .ty-split>div{padding:.65em 0 .65em 1.6em}
+ .ty-split>div:before,.ty-split>div:last-child:before,.ty-split>div:first-child:before{top:1.48em;left:0;width:1em;right:auto}
+ .ty-split>div:after{left:0;height:100%}
+ .ty-split>div:last-child:after{height:1.5em}
+ .ty-split:before{display:none}
+ #main[data-layout] .ty-split :is(dt,dd,dd p){text-align:left}
+ #main[data-layout] .ty-split :is(dd,dd p){margin-top:.15em}
+}
+/* Keep row/column headers in the HTML and read across only where space permits. */
+#main[data-layout=guide] .seo-article :is(.table-wrap,.table-scroll,.article-table-wrap){max-width:100%;width:100%;min-width:0;box-sizing:border-box;border:0;margin-inline:0}
+#main[data-layout=guide] .seo-article table[data-reader] {width:100%;min-width:0;max-width:100%;table-layout:fixed;border-collapse:collapse;color:var(--read-ink);margin:0 auto 1.65rem}
+#main[data-layout=guide] .seo-article table[data-reader] :is(th,td) {border:0;border-bottom:1px solid var(--read-edge);background:transparent;padding:.8em .65em;line-height:1.7;vertical-align:top;font-size:1rem;letter-spacing:0;overflow-wrap:anywhere;text-align:left;width:auto}
+#main[data-layout=guide] .seo-article table[data-reader] th {font-weight:700}
+#main[data-layout=guide] .seo-article table[data-reader] thead th {background:#eef3fc;color:#162d5d}
+#main[data-layout=guide] .seo-article table:is([data-reader=pairs],#table-4) th:first-child {width:32%}
+#main[data-layout=guide] .seo-article table#table-2 th:first-child{width:20%}
+#main[data-layout=guide] .seo-article table[data-reader] caption{color:var(--read-ink);font-size:1.125rem;line-height:1.5;text-align:left;padding:0 0 .65em;margin:0;font-weight:750}
+#main[data-layout=guide] .seo-article table[data-reader=manager] tr>*:not(:first-child){text-align:center;vertical-align:middle}
+#main[data-layout=guide] table[data-reader=manager] .allowed span:last-child{color:#143fb3;font-weight:700}
+#main[data-layout=guide] table[data-reader=manager] .allowed span:last-child:before{display:inline-block;width:.35em;height:.68em;transform:rotate(43deg);content:"";border:solid currentColor;border-width:0 2px 2px 0;margin:0 .7em 0 0}
+#main[data-layout=guide] table[data-reader=contrast] td {position:relative;padding-left:1.75em;color:#173b89;font-weight:600}
+#main[data-layout=guide] table[data-reader=contrast] td:before {content:"";position:absolute;left:0;width:.55em;height:.55em;border:solid #4665b3;border-width:2px 2px 0 0;top:1.34em;transform:rotate(45deg)}
+@media(max-width:740px){
+ #main[data-layout=guide] .seo-article table:is([data-reader=read],[data-reader=manager]) {display:block}
+ #main[data-layout=guide] table[data-reader] caption{display:block}
+ #main[data-layout=guide] table:is([data-reader=read],[data-reader=manager]) thead{clip-path:inset(50%);width:1px;height:1px;position:absolute;overflow:hidden}
+ #main[data-layout=guide] table:is([data-reader=read],[data-reader=manager]) tbody{display:block}
+ #main[data-layout=guide] table:is([data-reader=read],[data-reader=manager]) tbody tr{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--read-edge);gap:8px;padding:.9em 0}
+ #main[data-layout=guide] .seo-article table:is([data-reader=read],[data-reader=manager]) tbody tr>:is(td,th):first-child,
+ #main[data-layout=guide] .seo-article table:is([data-reader=read],[data-reader=manager]) tbody td {display:block;width:100%;padding:0;border:0;text-align:left;box-sizing:border-box}
+ #main[data-layout=guide] .seo-article table:is([data-reader=read],[data-reader=manager]) tbody tr>th:first-child {font-size:1.0625rem;line-height:1.6;color:#173b89}
+ #main[data-layout=guide] table[data-reader] .colname[hidden]{display:block;font-size:.9375rem;color:#485c7b;font-weight:600;line-height:1.6}
+ #main[data-layout=guide] .seo-article table[data-reader=manager] tbody tr{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75em}
+ #main[data-layout=guide] .seo-article table[data-reader=manager] tbody th{grid-column:1/-1}
+ #main[data-layout=guide] .seo-article table[data-reader=manager] tbody td+td {border-left:1px solid var(--read-edge);padding-left:.85em}
+ #main[data-layout=guide] .seo-article table[data-reader=manager] tbody td .colname{margin-bottom:3px}
+ #main[data-layout=guide] .seo-article table[data-reader] :is(td,th) {padding:.75em .35em}
+ #main[data-layout=guide] .seo-article table[data-reader=contrast] td{padding-left:1.2em}
+ #main[data-layout=guide] .seo-article table#table-2 tbody td{display:flex;gap:.8em}
+ #main[data-layout=guide] .seo-article table#table-2 .colname{flex:0 0 5em}
+}
+@media(max-width:374px){
+ #main[data-layout=guide] .seo-article .rv-choices:has(em){padding-inline:8px}
+ #main[data-layout=guide] .seo-article .rv-choices:has(em) a {gap:5px}
+ #main[data-layout=guide] .seo-article .rv-choices:has(em) a>span{display:grid;grid-template-columns:1fr 1.1fr;word-break:normal}
+ #main[data-layout=guide] .seo-article .rv-choices:has(em) a em {text-wrap:balance}
+ #main[data-layout=guide] .ty-order li a span{font-size:.9375rem}
+}
+#main[data-layout=home] #service-list span{display:block}
+#main[data-layout=home] :is(.invitation-text,.point-copy,.titles,.intro-copy,.work-copy,.personal,.contact,.free-scope,.build-scope) p:not(.index,.amount,.err,.rank-hint,.provider),
+#main[data-layout=home] :is(.personal,.cp-form,.work-idea),#main[data-layout=home] #process li>span {font-size:var(--read-font);line-height:1.8;letter-spacing:.005em}
+#main[data-layout=home] #process li>span{max-width:23em;margin-top:.5em}
+#main[data-layout=home] #process {padding-block:var(--read-gap)}
+#main[data-layout=home] #steps-title {font-size:clamp(1.6rem,3.05vw,2.8rem);letter-spacing:-.02em}
+#main[data-layout=home] .point-viz figcaption,#main[data-layout=home] .provider {font-size:.9375rem;line-height:1.75;color:#425575}
+#main[data-layout=home] #visibility .point-copy h3{margin-bottom:.6em;line-height:1.45}
+#main[data-layout=home] .cp-path nav a{padding-block:clamp(14px,1.4vw,24px)}
+#main[data-layout] .rv-diag .ty-result{display:block;font-size:.9375rem;font-weight:700;color:#284d96;line-height:1.7;margin-bottom:2px}
+#main[data-layout=contact] .split-hero-inner .note,#main[data-layout=contact] .contact-grid :is(.note,.notice,p:not(.eyebrow,.field-error)){font-size:1rem;line-height:1.75;max-width:40em;color:#354564}
+#main[data-layout=contact] .split-hero-inner .note {margin-top:1em}
+#main[data-layout=contact] .split-hero-inner .hero-lead{font-size:clamp(1.06rem,1.45vw,1.125rem);line-height:1.8}
+#main[data-layout=directory] .seo-article-lead{max-width:36em;font-size:1.125rem;line-height:1.8}
+#main[data-layout=directory] article p{max-width:41em;font-size:var(--read-font);line-height:1.8;margin-top:.55em}
+#main[data-layout=directory] article h3{line-height:1.55;text-wrap:pretty}
+#main[data-layout=policy] :is(.legal-content,.legal-list,.section-white>.container){max-width:min(100% - 2.5rem,53rem);margin-inline:auto}
+#main[data-layout=policy] :is(.legal-content,.legal-list,.section-white) :is(p,dd,li:not(:has(a))){max-width:42em;font-size:var(--read-font);line-height:1.85}
+#main[data-layout=policy] .legal-content h2{margin-top:var(--read-block);margin-bottom:.65em}
+#main[data-layout=policy] .legal-list>div{padding-block:var(--read-space)}
+#main[data-layout=portfolio] :is(.work-overview,.work-design,.work-entry,.work-heading) :is(p:not(.eyebrow,.article-meta,.work-tag),figcaption){font-size:var(--read-font);line-height:1.8;max-width:40em}
+#main[data-layout=portfolio] .work-page .work-role{font-size:1rem;line-height:1.8;color:var(--read-muted)}
+#main[data-layout=portfolio] .work-route h3{margin-block:.85em .4em;line-height:1.55;text-wrap:pretty}
+@media(max-width:600px){
+ #main[data-layout=policy] :is(.legal-list,.legal-content) {max-width:100%}
+ #main[data-layout=guide] .seo-article :is(h2,h3) .phrase{display:inline;white-space:normal}
+ #main[data-layout=guide] .seo-article .rv-nav a .ty-pair {margin-right:.3em}
+}
+#main[data-layout=directory] .seo-article-cta p,
+#main[data-layout=policy] .legal-hero p:not(.eyebrow),
+#main[data-layout=contact] .notice p{max-width:41em;font-size:1rem;line-height:1.8}
+#main[data-layout=home] #process li{font-size:1rem;line-height:1.75}
+#main[data-layout=home] #process li>span{white-space:normal;text-wrap:pretty}
+#main[data-layout=home] #process li b{text-wrap:balance}
+#main[data-layout=guide] .seo-article .ty-split dd p:not([class]){margin:0}
+#main[data-layout=guide] .seo-article .ty-split dd a{margin-top:0}
+#main[data-layout=guide] .ty-split :is(a,b){text-underline-offset:.18em}
+#main[data-layout=guide] .seo-article .ty-split dd .destination{color:#143d9d;background:none}
+#main[data-layout] .work-step .rv-icon{flex-shrink:0}
+@media(max-width:740px){
+  /* Mobile mirrors the native column headers. With styles disabled the table head remains in place. */
+  #main[data-layout=guide] table[data-reader] .colname[hidden]{display:block!important}
+  #main[data-layout=guide] .seo-article table#table-2 tbody td .colname{flex:0 0 5.2em}
+  #main[data-layout=guide] .seo-article table#table-2 tbody td{display:flex;gap:.7em}
+  #main[data-layout=guide] .seo-article table[data-reader=manager] td {text-align:center}
+}
+#main[data-layout=home] #process li>span{max-width:21em;line-height:1.78;text-wrap:balance}
+@media(max-width:899px){#main[data-layout=home] #process li>span{max-width:27em}}
+#main[data-layout=guide] .seo-article figure.rv-diag {font-size:var(--read-font)}
+/* Arrows belong to the full sequence so no step needs to overflow its own column. */
+@media (min-width:900px) {
+ #main #process ol{position:relative}
+ #main #process li:not(:last-child) .step-art:before,#main #process li:not(:last-child) .step-art:after{display:none}
+ #main #process ol:before,#main #process ol:after{content:"";height:14px;position:absolute;top:calc(var(--artH)/2 - 7px);width:12%;background:linear-gradient(#3660c5,#3660c5) center/100% 2px no-repeat;pointer-events:none}
+ #main #process ol:before {left:calc(33.333% - var(--offset)/6 - 6%)}
+ #main #process ol:after {left:calc(66.667% + var(--offset)/6 - 6%)}
+ #main #process ol:before,#main #process ol:after {background:#5073cd;clip-path:polygon(0 43%,calc(100% - 5px) 43%,calc(100% - 11px) 12%,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,calc(100% - 11px) 88%,calc(100% - 5px) 57%,0 57%)}
+}
+#main[data-layout=guide] .ty-caveat {border-left:3px solid #7e9bdd;padding-inline-start:1em}
+#main[data-layout=guide] .ty-caveat a {display:block;padding-block:.4em}
+
+main .unit-run {white-space:nowrap}
+main :is(th,dt,figcaption,summary,.btn,.wc-link,.wc-primary) {text-wrap:balance}
+
+main a[href^="mailto:"] {word-break:normal;overflow-wrap:anywhere}
+main .article-table :is(th,td),main .article-body a {text-wrap:balance}
+main table td.data-value>span:last-child{display:block;text-wrap:balance}
+main .rv-nav a>span{text-wrap:balance}
+
+@media(max-width:359px){
+ main .rv-nav:not(.rv-choices),main .rv-nav.rv-choices:has(a:nth-child(3):last-child){grid-template-columns:1fr;padding:4px 12px}
+ main .rv-nav:not(.rv-choices) a,main .rv-nav.rv-choices:has(a:nth-child(3):last-child) a{display:flex;flex-direction:row;gap:14px;text-align:left;padding:9px 6px;border:none}
+ main .rv-nav:not(.rv-choices) a+a,main .rv-nav.rv-choices:has(a:nth-child(3):last-child) a+a{border-top:1px solid #bdcdeb}
+ main .rv-nav .rv-icon{width:34px;flex:none}
+}
