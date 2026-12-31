@@ -35,6 +35,7 @@
   let unresolved = false;
   function unknownReceipt() {
     unresolved = true;
+    document.dispatchEvent(new Event('redaifu:receipt-unknown'));
     submitLabel.textContent = '受付状況をご確認ください';
     showStatus('受付を確認できませんでした　入力内容は残しています　再送する前に下のメールまたはLINEから受付状況をお問い合わせください', 'error');
   }
@@ -85,7 +86,7 @@
     event.preventDefault();
     if (sending || sent || unresolved) return;
     if (form.elements.website.value.trim()) return;
-    if (!validate()) { showStatus('入力内容をご確認ください。まだ送信されていません。', 'error'); return; }
+    if (!validate()) { document.dispatchEvent(new Event('redaifu:invalid-entry')); showStatus('入力内容をご確認ください。まだ送信されていません。', 'error'); return; }
     const values = new FormData(form);
     const value = (key) => String(values.get(key) || '').trim();
     // This public form ID is an email alias, not an account credential.
