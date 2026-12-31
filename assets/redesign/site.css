@@ -117,3 +117,8 @@
     grid-row: span 2;
   }
 }
+
+/* Keep multi-line navigation in the normal flow on small screens without the menu script. */
+@media(max-width:960px){
+ html:not(.has-js) body > .site-header{position:static}
+}
