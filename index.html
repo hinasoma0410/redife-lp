@@ -197,6 +197,8 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "@id": "https://redaifu.com/#faq", "mainEntity": [{"@type": "Question", "name": "予算が決まる前でも相談できますか", "acceptedAnswer": {"@type": "Answer", "text": "「予約を増やしたい」などご希望を一つお聞かせください 必要な作業と費用の目安を一緒に整理します"}}, {"@type": "Question", "name": "今のサイトを残して改善できますか", "acceptedAnswer": {"@type": "Answer", "text": "今のページを活かせるかは変更内容によって変わります サイトのURLと変えたいところをお知らせください"}}, {"@type": "Question", "name": "原稿や写真は自分で用意しますか", "acceptedAnswer": {"@type": "Answer", "text": "ホームページとLPの基本料金には原稿作成が含まれます 掲載したい写真やロゴをご用意ください 岡山県内での撮影は別途1.5万円（税込）です"}}, {"@type": "Question", "name": "相談したら契約が必要ですか", "acceptedAnswer": {"@type": "Answer", "text": "ご相談だけでも大丈夫です 制作や有料分析を依頼するかは作業内容と費用を確認してから決められます"}}]}</script>
 <script defer src="/assets/redesign/analytics.js?v=57104613"></script>
 <script defer src="/assets/home-20261228/home-10191351fc.js"></script>
+<link rel="stylesheet" href="/assets/redesign/brief.css">
+<script defer src="/assets/redesign/brief.js"></script>
 </head><body id="top">
 <a class="skip" href="#main">本文へ進む</a>
 <header class="wrap"><a class="brand" href="#top"><img src="/assets/home-20261228/20260822_redife-smile-logo-98cc6e97af.jpg" width="462" height="479" alt="">リダイフ</a>
@@ -906,7 +908,7 @@
     </select>
        <p id="route-guide" aria-live="polite"></p>
       </div>
-      <div class="field request-field">
+      <div id="rd-review" hidden><b>選んだ条件と税込の概算</b><span></span><strong></strong><small></small><button type="button" aria-controls="message">試算内容を相談文に入れる</button><em role="status"></em></div><div class="field request-field">
        <div class="question-line">
         <label for="message">ご相談内容<small>必須</small></label>
         <button id="use-draft" type="button" aria-controls="message"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 14 11-11 5 5-11 11-6 1zM14 5l5 5M4 22h16"/></svg>例文を入力</button>
@@ -936,7 +938,7 @@
       </fieldset>
       <p class="provider">送信と迷惑投稿対策にWeb3Formsを使用します</p>
       <div class="field privacy">
-       <div><input type="checkbox" id="privacy" required aria-describedby="privacy-error"><label for="privacy"><a href="https://redaifu.com/privacy/" target="_blank" rel="noopener noreferrer">個人情報の取り扱い</a>に同意する</label></div>
+       <div><input type="checkbox" id="privacy" required aria-describedby="privacy-error"><label for="privacy"><a href="/privacy/" target="_blank" rel="noopener noreferrer">個人情報の取り扱い</a>に同意する</label></div>
        <p class="err" id="privacy-error"></p>
       </div>
       <button class="check-next" type="submit">入力内容を確認する<span aria-hidden="true">→</span></button>
@@ -976,8 +978,8 @@
 
 </main><div class="resource-links wrap" id="guides">
 <h2>お役立ち記事一覧</h2>
-<nav aria-label="お役立ち記事"><a href="/guides/ad-landing-page/">広告のリンク先はホームページかLPか</a><a href="/guides/lp-cost-okayama/">岡山のLP制作費用</a><a href="/guides/">記事一覧を見る →</a></nav>
-<nav aria-label="サービスの詳細"><a href="/services/">サービス一覧</a><a href="/services/web/#plans">ホームページ制作</a><a href="/services/lp/">LP制作</a><a href="/services/seo/">SEO対策</a><a href="/services/aio/">AI検索対策</a><a href="/services/business-app/">業務ツール制作</a><a href="/services/#advisor-details">デジタル顧問</a><a href="/services/#article-production">記事制作</a></nav>
+<nav aria-label="お役立ち記事"><a href="/guides/ad-landing-page/">広告のリンク先はホームページかLPか</a><a href="/guides/lp-cost-okayama/">岡山のLP制作費用</a><a href="/guides/website-no-inquiries/">問い合わせが来ないときの確認順</a><a href="/guides/">記事一覧を見る →</a></nav>
+<nav aria-label="サービスの詳細"><a href="/services/">サービス一覧</a><a href="/services/web/#plans">ホームページ制作</a><a href="/services/lp/">LP制作</a><a href="/services/seo/">SEO対策</a><a href="/services/aio/">AI検索対策</a><a href="/services/business-app/">業務ツール制作</a><a href="/services/#advisor-details">デジタル顧問</a><a href="/services/#article-production">記事制作</a><a href="/services/google-map/">Googleマップ整備</a><a href="/services/follow-up/">追客管理</a></nav>
 <nav aria-label="制作実績の詳細"><a href="/works/">制作実績一覧</a><a href="/works/covo-ushimado/">Covo Ushimado</a><a href="/works/atelier-cuore/">アトリエクオーレ</a><a href="/works/sara-sauna/">SARA SAUNA</a></nav>
 <nav aria-label="ご利用案内"><a href="/contact/">お問い合わせ</a><a href="/legal/">特定商取引法に基づく表記</a><a href="/privacy/">プライバシーポリシー</a><button type="button" data-analytics-settings aria-controls="analytics-consent" aria-expanded="false" hidden>アクセス解析の設定</button></nav>
 </div><footer class="wrap"><a class="brand" href="#top"><img src="/assets/home-20261228/20260822_redife-smile-logo-98cc6e97af.jpg" width="462" height="479" alt="">リダイフ</a><span>岡山県倉敷市　<span>ホームページ制作・SEO・AI検索対策</span></span><a href="#top">ページ上部へ ↑</a></footer>
