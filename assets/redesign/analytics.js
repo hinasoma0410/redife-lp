@@ -190,7 +190,9 @@
     "/works/atelier-cuore/": "p33",
     "/works/covo-ushimado/": "p34",
     "/works/sara-sauna/": "p35",
-    "/guides/website-cost/": "p36"
+    "/guides/website-cost/": "p36",
+    "/guides/website-partner/": "p37",
+    "/guides/website-maintenance-cost/": "p38"
 };
   const recorded = new Set();
   function once(name) {
