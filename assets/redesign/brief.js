@@ -7,15 +7,7 @@
   const plans = [
   {
     "code": "web-0-0",
-    "summary": "ホームページ制作　スタート　3ページ　撮影なし　税込198,000円〜",
-    "note": "有料サービスとドメインやサーバーの費用は別料金です",
-    "anchor": "#prepare-new",
-    "topic": "new",
-    "service": "web"
-  },
-  {
-    "code": "web-0-1",
-    "summary": "ホームページ制作　スタート　3ページ　岡山県内の撮影込み　税込213,000円〜",
+    "summary": "ホームページ制作　スタート　3ページ　税込198,000円〜",
     "note": "有料サービスとドメインやサーバーの費用は別料金です",
     "anchor": "#prepare-new",
     "topic": "new",
@@ -23,15 +15,7 @@
   },
   {
     "code": "web-1-0",
-    "summary": "ホームページ制作　店舗・サービス　8ページまで　撮影なし　税込275,000円〜",
-    "note": "有料サービスとドメインやサーバーの費用は別料金です",
-    "anchor": "#prepare-new",
-    "topic": "new",
-    "service": "web"
-  },
-  {
-    "code": "web-1-1",
-    "summary": "ホームページ制作　店舗・サービス　8ページまで　岡山県内の撮影込み　税込290,000円〜",
+    "summary": "ホームページ制作　店舗・サービス　8ページまで　税込275,000円〜",
     "note": "有料サービスとドメインやサーバーの費用は別料金です",
     "anchor": "#prepare-new",
     "topic": "new",
@@ -39,15 +23,7 @@
   },
   {
     "code": "web-2-0",
-    "summary": "ホームページ制作　会社　10ページ以上　撮影なし　税込330,000円〜",
-    "note": "有料サービスとドメインやサーバーの費用は別料金です",
-    "anchor": "#prepare-new",
-    "topic": "new",
-    "service": "web"
-  },
-  {
-    "code": "web-2-1",
-    "summary": "ホームページ制作　会社　10ページ以上　岡山県内の撮影込み　税込345,000円〜",
+    "summary": "ホームページ制作　会社　10ページ以上　税込330,000円〜",
     "note": "有料サービスとドメインやサーバーの費用は別料金です",
     "anchor": "#prepare-new",
     "topic": "new",
@@ -55,15 +31,7 @@
   },
   {
     "code": "lp-0-0",
-    "summary": "LP制作　1ページ　撮影なし　税込100,000円〜",
-    "note": "予約機能の開発やドメインなどは別料金です",
-    "anchor": "#email-form",
-    "topic": "LP制作の相談",
-    "service": "lp"
-  },
-  {
-    "code": "lp-0-1",
-    "summary": "LP制作　1ページ　岡山県内の撮影込み　税込115,000円〜",
+    "summary": "LP制作　1ページ　税込100,000円〜",
     "note": "予約機能の開発やドメインなどは別料金です",
     "anchor": "#email-form",
     "topic": "LP制作の相談",
@@ -71,15 +39,7 @@
   },
   {
     "code": "google-map-0-0",
-    "summary": "Googleマップ整備　Googleマップ整備のみ　撮影なし　税込30,000円",
-    "note": "ホームページやLPの制作費は含みません",
-    "anchor": "#email-form",
-    "topic": "Googleマップ整備",
-    "service": "map"
-  },
-  {
-    "code": "google-map-0-1",
-    "summary": "Googleマップ整備　Googleマップ整備のみ　岡山県内の撮影込み　税込45,000円",
+    "summary": "Googleマップ整備　Googleマップ整備のみ　税込30,000円",
     "note": "ホームページやLPの制作費は含みません",
     "anchor": "#email-form",
     "topic": "Googleマップ整備",
@@ -87,15 +47,7 @@
   },
   {
     "code": "google-map-1-0",
-    "summary": "Googleマップ整備　HPまたはLP制作を依頼　撮影なし　税込0円",
-    "note": "ホームページやLPの制作費は含みません",
-    "anchor": "#email-form",
-    "topic": "Googleマップ整備",
-    "service": "map"
-  },
-  {
-    "code": "google-map-1-1",
-    "summary": "Googleマップ整備　HPまたはLP制作を依頼　岡山県内の撮影込み　税込15,000円",
+    "summary": "Googleマップ整備　HPまたはLP制作を依頼　税込0円",
     "note": "ホームページやLPの制作費は含みません",
     "anchor": "#email-form",
     "topic": "Googleマップ整備",

@@ -272,8 +272,7 @@
    function update(){
     const radio=box.querySelector('input:checked[type=radio]')
     const base=radio?Number(radio.value):100000
-    const photo=box.querySelector('.shoot input').checked
-    const price=((base+(photo?15000:0))/10000)+'万円〜'
+    const price=(base/10000)+'万円〜'
     const name=radio?radio.dataset.name+'（'+radio.dataset.size+'）':'LP制作（1ページ）'
     box.querySelector('output').value=price
     const line=box.parentElement.querySelector('summary')
@@ -281,9 +280,9 @@
     line.querySelector('.amount b').textContent=price.replace('万円〜','')
     const note=line.querySelector('.fee-topic small')
     if(!note.dataset.defaultText)note.dataset.defaultText=note.textContent
-    note.textContent=photo?(radio?radio.dataset.name:'LP制作')+'　写真撮影込み':(radio&&radio.value!=='198000'?radio.dataset.name+'プラン':note.dataset.defaultText)
-    box.dataset.guide=name+(photo?'・撮影込み':'')+'　'+price+'（税込）'
-    box.dataset.draft=name+(photo?'と岡山県内での写真撮影':'')+'を検討しています\n必要な作業と費用について相談したいです'
+    note.textContent=(radio&&radio.value!=='198000'?radio.dataset.name+'プラン':note.dataset.defaultText)
+    box.dataset.guide=name+'　'+price+'（税込）'
+    box.dataset.draft=name+'を検討しています\n必要な作業と費用について相談したいです'
    }
    box.addEventListener('change',update)
    window.addEventListener('pageshow',update)
@@ -1070,8 +1069,7 @@ restoreTopic(location.hash)
   function render(){
    const plan=box.querySelector('input[type=radio]:checked')
    const base=plan?Number(plan.value):100000
-   const shooting=box.querySelector('.shoot input').checked
-   const caption=(plan?'制作費':'LP制作費')+(base/10000)+'万円〜'+(shooting?' ＋ 岡山県内の撮影費1.5万円':'　撮影なし')
+   const caption=(plan?'制作費':'LP制作費')+(base/10000)+'万円〜'
    const math=box.querySelector('.price-math')
    math.textContent=caption
    status.textContent=original

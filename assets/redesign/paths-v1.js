@@ -3,7 +3,6 @@
   // Pricing controls are local. They never change a contact category or message.
   for (const box of document.querySelectorAll('.rd-calc')) {
     const plan = box.querySelector('select');
-    const photo = box.querySelector('input');
     const status = box.querySelector('.rd-status');
     const manual = box.querySelector('textarea');
     let revision = 0;
@@ -12,10 +11,10 @@
       status.textContent = '';
       manual.hidden = true;
       manual.value = '';
-      const total = Number(plan?.value ?? box.dataset.base) + (photo?.checked ? 15000 : 0);
+      const total = Number(plan?.value ?? box.dataset.base);
       const link = box.querySelector('.rd-links a');
       const url = new URL(link.href);
-      url.searchParams.set('estimate', [box.dataset.kind, plan?.selectedIndex ?? 0, photo?.checked ? 1 : 0].join('-'));
+      url.searchParams.set('estimate', [box.dataset.kind, plan?.selectedIndex ?? 0, 0].join('-'));
       link.href = url.href;
       box.querySelector('output').textContent = total.toLocaleString('ja-JP') + '円' + box.dataset.range;
     };
@@ -24,7 +23,6 @@
       const value = [
         'リダイフ　' + box.dataset.product,
         plan ? plan.selectedOptions[0].textContent : '1ページ',
-        photo ? (photo.checked ? '岡山県内の撮影料 15,000円を含む' : '撮影なし') : '',
         '概算（税込）　' + box.querySelector('output').textContent,
         box.querySelector('p').innerText,
         '正式な金額は契約前のお見積もりでご確認ください'
@@ -66,16 +64,18 @@
       .replace(/ランディングページ/g,'lp')
       .replace(/グーグル/g,'google').replace(/エクセル/g,'excel');
     const hints = {
-      'website-no-inquiries':'問合 相談 増やす 増えない 集客 できない 来ない サイト 修正 依頼 フォーム 改善',
-      'website-partner':'中小企業 サイト制作 依頼 取材 契約 フリーランス',
-      'website-maintenance-cost':'WordPress 維持費 管理費 年額 ドメイン 更新 解約 変更',
-      'website-cost':'中小企業 料金表 制作費 初年度 予算 見積もり 自作 外注',
-      'homepage-or-lp':'法人研修 中小企業 サイト制作 部分修正 依頼 LP',
-      'seo-construction':'注文住宅 施工事例 設計事務所 見学会 土地',
+      'website-preparation':'サイト制作 依頼 準備 制作期間 流れ 納期 原稿 写真 素材 必要なページ 中小企業 スケジュール',
+      'website-renewal-cost':'サイト制作 リニューアル 部分改修 費用 相場 手順 失敗 SEO 移行 追加料金 見積もり 相談',
+      'website-no-inquiries':'問合 相談 増やす 増えない 集客 できない 来ない サイト 修正 依頼 フォーム 改善 問合フォーム 公開後 やること 方法 アクセス',
+      'website-partner':'中小企業 サイト制作 依頼 取材 契約 フリーランス サイト制作会社 比較 見積書 注意点 外注 違い',
+      'website-maintenance-cost':'WordPress 維持費 管理費 年額 ドメイン 更新 代行 解約 変更 制作会社 保守 内容',
+      'website-cost':'中小企業 料金表 制作費 相場 初年度 予算 見積もり 自作 外注 必要なページ コーポレートサイト 制作 個人事業主',
+      'homepage-or-lp':'法人研修 中小企業 サイト制作 部分修正 依頼 LP 違い 研修会社',
+      'seo-construction':'注文住宅 施工事例 設計事務所 見学会 土地 工務店 サイト制作 集客 リフォーム会社',
       'gbp-hours-holiday':'休み 臨時休業 祝日 営業時間',
       'gbp-add-manager':'管理者 権限 スタッフ',
       'quote-follow-up':'追客 催促 返信 返事',
-      'lp-cost-okayama':'lp 金額 見積 撮影',
+      'lp-cost-okayama':'lp 金額 見積 予約機能',
       'seo-cost-okayama':'seo 相場 金額 見積'
     };
     function render() {
@@ -122,7 +122,7 @@
     ['ホームページ・LP制作','掲載する内容と制作費について相談したいです'],
     ['今のサイトのSEO・AIO・LLMO対策','検索結果やAIの回答で自社がどう紹介されるか知りたいです'],
     ['LP制作の相談','予約につなげるページを原稿から相談したいです'],
-    ['LP制作の見積もり','写真撮影を含めたLP制作費を知りたいです'],
+    ['LP制作の見積もり','手元の写真を使ったLPの制作費を知りたいです'],
     ['デジタル顧問','毎月のサイト更新をどこまで頼めるか相談したいです'],
     ['業務改善ツール制作','毎月の転記や集計にかかる手間を減らしたいです']
   ]);
