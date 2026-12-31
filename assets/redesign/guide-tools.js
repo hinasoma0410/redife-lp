@@ -10,7 +10,9 @@
       const weekdays = '日月火水木金土';
       const format = day => day.getUTCFullYear() + '年' + (day.getUTCMonth()+1) + '月' +
         day.getUTCDate() + '日（' + weekdays[day.getUTCDay()] + '）';
+      let rollover;
       function render() {
+        window.clearTimeout(rollover);
         const stamp = when.valueAsNumber;
         const valid = when.validity.valid && Number.isFinite(stamp);
         const times = steps.map(offset => new Date(stamp - offset * 86400000));
@@ -28,6 +30,9 @@
           return;
         }
         const today = new Date();
+        // Refresh even when the page stays in the foreground past local midnight.
+        const midnight = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
+        rollover = window.setTimeout(render, midnight.getTime() - today.getTime() + 50);
         const start = Date.UTC(today.getFullYear(),today.getMonth(),today.getDate());
         output.textContent = '準備開始の目安は、' + format(times[0]) + 'です。' +
           (times[0].getTime() < start ? '\n開始の目安を過ぎています。公開範囲と日程を制作会社にご相談ください。' :
