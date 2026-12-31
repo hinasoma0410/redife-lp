@@ -301,8 +301,8 @@ const group=prepare.querySelector('.contact')
 const diagnosis='Google検索とAIの両方を調べます\nURLか店名・社名をお送りください'
 const searchCategory='今のサイトのSEO・AIO・LLMO対策'
 const topics={
- seo:{service:'seo',category:searchCategory,guide:diagnosis,text:'無料診断を希望します\nGoogle検索で見つかりにくいページと優先して直す箇所を知りたいです',hint:'サイトのURLを添えてください\nサイトがない場合は店名か会社名で結構です'},
- ai:{service:'seo',category:searchCategory,guide:diagnosis,text:'無料診断を希望します\nAIが自社のサービスや料金を正しく紹介しているか知りたいです',hint:'サイトのURLを添えてください\nサイトがない場合は店名か会社名で結構です'},
+ seo:{service:'seo',category:searchCategory,guide:diagnosis,text:'無料診断を希望します\n岡山で工務店を探す方に施工例を見つけてもらいたいです',hint:'サイトのURLを添えてください\nサイトがない場合は店名か会社名で結構です'},
+ ai:{service:'seo',category:searchCategory,guide:diagnosis,text:'無料診断を希望します\nAIに料金を聞くと違うプランが紹介されます　公式の案内と比べてほしいです',hint:'サイトのURLを添えてください\nサイトがない場合は店名か会社名で結構です'},
  new:{service:'web',category:'ホームページ・LP制作',price:'3ページ 19.8万円〜',guide:'どんな人に何を伝えたいサイトですか',intro:'「初めてのお客さまにメニューと料金を見てもらい予約につなげたい」など目的を聞かせてください\n必要なページを一緒に考えます',text:'ホームページを作りたいです\n目的に合うページ構成や制作費の目安を知りたいです\n進め方も教えてください',hint:'例「予約を増やしたい」など目的を添えてください'},
  lp:{service:'lp&intent=consult',category:'LP制作の相談',price:'1ページ 10万円〜',guide:'紹介したい商品やサービスを教えてください',intro:'ひとつの商品やサービスを紹介し相談や予約に案内するページです\n原稿作成からデザインと公開まで担当します',text:'LP制作を検討しています\n問い合わせや予約につなげる見せ方と制作費用について相談したいです',hint:'紹介したい商品名やサービス名を添えてください'},
  paid:{service:'seo',category:searchCategory,price:'初回分析 5.5万円',guide:'修正作業は別途お見積もりです',intro:'サイト全体を調べ修正の優先順位と見出しやよくある質問の書き換え案をお伝えします',text:'SEO・AI検索の有料分析を検討しています\n分析する範囲と修正をお願いする場合の費用について教えてください',hint:'調べたいサイトのURLを添えてください'},
@@ -626,9 +626,9 @@ function select(key,ref='',quote=null,path=''){
  el('build-title').textContent=key==='general'?'まずは無料相談から':topic.selectedOptions[0].textContent
  el('build-intro').textContent=item?.intro||'「予約を増やしたい」などご希望をひとつ\n必要な作業と費用の目安をお伝えします'
 
- sample=quote?.draft||(ref?'「'+ref+'」の事例を見ました\n自社に合うページ構成と制作費を相談したいです':need?.[1]||item?.text||'ホームページからの問い合わせを増やしたいです\n何から始めるとよいか費用の目安を教えてください')
+ sample=quote?.draft||(ref?'「'+ref+'」の事例を見ました\n自社に合うページ構成と制作費を相談したいです':need?.[1]||item?.text||'料金は見られていますが予約が増えません\n今のサイトを活かせますか')
  context=quote?.guide||(ref?'参考事例　'+ref:'')
- let guide='ご予算が未定でもご相談いただけます'
+ let guide='気になることをひとつお書きください'
  if(item?.price)guide=(['new','lp','app'].includes(key)?'制作費　':'')+item.price+'（税込）'
  if(isFree)guide='月3社まで　Google検索とAIの両方を調べます'
  if(key==='paid')guide='相談は無料です　分析は初回5.5万円（税込）\n修正作業は別途お見積もりです'
@@ -994,24 +994,7 @@ restoreTopic(location.hash)
  fit()
 })()
 
-;(()=>{
- const row=document.querySelector('.situations')
- const buttons=[...row.querySelectorAll('button')]
- const contact=document.querySelector('.concern-link')
- const select=i=>{
-   buttons.forEach((button,index)=>{
-    document.getElementById(button.getAttribute('aria-controls')).hidden=index!==i
-    button.setAttribute('aria-pressed',String(i===index))
-   })
-   contact.dataset.concern=String(i)
- }
- buttons.forEach((button,i)=>button.addEventListener('click',()=>{
-   select(i)
-   if(innerWidth<=900 && row.getBoundingClientRect().bottom>innerHeight*.55)row.scrollIntoView({block:'start'})
- }))
- select(0)
- row.hidden=false
-})()
+
 ;(()=>{
  const root=document.documentElement,parts=[document.querySelector('#start'),document.querySelector('#consultation')]
  const controls=parts.map(p=>p.querySelector('.motion-control')),reduced=matchMedia('(prefers-reduced-motion: reduce)')

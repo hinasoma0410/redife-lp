@@ -8,7 +8,7 @@
   const settings = document.querySelector('[data-analytics-settings]');
   if (!banner || !settings) return;
   const entry = document.querySelector('.home-needs-v4')
-    ?? document.querySelector('.home-hero, .split-hero, .legal-hero')
+    ?? document.querySelector('.home-hero, .split-hero, .legal-hero, .wc-hero')
     ?? document.querySelector('.site-header');
   entry?.after(banner);
   let consent = null;
@@ -188,7 +188,8 @@
     "/works/": "p32",
     "/works/atelier-cuore/": "p33",
     "/works/covo-ushimado/": "p34",
-    "/works/sara-sauna/": "p35"
+    "/works/sara-sauna/": "p35",
+    "/guides/website-cost/": "p36"
 };
   const recorded = new Set();
   function once(name) {

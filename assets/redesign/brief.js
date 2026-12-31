@@ -23,7 +23,7 @@
   },
   {
     "code": "web-1-0",
-    "summary": "ホームページ制作　店舗など　8ページまで　撮影なし　税込275,000円〜",
+    "summary": "ホームページ制作　店舗・サービス　8ページまで　撮影なし　税込275,000円〜",
     "note": "有料サービスとドメインやサーバーの費用は別料金です",
     "anchor": "#prepare-new",
     "topic": "new",
@@ -31,7 +31,7 @@
   },
   {
     "code": "web-1-1",
-    "summary": "ホームページ制作　店舗など　8ページまで　岡山県内の撮影込み　税込290,000円〜",
+    "summary": "ホームページ制作　店舗・サービス　8ページまで　岡山県内の撮影込み　税込290,000円〜",
     "note": "有料サービスとドメインやサーバーの費用は別料金です",
     "anchor": "#prepare-new",
     "topic": "new",
@@ -152,7 +152,6 @@
   function render() {
     if (choice.value !== entry.topic) {
       if (!review.hidden) {
-        dismissed = true;
         if (applied !== null && field.value === applied && !field.disabled) {
           field.value = oldValue;
           field.dispatchEvent(new Event('input', {bubbles:true}));
@@ -179,8 +178,13 @@
     field.value = next;
     field.dispatchEvent(new Event('input', {bubbles:true}));
     status.textContent = '相談文に追加しました　内容は変更できます';
-    field.focus();
-    field.setSelectionRange(next.length,next.length);
+    const name = document.getElementById('name');
+    if (!home && entry.service === 'lp' && !oldValue.trim() && name && !name.value.trim()) {
+      name.focus();
+    } else {
+      field.focus();
+      field.setSelectionRange(next.length,next.length);
+    }
   });
   field.addEventListener('input', () => {status.textContent = '';render()});
   choice.addEventListener('change', render);
