@@ -582,7 +582,7 @@ el('copy-all').onclick=async()=>{
 desk.hidden=false
 
 const paths={
- general:['改善点を一緒に整理','今のサイトの改善点や\n必要なページを考えます。','提案内容と費用を確認','作業と費用をお伝えします。\n相談だけでも大丈夫です。'],
+ general:['改善点を一緒に整理','必要なページと直す箇所を整理します。','提案内容と費用を確認','作業内容と費用をお伝えします。'],
  new:['必要なページを一緒に整理','誰に何を伝えたいかを伺い、原稿や写真の準備も含めて考えます。','制作内容と費用を確認','制作費のほかにサーバーなどにかかる費用も確認してから依頼を決められます。'],
  lp:['商品の魅力と目的を整理','紹介したい商品やサービスについて伺い、予約や購入までの流れを考えます。','制作範囲と見積もりを確認','費用とスケジュールを確認してから依頼を決められます。'],
  seo:['Google検索とAIの回答を確認','どんな言葉で見つかるかを調べて、AIの回答を公式の情報と照らし合わせます。','無料診断の結果を見て検討','優先して直したい箇所をお伝えします。\nご希望の方は30〜60分の無料相談で改善方法を一緒に考えられます。'],
@@ -612,7 +612,7 @@ function select(key,ref='',quote=null,path=''){
  const first=document.querySelector('#process li:first-child span')
  const examples={new:'ホームページを新しく作りたい',lp:'ひとつの商品を紹介したい',seo:'検索からの訪問を増やしたい',ai:'AIに正しい料金を紹介してほしい',paid:'検索で競合との差を知りたい',app:'毎月の集計を楽にしたい',advisor:'サイトの更新を任せたい'}
  const wish=need?.[0]||examples[key]||'予約を増やしたい'
- first.textContent='「'+wish+'」など\nフォームかLINEでご相談ください。'
+ first.textContent='「'+wish+'」など、ご希望を伺います。'
  const steps=paths[key==='ai'?'seo':key]
  document.querySelectorAll('#process li:not(:first-child)').forEach((li,i)=>{
    li.querySelector('b').textContent=steps[i*2]

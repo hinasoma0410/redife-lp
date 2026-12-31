@@ -1,92 +1,146 @@
-/* Service examples. Facts and prices stay in the HTML. */
-.sv{margin:24px 0;color:var(--ink);line-height:1.6;letter-spacing:0}
-.sv figcaption{font-size:16px;font-weight:700;color:var(--ink);margin-bottom:14px}
-.sv em{font-style:normal;color:var(--green);font-weight:700}
-.sv small{font:inherit;font-size:14px;color:var(--muted)}
-.sv strong{font-size:clamp(18px,2vw,23px);color:var(--ink)}
-.sv-path{display:flex;align-items:stretch;list-style:none;padding:0;margin:0;gap:0}
-.sv-path li{position:relative;flex:1;min-width:0;padding:25px 12px 4px 0;border-top:2px solid var(--line)}
-.sv-path li:before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--green);box-sizing:border-box}
-.sv-path li:last-child{border-color:transparent;padding-right:0}
-.sv-path li:last-child:before{background:var(--green)}
-.sv-path strong,.sv-path small,.sv-path em{display:block}
-.sv-path strong{font-size:clamp(17px,1.7vw,23px)}
-.sv-path small{margin-top:4px;font-size:15px}
-.sv-path em{font-size:14px;margin-bottom:4px}
-.sv-total{display:grid;grid-template-columns:1fr auto 1fr auto 1.1fr;align-items:center;gap:10px;background:#f2f6ff;padding:18px;text-align:center;max-width:680px}
-.sv-total span{display:block;font-size:15px}
-.sv-total b{color:var(--green);font-size:28px;line-height:1.3}
-.sv-total i{font-style:normal;font-size:22px;color:var(--green)}
-.sv-example{display:grid;grid-template-columns:1fr 90px 1.25fr;align-items:center;padding:clamp(12px,3vw,34px);background:#f3f7ff}
-.sv-example>div{display:grid;gap:10px}
-.sv-example>div>span{display:flex;justify-content:space-between;align-items:center;padding:12px;background:#fff;border-left:3px solid #83a5ed;font-size:16px}
-.sv-example svg{width:100%;height:122px}
-.sv-example>div:last-child{padding:16px;background:#fff;border-top:3px solid var(--green);gap:0}
-.sv-example>div:last-child>span{border-left:0;border-top:1px solid var(--line);padding:8px 0}
-.sv-example strong{margin:0 0 12px}
-.sv-example>div:last-child>span:last-child{font-weight:700;color:var(--green)}
-.sv-bars{display:grid;gap:16px}
-.sv-bars>div{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:baseline}
-.sv-bars .sv-track{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#f5f7fb}
-.sv-bars .sv-track b{display:block;background:#234dbd;color:#fff;font-size:15px;text-align:center;line-height:2.3}
-.sv-bars>div:first-child .sv-track b{background:#426ca7}
-.sv-bars small{font-size:15px}
-.sv-browser{display:grid;grid-template-columns:1fr 20px 1fr 20px 1fr;align-items:center;gap:6px}
-.sv-browser b{display:block;text-align:center;font-size:15px;line-height:1.5}
-.sv-browser svg{width:100%;max-width:150px;display:block;margin:0 auto 8px}
-.sv-browser i{font-size:21px;font-style:normal;color:var(--green);padding-bottom:1.3em}
-.sv-page .d25-link:has(+.link-arrow){display:block;width:fit-content;margin-bottom:12px}
-.sv-page main :is(p,li,td,dd){line-break:strict}
-.sv-page main :is(p,dd,td) span.phrase:not([class*="price"]){display:inline;white-space:normal}
-.sv-page .rd-calc output{font-variant-numeric:tabular-nums}
-.sv-page .seo-example .cp-compare small{line-height:1.7}
-.sv-page .seo-fees{margin-top:16px}
-.sv-page .lp-amount .lp-prep{margin-top:14px}
-.sv-page .lp-amount .lp-map-fee{line-height:1.8}
-.sv-page .lp-amount .lp-map-fee b{white-space:nowrap}
-.sv-page .sv-detail{margin:20px 0;border-block:1px solid var(--line)}
-.sv-detail summary{cursor:pointer;padding:14px 0;font-weight:700;color:var(--green);font-size:16px}
-.sv-detail summary:hover,.sv-detail summary:focus-visible{text-decoration:underline}
-.sv-detail[open]{padding-bottom:18px}
-.sv-page .cp-note p{max-width:48em}
-.sv-page .rd-note p,.sv-page .rd-calc p{line-height:1.75}
-.sv-page .sv-steps .process-step span:last-child{line-height:1.55}
-@media(max-width:760px){
- .sv-page main .section{padding-block:40px}
- .sv-path{flex-direction:column}
- .sv-path li{border-top:0;border-left:2px solid var(--line);padding:0 0 22px 22px;margin-left:6px}
- .sv-path li:before{left:-8px;top:6px}
- .sv-path li:last-child{padding-bottom:0}
- .sv-path em,.sv-path strong{display:inline}
- .sv-path em{margin-right:12px}
- .sv-path small{margin-top:2px}
- .sv-example{grid-template-columns:1fr;gap:6px}
- .sv-example svg{height:42px}
- .sv-example .sv-desktop{display:none}
- .sv-example>div>span{padding:8px 10px}
- .sv-total{gap:3px;padding:14px 5px}
- .sv-total span{font-size:14px}
- .sv-total b{font-size:23px}
- .sv-total i{font-size:17px}
- .sv-page .sv-example>div:last-child{padding:12px}
- .sv-page .sv-example>div:last-child>span{font-size:15px}
- .sv-browser{gap:3px;grid-template-columns:1fr auto 1fr auto 1fr}
- .sv-browser i{font-size:17px}
- .sv-browser b{font-size:14px}
- .sv-bars>div b{font-size:14px}
+/* Service detail pages only. Use standard-size text and shorter measures. */
+.sv-page main {--sv-body:clamp(1rem,1.18vw,1.125rem);--sv-sub:#354765;--sv-rule:#c2d0e5;--sv-blue:#1745af}
+.sv-page main :is(p,li,td,dd,summary) {line-break:strict;text-wrap:pretty}
+.sv-page main :is(h1,h2,h3,h4,summary) {line-break:strict;text-wrap:balance}
+.sv-page main :is(h1,h2,h3,h4) .sv-unit {display:inline-block;max-inline-size:100%}
+.sv-page main :is(p,dd,td) span.phrase:not([class*="price"]) {display:inline;white-space:normal}
+.sv-page main :is(section,article,aside,figure,details) :is(p:not(.eyebrow,.price-number,.lp-story-quote,.price-caption,.actions,.hero-lead),td,dd,.check-list li,.v4-scope li,.pills li,.lp-steps th) {font-size:var(--sv-body);line-height:1.82}
+.sv-page main :is(.section,.cta-small,.pc-needs,.pc-intro,.cp-note,.map-extra-support,.service-index-hero) p:not(.actions,.price-number,.eyebrow,.price-caption) {max-inline-size:40em}
+.sv-page main .cta-small p {margin-inline:auto}
+.sv-page main .service-index-hero .container>p {margin-inline:0}
+.sv-page main .split-hero .hero-lead {font-size:clamp(1rem,1.32vw,1.125rem);line-height:1.8;text-wrap:pretty}
+.sv-page main .split-hero .eyebrow {font-size:1rem;line-height:1.7}
+.sv-page main :is(.rd-index small,.rd-index b,.rd-index b span+span,.lp-summary span,.lp-amount .lp-prep p,.seo-example figcaption,.seo-example .cp-compare small,.rd-calc label,.subnav a) {font-size:1rem;line-height:1.7}
+.sv-page main .rd-index a {text-wrap:balance;height:100%}
+.sv-page main .rd-index .sv-row {min-width:0}
+.sv-page main .lp-aftercare p {max-inline-size:40em}
+.sv-page main .lp-aftercare .v4-advisor-profile p {margin-inline:0}
+.sv-page main .lp-hero-details .sv-unit,.sv-page main .hero-lead .sv-unit {display:inline-block;max-inline-size:100%;text-wrap:balance}
+.sv-page main .sv-bars .sv-track b span {display:block;font-weight:500;line-height:1.4}
+.sv-page main .sv-bars .sv-track b:has(span) {line-height:1.5;padding:.5rem 0}
+.sv-page main .sv-bars small {text-wrap:balance}
+.sv-page main .sv-bars .sv-track b {font-size:1.03rem}
+.sv-page main .sv-bars .sv-track b span {font-size:1rem}
+.sv-page main .rd-calc small {font-size:1rem;line-height:1.7;display:block;text-wrap:balance;max-width:100%}
+.sv-page main .rd-calc p {max-inline-size:100%}
+.sv-page main :is(.lp-summary span,.lp-includes,.hero-lead,.pc-copy p,.cta-content p,.lp-hero-details .note,.rd-index span,.subnav a) {text-wrap:balance}
+.sv-page main .lp-story-quote {line-height:1.75}
+.sv-page main :is(.cta-content,.v4-advisor-profile) p {max-inline-size:40em;margin-inline:auto}
+.sv-page main .rd-calc output {font-variant-numeric:tabular-nums}
+.sv-page main .rd-calc :is(label,select) {min-height:44px}
+.sv-page main .seo-fees {margin-top:1rem}
+.sv-page main .d25-link:has(+.link-arrow){display:block;width:fit-content;margin-bottom:12px}
+.sv-page main :is(.seo-example,.lp-draft-copy) :is(.phrase,strong) {white-space:normal;text-wrap:pretty}
+.sv-page main .lp-draft-notes {font-size:var(--sv-body);line-height:1.82;background:none}
+.sv-page main .lp-amount .lp-prep {margin-top:14px}
+.sv-page main .lp-amount .lp-map-fee b {white-space:nowrap}
+.sv-page main #price .lp-extras dl {grid-template-columns:repeat(2,minmax(0,1fr))}
+.sv-page main .pc-focus img:not(.icon) {width:100%;margin:0;aspect-ratio:750/456;object-position:top}
+.sv-page #plans h2+p {font-size:var(--sv-body)}
+.sv-page main .pc-base span {flex-basis:100%}
+.sv-page main .pc-base strong {white-space:nowrap}
+.sv-page main .sv-detail {margin:1.35rem 0;border-block:1px solid var(--sv-rule)}
+.sv-detail summary {cursor:pointer;padding:1rem 0;font-weight:700;color:var(--sv-blue);font-size:1rem}
+.sv-detail summary:hover,.sv-detail summary:focus-visible {text-decoration:underline}
+.sv-detail[open] {padding-bottom:1.1rem}
+.sv-page main .sv {margin:clamp(1.4rem,3vw,2.5rem) 0;color:var(--ink);line-height:1.7;letter-spacing:0;font-variant-numeric:tabular-nums}
+.sv-page main .sv figcaption {font-size:clamp(1rem,1.38vw,1.25rem);font-weight:700;color:var(--ink);margin-bottom:1rem;text-wrap:balance}
+.sv-page main .sv :is(small,.sv-caption) {display:block;font:inherit;font-size:1rem;color:var(--sv-sub);line-height:1.7}
+.sv-page main .sv strong {font-size:clamp(1.125rem,1.68vw,1.45rem);color:var(--ink);line-height:1.5}
+/* Fee stages and time sequences */
+.sv-path {display:flex;align-items:stretch;list-style:none;padding:0;margin:1.8rem 0 0}
+.sv-path li {position:relative;flex:1;min-width:0;padding:1.25rem 1.25rem 0 0;border-top:2px solid #99b0da;line-height:1.7}
+.sv-path li:before {content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--sv-blue);box-sizing:border-box}
+.sv-path li:last-child {border-color:transparent;padding-right:0}
+.sv-path li:last-child:before {background:var(--sv-blue)}
+.sv-page main .sv-separator {display:none}
+.sv-path strong,.sv-path em {display:block}
+.sv-path strong span {font-size:1rem}
+.sv-page main .sv-path .sv-caption {font-weight:400}
+.sv-path .sv-caption {margin-top:.35rem}
+.sv-path em {color:var(--sv-blue);font-style:normal;font-weight:700;font-size:1rem;margin-bottom:.15rem}
+.sv-page .lp-schedule:has(.sv) {display:block}
+.sv-page #existing-site .sv-path strong {font-size:clamp(1.4rem,2.3vw,2rem)}
+/* Separate service levels. Free scope and capacity stay together. */
+.sv-page main .seo-hero .sv-audit {margin:1.4rem 0 0;padding-top:1.1rem;border-top:1px solid var(--sv-rule)}
+.sv-page main .sv-audit figcaption {display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .2rem;margin-bottom:.8rem}
+.sv-audit figcaption span {font-size:1rem;color:var(--sv-blue)}
+.sv-total {display:grid;grid-template-columns:1fr 1fr 1.35fr;align-items:stretch;margin:0;padding:1rem 0;background:#eff4ff;max-width:42rem;text-align:center}
+.sv-total div {display:grid;gap:4px;align-content:center}
+.sv-total div+div {border-left:1px solid var(--sv-rule)}
+.sv-total div:last-child {border-left:2px solid var(--sv-blue);font-weight:700}
+.sv-total dt {font-size:1rem;line-height:1.55}
+.sv-page main .sv-total dd {margin:0;line-height:1.45}
+.sv-total b {color:var(--sv-blue);font-size:1.8rem;line-height:1.25}
+.sv-page main .seo-hero .sv-after {margin:.4rem 0 0}
+.sv-page main .seo-hero .sv-paid {text-wrap:balance}
+.sv-page main .seo-hero .sv-paid {margin:1rem 0 0;padding-top:.95rem;border-top:1px solid var(--sv-rule);max-width:42rem}
+.sv-paid strong {display:flex;gap:.15rem 1rem;flex-wrap:wrap;align-items:baseline;line-height:1.5;font-size:1.15rem;margin-bottom:.36rem}
+.sv-paid strong span {color:var(--sv-blue);font-size:1.2rem}
+.sv-page main .seo-hero .rd-links {margin-block:.4rem .9rem}
+.sv-page main .seo-example :is(.seo-query,.seo-answer,.cp-compare) {box-shadow:none;border:0;border-radius:0}
+.sv-page main .seo-example .cp-compare {padding:0;background:transparent}
+.sv-page .seo-example .cp-compare b {white-space:nowrap}
+/* Two input rows lead to one total */
+.sv-example {display:grid;grid-template-columns:1fr clamp(3rem,5vw,4.5rem) 1.25fr;gap:1rem;align-items:center}
+.sv-example>div {display:grid;position:relative;gap:0}
+.sv-example>div>.sv-line {display:flex;justify-content:space-between;align-items:baseline;gap:.25rem .75rem;padding:.7rem .25rem;border-top:1px solid var(--sv-rule);font-size:var(--sv-body)}
+.sv-example .sv-merge {color:var(--sv-blue);width:100%;height:auto;display:block;margin-top:3rem}
+.sv-example strong {margin:0 0 .7rem}
+.sv-example>div:last-child>.sv-line:last-child {font-weight:700;color:var(--sv-blue);padding-inline:1rem;background:#eff4ff;font-size:1.2rem}
+/* Comparative costs, equal lengths for equal amounts */
+.sv-bars {display:grid;gap:1.6rem}
+.sv-bars>div {display:grid;grid-template-columns:1fr auto;gap:.45rem;align-items:baseline}
+.sv-bars .sv-track {grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#edf1f6}
+.sv-bars .sv-track b {display:block;background:#234dbd;color:#fff;font-size:1rem;text-align:center;line-height:2.5}
+.sv-bars>div:first-child .sv-track b {background:#426399}
+.sv-page .sv-bars>div small {grid-column:1/-1;max-width:40em}
+/* A list of pages remains readable without SVG, styles or color. */
+.sv-browser {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem;margin:0;padding:0;list-style:none}
+.sv-browser li {position:relative;text-align:center}
+.sv-browser li+li:before {content:"";position:absolute;left:-1.3rem;width:1rem;top:30%;border-top:2px solid var(--sv-blue)}
+.sv-browser li+li:after {content:"";position:absolute;left:-.8rem;width:7px;height:7px;top:calc(30% - 3px);border-right:2px solid var(--sv-blue);border-top:2px solid var(--sv-blue);transform:rotate(45deg)}
+.sv-browser b {display:block;font-size:1rem;line-height:1.6}
+.sv-browser svg {width:100%;height:auto;max-width:150px;display:block;margin:0 auto .65rem}
+@media(max-width:1160px) {
+ .sv-page main .rd-index {grid-template-columns:1fr}
 }
-@media(min-width:761px){.sv-example .sv-mobile{display:none}}
-.sv-browser small{display:block;line-height:1.5;font-size:13px;font-weight:400}
-.sv-page .lp-schedule:has(.sv){display:block}
-.sv-page .lp-schedule .sv{padding-top:12px}
-.sv-page .lp-schedule .sv figcaption{margin-bottom:24px}
-.sv-page .sv-bars .sv-track{background:var(--soft)}
-@media(min-width:761px){.sv-path{margin-top:20px}}
-.sv-browser{align-items:start}
-.sv-browser i{align-self:center;padding-bottom:2.7em}
-.sv-page #price .lp-extras dl{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(max-width:760px){.sv-page #price .lp-extras dl{grid-template-columns:1fr}}
-.sv-page .sv-path li small{line-height:1.55}
-.sv-page .sv-total span{min-width:0}
-.sv-page .sv-page-caption{font-weight:700}
-.sv-page .sv-bars>div small{grid-column:1/-1}
+@media(max-width:760px) {
+ .sv-page main .section {padding-block:2.75rem}
+ .sv-page main #price .lp-extras dl {grid-template-columns:1fr}
+ .sv-path {flex-direction:column;margin-top:1rem}
+ .sv-path li {border-top:0;border-left:2px solid #99b0da;padding:0 0 1.25rem 1.25rem;margin-left:6px}
+ .sv-path li:before {left:-8px;top:6px}
+ .sv-path li:last-child {padding-bottom:0}
+ .sv-path em,.sv-path strong {display:inline-block;vertical-align:baseline}
+ .sv-path em {margin-right:.4rem}
+ .sv-path .sv-caption {margin-top:.1rem}
+ .sv-example {grid-template-columns:1fr;gap:0}
+ .sv-example .sv-merge {margin:.45rem auto;transform:rotate(90deg);width:40px;height:44px}
+ .sv-page main .lp-summary {grid-template-columns:1fr 1.25fr}
+ .sv-page main .lp-summary p+p {padding-left:10px}
+}
+@media(max-width:520px),(min-width:821px) and (max-width:1050px) {
+ .sv-total {grid-template-columns:1fr 1fr;gap:.6rem 0;padding:.75rem 1rem}
+ .sv-total div {display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:.05rem .45rem}
+ .sv-total div:last-child {grid-column:1/-1;justify-content:center;gap:.2rem 1.4rem;padding-top:.6rem;border:0;border-top:1px solid #adc2ef}
+}
+@media(max-width:450px),(min-width:821px) and (max-width:1120px) {
+ .sv-browser {grid-template-columns:1fr;gap:1.45rem}
+ .sv-browser li {display:grid;grid-template-columns:5rem 1fr;gap:0 1rem;text-align:left}
+ .sv-browser svg {grid-row:1/3;margin:0}
+ .sv-browser li+li:before {width:0;height:.8rem;top:-1.1rem;left:2.5rem;border-left:2px solid var(--sv-blue)}
+ .sv-browser li+li:after {left:calc(2.5rem - 4px);top:-.75rem;transform:rotate(135deg)}
+ .sv-browser b {align-self:end;font-size:1.12rem}
+}
+@media(max-width:365px) {
+ .sv-page main .lp-summary {grid-template-columns:1fr;gap:.9rem}
+ .sv-page main .lp-summary p+p {padding:0;border:0}
+ .sv-total div:not(:last-child) {display:block}
+ .sv-total div:last-child {gap:.2rem .75rem}
+}
+
+main .unit-run {white-space:nowrap}
+main :is(th,dt,figcaption,summary,.btn,.wc-link,.wc-primary) {text-wrap:balance}
+main .lp-summary strong small,main .lp-summary strong{white-space:nowrap}main .lp-summary strong{max-width:100%}main .link-arrow,.sv-page main table.lp-steps td{text-wrap:balance}
+@media(min-width:740px) and (max-width:860px){main .lp-summary p:last-child strong small:first-child{display:block}}
