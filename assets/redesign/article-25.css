@@ -56,3 +56,10 @@ details.a25 ul{padding-left:1.2em;list-style:disc}
 .wc .wc-hero h1{text-wrap:balance}
 .wc .wc-actions>*{flex-shrink:1}
 .wc .wc-hero :is(p,a,strong,b,span,small){overflow-wrap:anywhere}
+.pc-service :is(#operator,#after-launch) a.d25-link{
+ display:inline-flex;align-items:center;gap:.5em;max-width:100%;min-height:46px;
+ color:#1641aa;font-size:1rem;font-weight:700;line-height:1.65;
+ text-decoration:underline;text-underline-offset:.24em
+}
+.pc-service :is(#operator,#after-launch) a.d25-link:after{content:'→'}
+.pc-service :is(#operator,#after-launch) a.d25-link:is(:hover,:focus-visible){color:#102d83;background:#eaf2ff}
