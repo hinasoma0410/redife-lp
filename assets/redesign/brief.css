@@ -1,0 +1,14 @@
+#rd-review[hidden]{display:none}
+#rd-review{margin:14px 0;padding:16px 18px;border-left:3px solid #204fd9;background:#edf4ff;color:#0f213f;font-size:16px;line-height:1.65;text-align:left;overflow-wrap:anywhere}
+#rd-review b,#rd-review small,#rd-review span,#rd-review em{display:block;color:#1c3255;font-size:15px;font-style:normal;line-height:1.65;letter-spacing:0}
+#rd-review span{font-size:17px;font-weight:700;color:#102147;margin:4px 0}
+#rd-review button{padding:9px 14px;background:#fff;color:#183da7;min-height:44px;font-size:15px;text-align:left;border:1px solid #7894cc;border-radius:6px;margin:12px 0 0;cursor:pointer;white-space:normal;font-weight:700;line-height:1.5}
+#rd-review button:disabled{cursor:default;color:#3d5470;border-color:transparent;background:transparent;padding-inline:0}
+#rd-review button:enabled:hover{color:#fff;background:#173ea6}
+#rd-review button:focus-visible{outline:3px solid #1d4ed8;outline-offset:3px}
+#inquiry:has(#rd-review:not([hidden])) #route-guide{display:none}
+#rd-review span span{display:inline-block;font-size:15px;margin:0 .65em 0 0}
+#rd-review strong{display:block;font-size:clamp(24px,2.4vw,32px);line-height:1.4;letter-spacing:0;color:#133ca5;margin:2px 0 6px}
+#rd-review small{text-wrap:pretty}
+#inquiry #rd-review button{border:1px solid #7894cc;background:#fff;border-radius:6px;padding:9px 14px;color:#183da7}
+#inquiry #rd-review button:enabled:hover{background:#173ea6;color:#fff}
