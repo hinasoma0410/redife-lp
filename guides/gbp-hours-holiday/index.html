@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Googleマップの営業時間変更・臨時休業の設定方法｜リダイフ</title>
-<meta name="description" content="Googleマップの営業時間変更、祝日の特別営業時間、臨時休業と営業再開の設定手順を解説。1日だけ休む場合と長期休業の違い、保存後の表示確認、反映されないときの確認点を、倉敷市のリダイフの設定例とともに紹介します。">
+<meta name="description" content="休業日が明日だけなら特別営業時間で日付を指定します。再開日が未定なら「臨時休業」を使います。">
 <link rel="canonical" href="https://redaifu.com/guides/gbp-hours-holiday/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="リダイフ">
 <meta property="og:title" content="Googleマップの営業時間変更・臨時休業の設定方法｜リダイフ">
-<meta property="og:description" content="Googleマップの営業時間変更、祝日の特別営業時間、臨時休業と営業再開の設定手順を解説。1日だけ休む場合と長期休業の違い、保存後の表示確認、反映されないときの確認点を、倉敷市のリダイフの設定例とともに紹介します。">
+<meta property="og:description" content="休業日が明日だけなら特別営業時間で日付を指定します。再開日が未定なら「臨時休業」を使います。">
 <meta property="og:url" content="https://redaifu.com/guides/gbp-hours-holiday/">
 <meta property="og:image" content="https://redaifu.com/assets/guides/gbp-hours-holiday-cover.jpg">
 <meta property="og:image:alt" content="営業時間の変更と臨時休業の設定方法。カレンダーと時計のイラスト">
@@ -26,7 +26,7 @@
 
 <link rel="stylesheet" href="/assets/redesign/site.css">
 <link rel="stylesheet" href="/assets/redesign/analytics.css">
-<link rel="stylesheet" href="/assets/guides/article-content.css">
+
 <script defer src="/assets/redesign/analytics.js"></script>
 <script defer src="/assets/redesign/site.js?v=20261231read"></script>
 <script type="application/ld+json">
@@ -60,7 +60,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "@id": "https://redaifu.com/guides/gbp-hours-holiday/#article",
-  "headline": "Googleマップの営業時間の変更と臨時休業の設定方法",
+  "headline": "Googleマップの営業時間変更と臨時休業",
   "mainEntityOfPage": "https://redaifu.com/guides/gbp-hours-holiday/",
   "author": {
     "@type": "Person",
@@ -75,85 +75,25 @@
     "url": "https://redaifu.com/"
   },
   "datePublished": "2026-09-25",
-  "dateModified": "2026-09-28",
+  "dateModified": "2027-01-01",
   "inLanguage": "ja",
   "image": "https://redaifu.com/assets/guides/gbp-hours-holiday-cover.jpg"
 }
 </script>
 <link rel="stylesheet" href="/assets/redesign/paths-v1.css">
 <script defer src="/assets/redesign/paths-v1.js?v=20261231read"></script>
-<link rel="stylesheet" href="/assets/redesign/visual-guide.css?v=20261231b">
-<link rel="stylesheet" href="/assets/redesign/reading.css?v=20261231ty">
+
+
+<link rel="stylesheet" href="/assets/redesign/reader-20270101.css">
+<script defer src="/assets/redesign/reader-20270101.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">本文へ進む</a><header class="site-header" id="top"><div class="container header-inner"><a class="brand" href="/" aria-label="リダイフ トップ"><img src="/assets/images/20260822_redife-smile-logo.jpg" width="44" height="44" alt=""><strong>リダイフ</strong><small>ホームページ制作とSEO・AIO・LLMO対策</small></a><nav class="site-nav" aria-label="メインメニュー"><a href="/services/">サービス</a><a href="/works/">制作実績</a><a href="/guides/" aria-current="location">記事</a><a href="/#price">料金</a><a href="/#profile">運営者</a><a class="btn btn-primary btn-sm" href="/#prepare">無料相談<img class="icon" src="/assets/redesign/icons/arrow-right.svg" width="26" height="26" alt="" aria-hidden="true"></a></nav><a href="/#prepare" class="rd-mobile">無料相談</a><button class="menu-button" type="button" data-menu-open aria-controls="mobile-menu" aria-expanded="false" aria-label="メニューを開く"><img class="icon" src="/assets/redesign/icons/list.svg" width="26" height="26" alt="" aria-hidden="true"></button></div></header><dialog class="menu-dialog" id="mobile-menu" data-menu-dialog aria-label="メニュー"><div class="menu-dialog-head"><strong>リダイフ</strong><button type="button" data-menu-close aria-label="メニューを閉じる"><img class="icon" src="/assets/redesign/icons/x.svg" width="26" height="26" alt="" aria-hidden="true"></button></div><nav aria-label="スマートフォンメニュー"><a href="/services/">サービス</a><a href="/works/">制作実績</a><a href="/guides/" aria-current="location">記事</a><a href="/#price">料金</a><a href="/#profile">運営者</a><a href="/#prepare">無料相談</a><a href="/privacy/">プライバシーポリシー</a></nav></dialog>
 <main data-layout="guide" id="main"><nav class="breadcrumb container" aria-label="パンくず"><ol><li><a href="/">トップ</a></li><li><a href="/services/google-map/">Googleマップ整備</a></li><li aria-current="page">営業時間・臨時休業の変え方</li></ol></nav>
-<article class="seo-article container"><header class="seo-article-header"><p class="eyebrow">GUIDE</p><h1 class="article-title"><span class="phrase">Googleマップの</span><span class="phrase">営業時間の変更と</span><span class="phrase">臨時休業の設定方法</span></h1><p class="article-meta"><span>公開日：<time datetime="2026-09-25">2026年9月25日</time></span><span>更新日：<time datetime="2026-09-28">2026年9月28日</time></span><span>執筆：<a href="/#profile">山本 健太</a></span></p></header>
-<p class="seo-article-lead">明日だけ休むなら、日付を指定して「特別営業時間」を変更します。毎週の営業時間はそのまま残せます。</p>
-
-
-
-<section id="choose"><h2 id="hours-choice-caption">休む日数と設定の選び方</h2><nav class="rv-nav rv-choices" aria-label="休み方から設定を選ぶ"><a href="#special-hours"><svg class="rv-icon" viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="#142d5c" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.25" aria-hidden="true" focusable="false"><rect x="8" y="12" width="45" height="41" rx="5" fill="#fff"/><path d="M8 23h45M18 8v9m23-9v9M16 31h3m6 0h3m6 0h3m6 0h3m-30 8h3m6 0h3m-12 8h3m6 0h3"/><circle cx="45" cy="45" r="12" fill="#2456ee" stroke="none"/><path d="m39 45 4 4 8-9" stroke="#fff" stroke-width="3"/></svg><span>1日だけ休む<em><span class="ty-pair" aria-hidden="true"> → </span>特別営業時間</em></span></a><a href="#regular-hours"><svg class="rv-icon" viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="#142d5c" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.25" aria-hidden="true" focusable="false"><path d="M12 23h40v31H12z" fill="white"/><path d="M18 35h10v19H18zm17 0h12v10H35z" fill="#bddaff"/><path d="M6 23 13 9h38l7 14q-6 12-13 0-6 12-13 0-6 12-13 0-7 12-13 0Z" fill="#d6e8ff"/><path d="m19 23 4-14m9 0v14m13 0L41 9" stroke="#2356ee"/></svg><span>毎週の休み<em><span class="ty-pair" aria-hidden="true"> → </span>営業時間</em></span></a><a href="#temporary-closure"><svg class="rv-icon" viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="#142d5c" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.25" aria-hidden="true" focusable="false"><path d="M18 29v-9a14 14 0 0 1 28 0v9" stroke-width="4"/><rect x="10" y="25" width="44" height="31" rx="5" fill="white"/><circle cx="32" cy="38" r="5" fill="#2356ed" stroke="#2356ed"/><path d="M32 41v6" stroke="#2356ed" stroke-width="4"/></svg><span>8日以上休む<em><span class="ty-pair" aria-hidden="true"> → </span>臨時休業</em></span></a></nav><p>祝日の短縮営業は「特別営業時間」で日付を指定します。毎週の休みは「営業時間」で曜日を選びます。</p><p>再開日が未定なら「臨時休業」にし、再開時に「営業中」に戻します。</p><p class="ty-caveat">ちょうど7日間休む場合は、Google公式の案内に日数の違いがあります。<a href="#seven-day-note">7日間の休業について確認する</a></p><div class="rd-links"><a href="#special-hours">1日だけの設定例<span aria-hidden="true"> →</span></a><a href="/services/google-map/#price">Googleマップ整備の費用<span aria-hidden="true"> →</span></a></div>
-<p><a href="#before-editing">管理画面の開き方を見る</a> ／ <a href="#check-display">保存後の確認・反映されないときの対処を見る</a></p>
-
-</section>
-<section id="before-editing"><h2>お店の管理画面を開く</h2>
-<p>お店を管理しているGoogleアカウントでログインし、Google検索で自分のお店を検索します。</p><p>管理用の「プロフィールを編集」が表示されたら、店名を確認して開きましょう。複数のお店を管理している場合は、別の店舗を編集しないようにしてください。</p>
-<p>編集の項目が見つからない場合は、お店を管理しているアカウントか、現在の管理担当者に確認します。新しいプロフィールを作り直す前に、既存プロフィールの管理状況を確かめましょう。</p>
-<p>ここからの手順は、2026年9月25日に確認したGoogle公式ヘルプを基にしています。端末や画面によって項目の表記・配置が異なる場合があります。変更する日付・営業時間・休業の予定を手元に用意してから進めてください。</p>
-</section>
-<section id="special-hours"><h2>1日だけ休む・祝日の営業時間を変える</h2>
-<p>先に、通常の営業時間が「決まった営業時間で営業している」になっているか確認します。特別営業時間の表示に必要な設定です。</p>
-<ol>
-<li>「プロフィールを編集」→「営業時間」を開きます。</li>
-<li>「特別営業時間」の編集を開きます。</li>
-<li>変更する日を選びます。表示されていない日は「日付を追加」から指定します。</li>
-<li>終日休む日は「休業」に設定します。営業する日は休業の設定を外し、開店・閉店時刻を入力します。</li>
-<li>年月日と営業時間を確認して保存します。</li>
-</ol>
-<p>たとえば、ある日だけ午後3時に閉めるなら、その日付の終了時刻を変更します。毎週その曜日の閉店時刻まで変える必要はありません。連休中に休業日と営業日が混ざる場合も、日付ごとに予定を確認して登録します。</p>
-<h3>祝日もいつもどおり営業する場合</h3>
-<p>通常営業の日でも、その祝日の日付に普段と同じ営業時間を登録しておくことをGoogleは勧めています。<a href="https://support.google.com/business/answer/6303076?hl=ja">Google公式：特別営業時間を設定する方法</a></p>
-<aside class="article-memo"><h3>リダイフで設定した例</h3><p>通常は月〜金9〜18時、土日休みで、祝日も曜日どおりに営業しています。<span class="unit-run">2026年9月24日</span>の管理画面確認では、<span class="unit-run">10月12日</span>・<span class="unit-run">11月3日</span>の特別営業時間にも9〜18時を登録していました。</p><p>休業日だけでなく、祝日に通常営業する日も設定した例です。</p></aside>
-</section>
-<section id="regular-hours"><h2>毎週の営業時間・定休日を変える</h2>
-<p>今後ずっと閉店を1時間早める、毎週の定休日を変更する、といった場合は通常の「営業時間」を編集します。</p>
-<ol>
-<li>「プロフィールを編集」→「営業時間」を開きます。</li>
-<li>通常の「営業時間」の編集を開き、「決まった営業時間で営業している」を選びます。</li>
-<li>営業する曜日を選び、それぞれの開店・閉店時刻を入力します。定休日の設定も確認します。</li>
-<li>曜日と時間を見直して保存します。</li>
-</ol>
-<p>昼休みなどで一度閉めるお店は、同じ曜日に時間帯を分けて登録できます。たとえば11〜14時と17〜21時なら、営業していない14〜17時を含めず、2つの時間帯を設定します。<a href="https://support.google.com/business/answer/15300403?hl=ja">Google公式：営業時間を編集する</a></p>
-</section>
-<section id="temporary-closure"><h2>長期間休む・営業を再開する</h2>
-<p>改装などで8日以上休む場合や、再開日が決まっていない場合、季節営業のお店がオフシーズンに入る場合は「臨時休業」を使います。営業を再開する予定なら「閉業」と取り違えないようにしてください。</p>
-<h3>長く休むときの設定</h3>
-<ol>
-<li>「プロフィールを編集」→「営業時間」を開きます。</li>
-<li>通常の「営業時間」の編集を開き、「臨時休業」を選びます。</li>
-<li>対象のお店と設定内容を確認して保存します。</li>
-</ol>
-<p>再開日が決まっている場合は、その日にGoogleマップの表示を見直す予定も入れておきましょう。<a href="https://support.google.com/business/answer/15300196?hl=ja">Google公式：臨時休業の設定</a></p>
-<h3 id="seven-day-note">7日間休むときの確認先</h3>
-<p>Googleの「特別営業時間」の案内では連続して最長6日間、「臨時休業」の案内では7日間以下なら特別営業時間を使うとされています。</p><p>7日間休む場合は、上記の公式ヘルプと管理画面の表示を照合し、判断できなければGoogleのサポートに確認してください。</p>
-<h3>営業再開後の営業時間を設定する</h3>
-<ol>
-<li>同じプロフィールで「プロフィールを編集」→「営業時間」を開きます。</li>
-<li>通常の「営業時間」の編集で「決まった営業時間で営業している」を選びます。</li>
-<li>再開後の営業日・時間を入力して保存します。</li>
-<li>Google検索・Googleマップで、臨時休業の表示と営業時間を確認します。</li>
-</ol>
-<p>これは同じお店が営業を再開する場合の手順です。移転や店名変更を伴う場合は、この手順だけで判断せず公式案内を確認してください。<a href="https://support.google.com/business/answer/15300571?hl=ja">Google公式：ビジネス情報を営業中に再設定する</a></p>
-</section>
-<section id="check-display"><h2>保存後は「設定」と「公開表示」を分けて確認する</h2><p>管理画面に保存できても、お客様向けの表示に反映されたとは限りません。確認は次の順で行います。</p>
-<figure class="article-stages"><figcaption><span class="phrase">保存したあとの</span><span class="phrase">確認手順</span></figcaption><ol><li><strong>入力内容</strong><span>店舗・日付・時間が正しいか</span></li><li><strong>編集の状態</strong><span>承認済み・保留中・不承認を確認</span></li><li><strong>公開表示</strong><span>検索・マップで営業時間を見る</span></li></ol></figure>
-<ol><li><strong>設定した内容を見直す：</strong>編集した店舗、年月日、開店・閉店時刻、終日休業の指定を確認します。</li><li><strong>編集ステータスを確認する：</strong>保留中なら審査中です。Googleは通常最長10分ほど、場合によっては最長30日ほどかかると案内しています。即時反映は保証されません。</li><li><strong>一般向けの表示を開く：</strong>Google検索とGoogleマップでお店を検索し、営業時間や休業の表示を確認します。未来の日付は管理画面で登録内容を確認し、対象日にも公開表示を見直しましょう。</li></ol>
-<p>審査時間とステータスの説明：<a href="https://support.google.com/business/answer/3038311?hl=ja">Google公式：ビジネスプロフィールの編集内容の反映</a></p>
-<h3>反映されない・表示が違うとき</h3>
-<div class="article-table-wrap" role="region" aria-label="状況ごとの確認先"><table role="table" data-reader="pairs" class="article-table"><caption>状況ごとの確認先</caption><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">今の状況</th><th role="columnheader" scope="col">次に確認すること</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">特別営業時間が出ない</th><td role="cell" class="data-value"><span>通常の設定が「決まった営業時間で営業している」か、対象の日付が正しいか。</span></td></tr><tr role="row"><th scope="row" role="rowheader">保留中になっている</th><td role="cell" class="data-value"><span>保存済みの内容と審査状態を確認。急な休みは、サイト・SNS・予約済みのお客様への連絡も進める。</span></td></tr><tr role="row"><th scope="row" role="rowheader">不承認になっている</th><td role="cell" class="data-value"><span>管理画面の案内と公式ヘルプを確認。再審査を請求できる場合があるため、対象の変更と理由を確認する。</span></td></tr><tr role="row"><th scope="row" role="rowheader">承認済みでも表示が違う</th><td role="cell" class="data-value"><span>別店舗や別の日付を見ていないか、Googleによる変更の通知がないか確認。解決しなければ公式ヘルプのサポートへ。</span></td></tr></tbody></table></div>
-<p>ホームページや予約ページの営業時間とも照合しましょう。急な休業では、Googleの表示だけを待たず、普段の案内先でも日付と営業予定を伝えることをおすすめします。</p></section>
-<aside class="seo-article-cta" id="routine"><h2>更新を任せたい場合は変更内容からご相談ください</h2><p>今のGoogleマップのURLと「いつ、何時に変えたいか」をお知らせください。必要な作業を整理します。アカウントのパスワードを相談文に書く必要はありません。</p><div class="actions"><a class="btn btn-primary" href="/contact/?service=map&amp;intent=consult#email-form">マップの相談</a><a href="/services/google-map/">Googleマップ整備の内容・<span class="unit-run">料金を見る</span></a></div></aside><p><a href="/guides/gbp-add-manager/">更新を担当者に任せたい方へ：管理者を追加する方法</a></p><nav class="seo-directory-link" aria-label="記事一覧へのリンク"><a href="/guides/">お役立ち記事一覧へ戻る</a></nav>
+<article class="rb container rb-7" id="article">
+<header class="rb-top"><div><p class="rb-by"><a href="/#profile">山本 健太<span aria-hidden="true"> →</span></a><time datetime="2027-01-01">2027年1月1日更新</time></p><h1><span>Googleマップの</span><span>営業時間変更と臨時休業</span></h1><p>休業日が明日だけなら<strong>特別営業時間</strong>で日付を指定します。再開日が未定なら「臨時休業」を使います。</p></div><figure class="rb-fig"><figcaption>お休みの予定から設定を選ぶ</figcaption><dl class="rb-lines"><div><dt>祝日だけ短縮・休業</dt><dd><a href="#special-hours">特別営業時間<span aria-hidden="true"> →</span></a></dd></div><div><dt>毎週の定休日</dt><dd><a href="#regular-hours">営業時間<span aria-hidden="true"> →</span></a></dd></div><div><dt>8日以上の休業</dt><dd><a href="#temporary-closure">臨時休業<span aria-hidden="true"> →</span></a></dd></div></dl></figure></header>
+<section id="choose" class="rb-sec"><h2>変更する日と曜日の指定方法</h2><div><p><span id="before-editing">店舗を管理するアカウントで、対象店舗の「プロフィールを編集」から「営業時間」を開きます。</span></p><div class="rb-item" id="special-hours"><h3>特定の日だけ変更</h3><p>「特別営業時間」で日付を追加し、休業にするか、その日の開店・閉店時刻を入力して保存します。</p></div><div class="rb-item" id="regular-hours"><h3>毎週の営業時間を変更</h3><p>「営業時間」で該当曜日を選び、営業の有無と時間を変更して保存します。</p></div><div class="rb-item" id="temporary-closure"><h3>長期休業と営業再開</h3><p>営業時間の編集で「臨時休業」を選んで保存します。再開時に営業中に戻し、通常の時間を確かめます。</p></div></div></section><section id="check-display" class="rb-sec"><h2>保存後はお客様の画面で確認</h2><div><p>Googleマップで店名を検索し、変更日と翌営業日を見比べます。表示が古ければ、管理画面で審査中かどうかを確認します。</p></div></section><section id="questions-more" class="rb-sec"><h2>休業日を設定するときの疑問</h2><div><details id="seven-day-note" class="rb-more"><summary>ちょうど7日間休むとき</summary><div><p>Googleの案内には「7日間以上」と「8日間以上」の両方があります。7日間ちょうどなら、管理画面の案内を確認し、判断できなければGoogleにお問い合わせください。</p><ul class="rb-src"><li><a href="https://support.google.com/business/answer/6303076?hl=ja">特別営業時間の案内<span aria-hidden="true"> →</span></a></li><li><a href="https://support.google.com/business/answer/15300196?hl=ja">臨時休業の案内<span aria-hidden="true"> →</span></a></li></ul></div></details><details id="routine" class="rb-more"><summary>祝日の設定を繰り返すとき</summary><div><p>担当者と確認日を決め、店頭の案内や公式サイトにも同じ日付を載せます。</p><ul class="rb-src"><li><a href="https://support.google.com/business/answer/15300403?hl=ja">通常営業時間の編集<span aria-hidden="true"> →</span></a></li><li><a href="https://support.google.com/business/answer/15300571?hl=ja">営業再開の設定<span aria-hidden="true"> →</span></a></li><li><a href="https://support.google.com/business/answer/3038311?hl=ja">編集の反映状況<span aria-hidden="true"> →</span></a></li></ul></div></details></div></section>
+<section id="consult" class="rb-sec"><h2>営業時間が意図どおりに表示されない方へ</h2><div><p>変更した日付と現在の表示を教えてください。</p><a class="rb-action" href="/contact/?service=map&amp;intent=consult#email-form">無料で相談する<span aria-hidden="true">→</span></a></div></section><nav id="related" aria-label="関連記事"><div class="rb-links"><a href="/services/google-map/#price">Googleマップ整備の料金<span aria-hidden="true"> →</span></a><a href="/guides/gbp-add-manager/">更新担当者を追加する<span aria-hidden="true"> →</span></a><a href="/guides/">記事一覧<span aria-hidden="true"> →</span></a></div></nav>
 </article></main>
 <footer class="site-footer"><div class="container footer-inner"><a class="brand" href="/" aria-label="リダイフ トップ"><img src="/assets/images/20260822_redife-smile-logo.jpg" width="44" height="44" alt=""><strong>リダイフ</strong><small>ホームページ制作とSEO・AIO・LLMO対策</small></a><nav class="footer-nav" aria-label="フッターメニュー"><a href="/services/">サービス</a><a href="/works/">制作実績</a><a href="/guides/">記事</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/legal/">特定商取引法に基づく表記</a><button class="analytics-settings" type="button" data-analytics-settings aria-controls="analytics-consent" aria-expanded="false" hidden>アクセス解析の設定</button></nav><div class="footer-business"><p class="footer-area">岡山県倉敷市を拠点に、岡山市・総社市・玉野市など県内へ訪問。全国オンライン対応。</p><small class="copyright">© 2026 リダイフ</small></div></div></footer>
 <section class="analytics-banner" id="analytics-consent" data-analytics-banner hidden aria-label="アクセス解析の設定"><h2>アクセス解析へのご協力</h2><p>サイト改善のため、Google アナリティクスで閲覧状況や相談ボタンの利用を計測します。許可した場合にCookieを利用します。選択は後から変更できます。<a href="/privacy/#analytics">詳しい説明</a></p><div class="analytics-actions"><button type="button" data-analytics-allow>許可する</button><button type="button" data-analytics-deny>許可しない</button></div></section>
