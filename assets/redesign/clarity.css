@@ -1,0 +1,162 @@
+/* Home preview · only visual hierarchy and the local evidence views */
+#promise i{font-style:normal;display:inline-block}
+#start .route-copy{font-size:clamp(1rem,1.17vw,1.125rem);line-height:1.78;max-width:34em;font-weight:500;text-wrap:pretty}
+#start .route-copy span{display:block}
+#start .layer strong{font-family:system-ui;color:#123dc4;font-weight:600}
+#start .layer:hover strong,#start .layer:focus-visible strong{color:inherit}
+#start .layer span{gap:.42em}
+main[data-layout] #works,main[data-layout] #price,main[data-layout] #profile,main[data-layout] #compare-cost{scroll-margin-top:0}
+main[data-layout] #works,main[data-layout] #price{padding-top:18px}
+#works.portfolio article.case:not([hidden]){display:grid;grid-template-columns:minmax(0,1.48fr) minmax(0,1fr);grid-template-areas:"n c" "photo c";grid-template-rows:auto 1fr;gap:16px 5%;padding-block:clamp(32px,4vw,58px);align-items:start;scroll-margin-top:0}
+#works.portfolio #project-1.case:not([hidden]){grid-template-areas:"c n" "c photo";grid-template-columns:minmax(0,1fr) minmax(0,1.48fr)}
+#works.portfolio article.case .workname{grid-area:n;margin:0}
+#works.portfolio article.case .workname b{font-size:clamp(1.6rem,3vw,2.85rem);line-height:1.36}
+#works.portfolio article.case figure{grid-area:photo;align-self:start;position:static;margin:0;min-width:0;width:100%}
+#works.portfolio article.case .copy:has(.work-note){display:block;grid-area:c;align-self:start;min-width:0;padding:0}
+#works.portfolio article.case .copy .reader-question{display:flex;justify-content:center;align-items:center;background:#f4f7fc;gap:16px;margin:0 0 16px;padding:0 12px}
+#works.portfolio article.case .reader-question svg{align-self:flex-end;width:clamp(76px,22cqi,100px);height:auto;flex:none}
+#works.portfolio article.case .copy h3{font-size:clamp(1.16rem,4.95cqi,1.63rem);font-weight:750;letter-spacing:-.02em;line-height:1.55;margin:0 0 12px;text-wrap:balance}
+#works.portfolio article.case h3 mark{background:transparent;color:#143fc8;white-space:normal}
+#works.portfolio article.case .copy .work-note p{margin:12px 0;font-size:1rem;text-wrap:pretty;line-height:1.75}
+#works .excerpt{border:1px solid #cdd9f0;border-radius:5px;overflow:hidden}
+#works .excerpt>b{display:block;background:#f1f5fb;color:#283e65;font-size:.91rem;line-height:1.6;font-weight:600;padding:6px 12px}
+#works.portfolio article.case .copy .work-note .excerpt .evidence{margin:0;width:100%;max-width:none;display:block}
+#works.portfolio .case .copy .excerpt .evidence .inspect-detail{position:relative;display:block;width:100%;padding:0;border:0;background:white;box-shadow:none;cursor:zoom-in}
+#works.portfolio .case .copy .excerpt .evidence img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;border:0;border-radius:0;margin:0}
+#works.portfolio .case .copy .excerpt .evidence span{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+#works.portfolio .case .copy .excerpt .inspect-detail:after{content:'⤢';position:absolute;bottom:0;right:0;display:grid;place-items:center;background:#172a4b;color:white;width:28px;height:28px;border-radius:4px 0 0;font-size:18px}
+#works.portfolio .case .copy .excerpt .inspect-detail:hover:after{background:#143fea}
+#works.portfolio .case .copy .excerpt .inspect-detail:focus-visible{outline:3px solid #1350de;outline-offset:-4px;z-index:3}
+#works.portfolio #project-0 .copy .excerpt .evidence:first-of-type img{aspect-ratio:3.45;object-fit:cover;object-position:50% 60%}
+#works.portfolio #project-1 .copy .excerpt .evidence:first-of-type img{aspect-ratio:1.55;object-fit:cover;object-position:50% 50%}
+#works.portfolio #project-2 .copy .excerpt img{aspect-ratio:1.32;object-fit:cover;object-position:center 35%}
+#works.portfolio .case .copy .more summary,#works .view-actions a,#works .view-actions button,#works .modes button,#works .slide-bar button{min-height:44px}
+#works.portfolio .case .copy .more summary{font-weight:600}
+#works .case :focus-visible, #price :focus-visible, #start :focus-visible{outline:3px solid #1744cd;outline-offset:3px}
+#price .wrap .titles{margin:0;top:calc(var(--rail-height) + 18px)}
+#price .wrap .titles p{margin:.4rem 0}
+#price .wrap .titles .caption{display:none}
+#price .titles nav{display:flex;flex-wrap:wrap;gap:0 24px}
+#price .titles nav a:is(.price-route,.jump-build){display:inline-flex;align-items:center;min-height:44px;margin:0;gap:.4em;color:#123db7;font-size:1rem;font-weight:600;text-decoration:underline;text-underline-offset:.3em}
+#price .wrap .titles nav a:hover{color:#070f2b}
+#price .rates #reuse{display:block;padding:16px 5%;border-radius:6px;background:#e4edff}
+#price .rates #reuse dl{display:flex;flex-wrap:wrap;gap:6px 8%;margin:8px 0 0;min-width:0}
+#price .rates #reuse dl div{gap:.7em;padding:0;border:0;flex-wrap:wrap}
+#price #reuse dd{font-size:1.125rem}
+#price .rates .budget-heading{margin:22px 0 10px}
+#price .reuse-next{margin:18px 0 30px}
+#price .reuse-next p{max-width:40em;margin:0;font-size:1rem;line-height:1.75}
+#price .reuse-next a{display:inline-flex;align-items:center;gap:1em;color:#153fc2;font-weight:650;min-height:44px;text-underline-offset:.28em}
+#price .reuse-next a:hover{color:#070f2b}
+#price .rates summary .fee-price .amount,#price .rates .subtotal output{white-space:nowrap}
+#price .rates details[open]:has(.estimate) summary :is(.fee-price,.fee-topic small),#price .rates .estimate .price-math{display:none}
+#price .rates details[open]:has(.estimate) summary{grid-template-columns:8.3% minmax(0,1fr) 2rem;padding-block:14px}
+#price .rates details[open]:has(.estimate) summary::after{grid-row:1;grid-column:3}
+#price .rates .estimate label:has(:checked){border-color:#204be4;box-shadow:inset 0 0 0 1px #204be4}
+#price .rates .estimate label:has(:focus-visible){outline:3px solid #123db7;outline-offset:3px}
+#price .rates .estimate .subtotal{flex-wrap:wrap}
+#price .wrap>#profile{width:100%;grid-column:1/-1;position:static}
+#diagnosis #prepare .topic-readout{font-size:1rem;line-height:1.7;color:#17397d;overflow-wrap:anywhere}
+@media(min-width:1024px){
+ #price .wrap>#profile .profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}
+ #price .wrap>#profile .proof{margin:0;padding:0;border:0}
+}
+@media(max-width:959px){
+ #works.portfolio article.case:not([hidden]),#works.portfolio #project-1.case:not([hidden]){grid-template-columns:minmax(0,1fr);grid-template-areas:"n" "photo" "c";grid-template-rows:auto auto auto;gap:12px;padding:28px 0;max-width:640px;margin-inline:auto}
+ #works.portfolio article.case .copy:has(.work-note){max-width:490px;margin-inline:auto;width:100%}
+ #works.portfolio article.case .workname small span{display:none}
+ #works.portfolio article.case .copy .reader-question{margin-bottom:12px}
+ #works.portfolio article.case .copy .work-note p{margin-bottom:4px}
+}
+@media(max-width:1023px){
+ #price .wrap .titles{position:static;display:block;margin-bottom:14px}
+ #price .wrap .titles p{text-align:left;margin:4px 0 0}
+ #price .titles nav{gap:0 18px}
+ #price .titles nav a:is(.price-route,.jump-build){font-size:.94rem}
+ #price .rates #reuse{padding:14px}
+ #price #reuse h3,#price .rates .budget-heading{font-size:1.1rem}
+ #price .rates #reuse dl{gap:4px 18px}
+ #price .rates .budget-heading{margin-top:18px}
+}
+@media(max-width:420px){
+ #start .route-copy{line-height:1.7;font-size:1rem}
+ #start .route-copy span{display:inline}
+ #price .rates #reuse dl div{gap:.5em}
+ #price .rates .estimate label span,#price .fee-topic{min-width:0}
+ #price .rates summary .fee-price{flex-wrap:wrap;column-gap:10px}
+}
+@media(max-width:355px){
+ #price .titles nav{gap:0 10px}
+ #price .rates #reuse dl{justify-content:space-between;gap:4px}
+ #price .rates #reuse dl div{gap:.25em}
+ #price .rates .estimate label{grid-template-columns:auto minmax(0,1fr)}
+ #price .rates .estimate label b{grid-column:2}
+}
+
+#price .titles .fee-host{display:none}
+#price>#profile{margin:40px auto 0;width:min(90%,1140px);padding:32px 0 0;position:static;max-width:1140px}
+#price>#profile .profile-grid{width:100%;max-width:none}
+@media(min-width:1024px){
+ #price>#profile .profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}
+ #price>#profile .proof{margin:0;padding:0;border:0}
+ #price .titles a.fee-host{display:flex;gap:14px;align-items:center;justify-content:flex-start;color:#122648;margin-top:32px;padding-top:24px;border-top:1px solid #bfcde2;font-size:1.06rem;line-height:1.65;text-decoration:none}
+ #price .fee-host img{border-radius:50%;object-fit:cover;object-position:50% 22%;flex:none}
+ #price .fee-host small{display:block;font-weight:500;font-size:.925rem}
+ #price .fee-host:hover{color:#1744cc}
+}
+#works.portfolio article.case .copy .view-actions{display:flex;justify-content:space-between;align-items:center;gap:4px 10px;flex-wrap:wrap;margin:6px 0}
+#works.portfolio article.case .copy .view-actions .enlarge{color:#143587}
+#works.portfolio article.case .visual .visit-site .workimg{aspect-ratio:1234 / 891}
+#works.portfolio #project-0 .visual .visit-site .workimg{aspect-ratio:1250 / 720}
+#works.portfolio article.case .workname,.thought,#promise span{ text-wrap:balance }
+#works.portfolio article.case .workname{padding:0}
+#works.portfolio article.case>figure{align-self:start!important;margin:0!important}
+#works.portfolio article.case .copy .excerpt img{filter:contrast(1.1)}
+#works.portfolio #project-2 .copy .excerpt img{filter:contrast(1.16) brightness(1.16)}
+#works.portfolio article.case .copy .excerpt .evidence .inspect-detail:focus-visible{outline:3px solid #133bc0;outline-offset:-3px}
+#price .rates .estimate .subtotal output{font-variant-numeric:tabular-nums}
+@container(max-width:19.9rem){
+ #price .rates details[open]:has(.estimate) summary{grid-template-columns:minmax(0,1fr) 1.75rem}
+ #price .rates details[open]:has(.estimate) summary::after{grid-column:2}
+ #price .rates summary .fee-price{grid-column:1/-1;justify-content:start}
+ #price .rates .estimate .subtotal{display:flex;flex-wrap:wrap;justify-content:space-between}
+}
+@media(max-width:959px){
+ #works.portfolio .case .copy .view-actions .live-link{font-size:1rem}
+ #works .folio-head{flex-wrap:wrap}
+}
+#works.portfolio .case .visual .browser-edge span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;min-width:0}
+#works.portfolio .case .visual .browser-edge{min-height:1.8em;line-height:1.35}
+#works.portfolio #project-1 .copy .excerpt .evidence:first-of-type img{filter:brightness(.8) contrast(1.95)}
+#works.portfolio .case .copy .view-actions .enlarge{font-weight:600}
+@media(max-width:520px){
+ #works.portfolio .folio-head{display:flex;flex-direction:column;align-items:start;gap:12px}
+ #works.portfolio .folio-head>div{width:100%;max-width:100%}
+ #works.portfolio .folio-head .modes{width:fit-content;flex-wrap:wrap}
+ #works.portfolio .case .copy .reader-question{gap:6px}
+}
+@container(max-width:18rem){
+ #works.portfolio .case .copy .reader-question{flex-wrap:wrap;padding:10px}
+ #works.portfolio .case .copy .reader-question svg{display:none}
+ #works.portfolio .case .copy .reader-question .thought{max-width:100%;margin:0;padding:.35em}
+ #works.portfolio .case .thought:before,#works.portfolio .case .thought:after{display:none}
+}
+#start .intro-copy .region-line b{font-weight:inherit;display:inline-block}
+@media(max-width:359px){
+ #start .intro-copy .region-line span{display:none}
+ #start .intro-copy .region-line b{display:block}
+}
+#works.portfolio .case .copy .reader-question .thought{line-height:1.6}
+#works .sectors button,#start .motion-control,header .mobile-cost{min-height:44px}
+header .mobile-cost{align-content:center}
+#works.portfolio .case .copy .excerpt .evidence .inspect-detail:focus-visible:after{background:#123db7}
+@media(min-width:360px) and (max-width:440px) and (max-height:880px) {
+ #start .intro-links{margin-top:14px;row-gap:4px}
+ #start .intro-copy .host{margin-top:8px}
+ #start .layer.answer{bottom:20%}
+ #start .layer.answer i{height:8cqi}
+}
+#start .layer span strong{color:inherit}
+#works.portfolio article.case .copy .excerpt .proof-key{display:block;padding:14px 16px;font-size:1rem;font-weight:500;line-height:1.72;background:#f5f8ff;color:#142137;line-break:strict;text-wrap:balance}
+#works.portfolio article.case .copy .excerpt .proof-key strong{display:block;color:#163ac0;font-size:.94rem;font-weight:700;margin-bottom:4px}
+#works.portfolio article.case .copy .excerpt .proof-key i{font-style:normal;color:#163ac0}
